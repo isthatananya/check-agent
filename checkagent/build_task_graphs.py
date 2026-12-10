@@ -19,6 +19,7 @@ import relate
 
 from . import cypher as Q
 from .grammar import START, describe_key, parse_key
+from .relstore import compact
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS_DIR = ROOT / "data" / "tasks"
@@ -34,39 +35,28 @@ def load_runs(path: Path | None = None) -> dict[str, list[dict]]:
     return by
 
 
-WORK_TASKS_DIR = ROOT / "work" / "tasks"
 MANIFEST = ROOT / "data" / "manifest.json"
-N_COMMITTED_TRAIN = 76
 
 
 def manifest() -> dict:
-    """Split + which task stores are committed (all test tasks, a seeded train sample)."""
+    """Seeded 80/20 task split (train builds the atlas, test is held out)."""
     if MANIFEST.exists():
         return json.loads(MANIFEST.read_text())
-    import random
     split = json.loads((ROOT / "work" / "tasks.json").read_text())["split"]
-    train = sorted(t for t, s in split.items() if s == "train")
-    keep = set(random.Random(11).sample(train, N_COMMITTED_TRAIN)) | {t for t, s in split.items() if s == "test"}
-    m = {"split": split, "committed": sorted(keep)}
+    m = {"split": split}
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps(m, indent=1))
+    MANIFEST.write_text(json.dumps(m, indent=1, sort_keys=True))
     return m
 
 
 def task_path(task: str) -> Path:
-    """Committed stores live in data/tasks; the rest in work/tasks (rebuildable)."""
-    p = TASKS_DIR / f"{task}.rl"
-    if p.exists():
-        return p
-    m = manifest()
-    return p if task in set(m["committed"]) else WORK_TASKS_DIR / f"{task}.rl"
+    return TASKS_DIR / f"{task}.rl"
 
 
 def write_task_graph(conn, task: str, runs: list[dict], keep_cmds: bool = False) -> None:
     """Load raw facts, then let Cypher derive every statistic.
 
-    keep_cmds stores each run's command list (for replays); it is on only for
-    held-out (test split) tasks to keep committed stores small.
+    keep_cmds stores each run's command list (first 120 chars each) for replays.
     """
     for s in Q.SCHEMA:
         conn.execute(s)
@@ -105,6 +95,7 @@ def build_one(args: tuple[str, list[dict], bool]) -> dict:
         ne = conn.execute("MATCH ()-[e:NEXT]->() RETURN count(e) AS c").single()["c"]
         wt = conn.execute("MATCH (s:State)-[w:WRONG_TURN]->() RETURN s.key AS key, w.gap AS gap").fetchall()
         dead = conn.execute("MATCH (s:State {dead: true}) RETURN count(s) AS c").single()["c"]
+    compact(p)
     return {"task": task, "n_runs": t["n"], "base_rate": t["b"], "states": ns, "next": ne,
             "wrong_turn": wt[0]["key"] if wt else None, "gap": wt[0]["gap"] if wt else None,
             "dead": dead, "bytes": os.path.getsize(p)}
@@ -116,15 +107,14 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
     TASKS_DIR.mkdir(parents=True, exist_ok=True)
-    WORK_TASKS_DIR.mkdir(parents=True, exist_ok=True)
     by = load_runs()
-    split = manifest()["split"]
+    manifest()
     tasks = sorted(by)
     if args.limit:
         tasks = tasks[: args.limit]
     out = []
     with ProcessPoolExecutor(args.workers) as ex:
-        for i, res in enumerate(ex.map(build_one, [(t, by[t], split.get(t) == "test") for t in tasks]), 1):
+        for i, res in enumerate(ex.map(build_one, [(t, by[t], True) for t in tasks]), 1):
             out.append(res)
             if i % 50 == 0 or i == len(tasks):
                 print(f"{i}/{len(tasks)} graphs", flush=True)
