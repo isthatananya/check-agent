@@ -12,3 +12,4 @@ node_modules/
 .vercel/
 runs_tmp/
 CLAUDE.md
+work/
