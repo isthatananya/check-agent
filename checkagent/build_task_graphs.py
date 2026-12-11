@@ -66,6 +66,7 @@ def write_task_graph(conn, task: str, runs: list[dict], keep_cmds: bool = False)
         {"id": r["id"], "model": r["model"], "resolved": r["resolved"], "n_steps": len(r["steps"]), "exit": r["exit"],
          # cost: characters read + written over the run (token proxy: chars / 4)
          "cost": sum(s[3] for s in r["steps"]),
+         "costs": [s[3] for s in r["steps"]],
          "cmds": [s[4][:120] for s in r["steps"]] if keep_cmds else None}
         for r in runs]})
     keys = sorted({START} | {s[2] for r in runs for s in r["steps"]})

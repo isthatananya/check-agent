@@ -248,3 +248,31 @@ def run_features(steps: list[Step]) -> dict:
         "submitted_with_error": int(bool(steps) and len(steps) > 1 and steps[-2].error and acts[-1] == "submit"),
         "rejected_edit": int(any(s.action in ("edit", "edit_test") and s.error for s in steps)),
     }
+
+
+def walk_actions(tokens) -> list[str]:
+    """State keys from a compact action history, e.g. "search view run_repro! edit".
+
+    Each token is an action type; a trailing "!" means that step's output was
+    an error. Same flag rules as Walker, so an agent can describe itself
+    without sending its raw transcript.
+    """
+    if isinstance(tokens, str):
+        tokens = tokens.replace(",", " ").split()
+    R = E = T = P = 0
+    keys = []
+    for tok in tokens:
+        err = tok.endswith("!")
+        action = tok.rstrip("!")
+        if action not in ACTIONS:
+            raise ValueError(f"unknown action {action!r}; expected one of {', '.join(ACTIONS)}")
+        if action == "run_repro" and err and not E:
+            R = 1
+        if action == "edit":
+            E, P = 1, 0
+        if action == "run_tests":
+            T = 1
+        if action in ("run_tests", "run_repro") and E:
+            P = 0 if err else 1
+        keys.append(state_key(R, E, T, P, action, int(err)))
+    return keys

@@ -97,3 +97,28 @@ def test_keys_roundtrip_and_describe():
     assert parse_key(k) == {"R": 1, "E": 1, "T": 0, "P": 1, "action": "run_repro", "X": 0}
     assert "ran a script" in describe_key(k)
     assert describe_key("start") == "start of run"
+
+
+def test_walk_actions_matches_walker_on_real_runs():
+    """The compact action walker must reproduce the full grammar's keys."""
+    import gzip, json, pathlib
+    from checkagent.grammar import walk_actions
+    p = pathlib.Path(__file__).resolve().parent.parent / "work" / "runs.jsonl.gz"
+    if not p.exists():
+        import pytest
+        pytest.skip("needs work/runs.jsonl.gz (make data)")
+    n = 0
+    with gzip.open(p, "rt") as f:
+        for line in f:
+            r = json.loads(line)
+            toks = [a + ("!" if e else "") for a, e, *_ in r["steps"]]
+            assert walk_actions(toks) == [s[2] for s in r["steps"]], r["id"]
+            n += 1
+            if n >= 3000:
+                break
+
+
+def test_walk_actions_simple():
+    from checkagent.grammar import walk_actions
+    assert walk_actions("search view create run_repro! edit run_repro")[-1] == "R1E1T0P1|run_repro|X0"
+    assert walk_actions("view edit run_tests!")[-1] == "R0E1T1P0|run_tests|X1"

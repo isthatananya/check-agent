@@ -24,7 +24,7 @@ LOAD_RUNS = """
 UNWIND $runs AS r
 MERGE (run:Run {id: r.id})
 SET run.model = r.model, run.resolved = r.resolved, run.n_steps = r.n_steps, run.exit = r.exit,
-    run.cost = r.cost, run.cmds = r.cmds
+    run.cost = r.cost, run.costs = r.costs, run.cmds = r.cmds
 """
 
 LOAD_STATES = """

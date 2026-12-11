@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "test_tasks": 124,
+  "test_runs": 5338,
+  "train_tasks": 496,
+  "train_runs": 22827,
+  "ks": [
+   3,
+   5,
+   10
+  ],
+  "bootstrap": 1000,
+  "smoothing_pseudo_runs": 2.0,
+  "split_seed": 7,
+  "within_task_protocol": "5-fold cross-fitting per task; within-task AUROC averaged over (task, fold) groups",
+  "note": "Only runs still going after k steps are scored. AUROC = resolve vs not. Within-task AUROC averages per-task AUROC (task difficulty cannot help)."
+ },
+ "by_k": {
+  "3": {
+   "graph_within_task_state": {
+    "method": "graph_within_task_state",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.7735,
+    "auroc_pooled_ci": [
+     0.74,
+     0.7981
+    ],
+    "auroc_within_task": 0.539,
+    "auroc_within_task_ci": [
+     0.5206,
+     0.5579
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.7082,
+    "accuracy_ci": [
+     0.678,
+     0.7346
+    ]
+   },
+   "graph_within_task_path": {
+    "method": "graph_within_task_path",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.773,
+    "auroc_pooled_ci": [
+     0.7382,
+     0.7985
+    ],
+    "auroc_within_task": 0.528,
+    "auroc_within_task_ci": [
+     0.5077,
+     0.5481
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.7104,
+    "accuracy_ci": [
+     0.6806,
+     0.7384
+    ]
+   },
+   "graph_cross_task_atlas_state": {
+    "method": "graph_cross_task_atlas_state",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5518,
+    "auroc_pooled_ci": [
+     0.5012,
+     0.5991
+    ],
+    "auroc_within_task": 0.5219,
+    "auroc_within_task_ci": [
+     0.5047,
+     0.5404
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.5816,
+    "accuracy_ci": [
+     0.5336,
+     0.6283
+    ]
+   },
+   "graph_cross_task_atlas_path": {
+    "method": "graph_cross_task_atlas_path",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5512,
+    "auroc_pooled_ci": [
+     0.5003,
+     0.6033
+    ],
+    "auroc_within_task": 0.5254,
+    "auroc_within_task_ci": [
+     0.507,
+     0.5461
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.5809,
+    "accuracy_ci": [
+     0.5351,
+     0.631
+    ]
+   },
+   "baseline_task_base_rate": {
+    "method": "baseline_task_base_rate",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.7666,
+    "auroc_pooled_ci": [
+     0.7321,
+     0.7934
+    ],
+    "auroc_within_task": 0.5,
+    "auroc_within_task_ci": [
+     0.5,
+     0.5
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.7034,
+    "accuracy_ci": [
+     0.675,
+     0.7334
+    ]
+   },
+   "baseline_model_identity": {
+    "method": "baseline_model_identity",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5051,
+    "auroc_pooled_ci": [
+     0.4863,
+     0.5232
+    ],
+    "auroc_within_task": 0.5129,
+    "auroc_within_task_ci": [
+     0.5053,
+     0.5223
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.5809,
+    "accuracy_ci": [
+     0.5361,
+     0.6271
+    ]
+   },
+   "baseline_heuristics_lr": {
+    "method": "baseline_heuristics_lr",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5375,
+    "auroc_pooled_ci": [
+     0.4936,
+     0.5803
+    ],
+    "auroc_within_task": 0.5249,
+    "auroc_within_task_ci": [
+     0.5073,
+     0.5419
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.5939,
+    "accuracy_ci": [
+     0.5538,
+     0.6356
+    ]
+   },
+   "baseline_bag_of_actions_lr": {
+    "method": "baseline_bag_of_actions_lr",
+    "n_runs": 5311,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5481,
+    "auroc_pooled_ci": [
+     0.5017,
+     0.5982
+    ],
+    "auroc_within_task": 0.5335,
+    "auroc_within_task_ci": [
+     0.5125,
+     0.5544
+    ],
+    "n_task_fold_groups": 521,
+    "accuracy": 0.5929,
+    "accuracy_ci": [
+     0.5489,
+     0.6357
+    ]
+   }
+  },
+  "5": {
+   "graph_within_task_state": {
+    "method": "graph_within_task_state",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.7791,
+    "auroc_pooled_ci": [
+     0.7463,
+     0.8046
+    ],
+    "auroc_within_task": 0.5525,
+    "auroc_within_task_ci": [
+     0.5265,
+     0.5787
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.7126,
+    "accuracy_ci": [
+     0.6842,
+     0.74
+    ]
+   },
+   "graph_within_task_path": {
+    "method": "graph_within_task_path",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.7784,
+    "auroc_pooled_ci": [
+     0.7457,
+     0.8027
+    ],
+    "auroc_within_task": 0.5501,
+    "auroc_within_task_ci": [
+     0.5189,
+     0.5859
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.7133,
+    "accuracy_ci": [
+     0.6833,
+     0.7406
+    ]
+   },
+   "graph_cross_task_atlas_state": {
+    "method": "graph_cross_task_atlas_state",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.6013,
+    "auroc_pooled_ci": [
+     0.5622,
+     0.6398
+    ],
+    "auroc_within_task": 0.5507,
+    "auroc_within_task_ci": [
+     0.5195,
+     0.5827
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.5806,
+    "accuracy_ci": [
+     0.5341,
+     0.6266
+    ]
+   },
+   "graph_cross_task_atlas_path": {
+    "method": "graph_cross_task_atlas_path",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5791,
+    "auroc_pooled_ci": [
+     0.5306,
+     0.6301
+    ],
+    "auroc_within_task": 0.5523,
+    "auroc_within_task_ci": [
+     0.5202,
+     0.5863
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.581,
+    "accuracy_ci": [
+     0.5339,
+     0.6286
+    ]
+   },
+   "baseline_task_base_rate": {
+    "method": "baseline_task_base_rate",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.769,
+    "auroc_pooled_ci": [
+     0.735,
+     0.7962
+    ],
+    "auroc_within_task": 0.5,
+    "auroc_within_task_ci": [
+     0.5,
+     0.5
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.7051,
+    "accuracy_ci": [
+     0.6762,
+     0.7344
+    ]
+   },
+   "baseline_model_identity": {
+    "method": "baseline_model_identity",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5066,
+    "auroc_pooled_ci": [
+     0.4869,
+     0.5241
+    ],
+    "auroc_within_task": 0.5142,
+    "auroc_within_task_ci": [
+     0.506,
+     0.5241
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.5808,
+    "accuracy_ci": [
+     0.5331,
+     0.6283
+    ]
+   },
+   "baseline_heuristics_lr": {
+    "method": "baseline_heuristics_lr",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5529,
+    "auroc_pooled_ci": [
+     0.5088,
+     0.5979
+    ],
+    "auroc_within_task": 0.5366,
+    "auroc_within_task_ci": [
+     0.5091,
+     0.5617
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.5898,
+    "accuracy_ci": [
+     0.5504,
+     0.6302
+    ]
+   },
+   "baseline_bag_of_actions_lr": {
+    "method": "baseline_bag_of_actions_lr",
+    "n_runs": 5107,
+    "n_tasks": 124,
+    "n_tasks_within": 124,
+    "auroc_pooled": 0.5809,
+    "auroc_pooled_ci": [
+     0.5355,
+     0.6234
+    ],
+    "auroc_within_task": 0.5425,
+    "auroc_within_task_ci": [
+     0.5111,
+     0.5754
+    ],
+    "n_task_fold_groups": 513,
+    "accuracy": 0.5804,
+    "accuracy_ci": [
+     0.5339,
+     0.6268
+    ]
+   }
+  },
+  "10": {
+   "graph_within_task_state": {
+    "method": "graph_within_task_state",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.7744,
+    "auroc_pooled_ci": [
+     0.737,
+     0.8026
+    ],
+    "auroc_within_task": 0.5976,
+    "auroc_within_task_ci": [
+     0.5558,
+     0.6418
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.722,
+    "accuracy_ci": [
+     0.6922,
+     0.7494
+    ]
+   },
+   "graph_within_task_path": {
+    "method": "graph_within_task_path",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.77,
+    "auroc_pooled_ci": [
+     0.7369,
+     0.7976
+    ],
+    "auroc_within_task": 0.6429,
+    "auroc_within_task_ci": [
+     0.6022,
+     0.6818
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.7185,
+    "accuracy_ci": [
+     0.6911,
+     0.7482
+    ]
+   },
+   "graph_cross_task_atlas_state": {
+    "method": "graph_cross_task_atlas_state",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.6239,
+    "auroc_pooled_ci": [
+     0.587,
+     0.6595
+    ],
+    "auroc_within_task": 0.5829,
+    "auroc_within_task_ci": [
+     0.5451,
+     0.6258
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.6534,
+    "accuracy_ci": [
+     0.6139,
+     0.6879
+    ]
+   },
+   "graph_cross_task_atlas_path": {
+    "method": "graph_cross_task_atlas_path",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.6019,
+    "auroc_pooled_ci": [
+     0.5555,
+     0.6478
+    ],
+    "auroc_within_task": 0.5919,
+    "auroc_within_task_ci": [
+     0.5516,
+     0.6295
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.6207,
+    "accuracy_ci": [
+     0.5719,
+     0.6653
+    ]
+   },
+   "baseline_task_base_rate": {
+    "method": "baseline_task_base_rate",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.7542,
+    "auroc_pooled_ci": [
+     0.7152,
+     0.7837
+    ],
+    "auroc_within_task": 0.5,
+    "auroc_within_task_ci": [
+     0.5,
+     0.5
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.7033,
+    "accuracy_ci": [
+     0.6688,
+     0.7356
+    ]
+   },
+   "baseline_model_identity": {
+    "method": "baseline_model_identity",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.5149,
+    "auroc_pooled_ci": [
+     0.4965,
+     0.5345
+    ],
+    "auroc_within_task": 0.5123,
+    "auroc_within_task_ci": [
+     0.503,
+     0.5217
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.6201,
+    "accuracy_ci": [
+     0.5712,
+     0.667
+    ]
+   },
+   "baseline_heuristics_lr": {
+    "method": "baseline_heuristics_lr",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.5728,
+    "auroc_pooled_ci": [
+     0.5219,
+     0.626
+    ],
+    "auroc_within_task": 0.5737,
+    "auroc_within_task_ci": [
+     0.5347,
+     0.6073
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.6201,
+    "accuracy_ci": [
+     0.5675,
+     0.6653
+    ]
+   },
+   "baseline_bag_of_actions_lr": {
+    "method": "baseline_bag_of_actions_lr",
+    "n_runs": 3630,
+    "n_tasks": 124,
+    "n_tasks_within": 119,
+    "auroc_pooled": 0.6089,
+    "auroc_pooled_ci": [
+     0.5668,
+     0.6506
+    ],
+    "auroc_within_task": 0.5504,
+    "auroc_within_task_ci": [
+     0.5066,
+     0.5908
+    ],
+    "n_task_fold_groups": 412,
+    "accuracy": 0.6198,
+    "accuracy_ci": [
+     0.5732,
+     0.6668
+    ]
+   }
+  }
+ }
+}
