@@ -38,3 +38,6 @@
 - For a log from one of our tasks, the page uses that task's own graph with the run left out; otherwise the cross-task atlas.
 - Lift card removed from the page; lift stays in the README.
 - To record: drop one of your own sessions from `~/.claude/projects/<project>/`. Don't commit it.
+
+## Redesign (Dec 12, ~01:15 IST)
+- Site restyled as a printed monitor strip (light paper, ink trace, red point of no return). Hero is now the strip of the real held-out failed run; your own log prints a second strip plus the step rows. Explore page shares the new style. Same data, same parser (tests/test_site_parser.py passes). README image docs/hero.jpg updated.

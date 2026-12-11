@@ -27,10 +27,10 @@
     return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("");
   }
   function advColor(adv, rate, n) {
-    if (rate != null && n >= 10 && rate < 0.05) return "#e8453c";
-    if (adv == null) return "#5b6167";
+    if (rate != null && n >= 10 && rate < 0.05) return "#c02f29";
+    if (adv == null) return "#a89c8e";
     const t = Math.min(1, Math.abs(adv) / 0.35);
-    return adv >= 0 ? mix("8d9298", "44c283", t) : mix("8d9298", "f4a62a", t);
+    return adv >= 0 ? mix("a89c8e", "2b7448", t) : mix("a89c8e", "d98a0b", t);
   }
 
   function milestoneName(m) {
@@ -118,7 +118,7 @@
       let d;
       if (simple) {
         const mx = ax + Math.max(10, (bx - ax) / 2);
-        el("path", { class: "track", d: `M${ax},${ay} H${mx} V${by} H${bx}`, stroke: "#4a5056", "stroke-linejoin": "round",
+        el("path", { class: "track", d: `M${ax},${ay} H${mx} V${by} H${bx}`, stroke: "#c3b6a5", "stroke-linejoin": "round",
           "stroke-width": (1 + 5 * Math.sqrt(e.n / maxN)).toFixed(2) }, gTracks);
         continue;
       }
@@ -172,7 +172,7 @@
         if (run) {
           line(run, "run-path", upto);
           const i = run[Math.min(upto ?? run.length - 1, run.length - 1)];
-          if (pos[i]) el("circle", { cx: pos[i][0], cy: pos[i][1], r: 7, fill: "none", stroke: "#ddd8cc", "stroke-width": 2 }, gPaths);
+          if (pos[i]) el("circle", { cx: pos[i][0], cy: pos[i][1], r: 7, fill: "none", stroke: "#1f1b18", "stroke-width": 2 }, gPaths);
         }
       },
       select(i) { circles[i] && circles[i].dispatchEvent(new Event("click")); },

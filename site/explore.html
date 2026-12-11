@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explore runs. Check Agent</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4a62a' d='M7 4h8v2h-3v2h4l2 2h2V8h2v9h-2v-2h-2l-3 3H9l-2-2H5v2H3V9h2v2h2V9l1-1h2V6H7z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c02f29' d='M7 4h8v2h-3v2h4l2 2h2V8h2v9h-2v-2h-2l-3 3H9l-2-2H5v2H3V9h2v2h2V9l1-1h2V6H7z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <style>
-  .tabs { display: flex; gap: 6px; margin: 8px 0 20px; }
-  .tabs button { background: transparent; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px; cursor: pointer; color: var(--dim); font-weight: 600; }
-  .tabs button[aria-selected="true"] { color: var(--dial); border-color: var(--dim); background: var(--panel); }
+  .tabs { display: flex; gap: 6px; margin: 18px 0 16px; }
+  .tabs button { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 2px; margin-right: 18px; cursor: pointer; color: var(--dim); font-family: var(--cond); font-weight: 700; font-size: 20px; }
+  .tabs button[aria-selected="true"] { color: var(--dial); border-bottom-color: var(--red); }
   .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 320px; gap: 0; min-height: 70vh; }
   .list { border-right: 1px solid var(--rule); overflow: auto; max-height: 78vh; }
-  .list input { width: calc(100% - 24px); margin: 12px; background: #121416; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; color: var(--dial); font: inherit; font-size: 14px; }
+  .list input { width: calc(100% - 24px); margin: 12px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; color: var(--dial); font: inherit; font-size: 14px; }
   .list button { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--rule); padding: 10px 14px; cursor: pointer; font-size: 13px; }
   .list button:hover, .list button[aria-current="true"] { background: var(--panel-2); }
   .list .t { font-weight: 600; word-break: break-all; }
-  .list .m { color: var(--dim); font-family: var(--mono); font-variation-settings: "wdth" 85; font-size: 11px; margin-top: 2px; }
+  .list .m { color: var(--dim); font-family: var(--mono); font-size: 11px; margin-top: 2px; }
   .center { min-width: 0; display: flex; flex-direction: column; }
   .center .head { padding: 14px 18px; border-bottom: 1px solid var(--rule); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
   .center .subway-scroll { padding: 12px 8px; flex: 1; }
   .side { border-left: 1px solid var(--rule); padding: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; overflow: auto; max-height: 78vh; }
   .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
   .kv dt { color: var(--dim); }
-  .kv dd { margin: 0; font-family: var(--mono); font-variation-settings: "wdth" 85; font-size: 12px; word-break: break-all; }
+  .kv dd { margin: 0; font-family: var(--mono); font-size: 12px; word-break: break-all; }
   .moves div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 2px 0; }
   select, .btn { background: var(--panel-2); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; color: var(--dial); font: inherit; font-size: 13px; }
   .btn { cursor: pointer; font-weight: 600; }
@@ -34,8 +34,8 @@
   .atlas table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .atlas td, .atlas th { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .atlas th { color: var(--dim); font-weight: 500; }
-  .atlas td.n { font-family: var(--mono); font-variation-settings: "wdth" 85; white-space: nowrap; }
-  .bar-ci { position: relative; height: 10px; width: 140px; background: #121416; border-radius: 2px; }
+  .atlas td.n { font-family: var(--mono); white-space: nowrap; }
+  .bar-ci { position: relative; height: 10px; width: 140px; background: var(--paper-2); border-radius: 2px; }
   .bar-ci i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
   .bar-ci b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--dial); }
   .bar-ci .zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--faint); left: 50%; }
@@ -76,7 +76,7 @@
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
-  $("brand").insertAdjacentHTML("afterbegin", CA.cel("amber", "Check Agent"));
+  $("brand").insertAdjacentHTML("afterbegin", CA.cel("red", "Check Agent"));
   const [S, tasks, R] = await Promise.all([CA.load("data/summary.json"), CA.load("data/tasks.json"), CA.load("data/replay.json")]);
 
   // tabs
@@ -142,7 +142,7 @@
   // atlas
   const A = S.atlas;
   $("a-tasks").textContent = A.meta.n_tasks;
-  const ci = (adv, lo, hi) => { const s = (v) => 50 + v * 125; return `<div class="bar-ci"><span class="zero"></span><i style="left:${s(lo)}%;width:${s(hi) - s(lo)}%;background:${adv >= 0 ? "rgba(68,194,131,.45)" : "rgba(244,166,42,.45)"}"></i><b style="left:${s(adv)}%"></b></div>`; };
+  const ci = (adv, lo, hi) => { const s = (v) => 50 + v * 125; return `<div class="bar-ci"><span class="zero"></span><i style="left:${s(lo)}%;width:${s(hi) - s(lo)}%;background:${adv >= 0 ? "rgba(43,116,72,.45)" : "rgba(217,138,11,.5)"}"></i><b style="left:${s(adv)}%"></b></div>`; };
   $("a-beh").innerHTML = `<table><tr><th>habit</th><th>effect</th><th></th><th>tasks</th></tr>${A.behaviors.map((b) =>
     `<tr><td>${b.label}</td><td class="n ${b.adv >= 0 ? "pos" : "neg"}">${CA.pts(b.adv)}</td><td>${ci(b.adv, b.lo, b.hi)}</td><td class="n">${b.tasks}</td></tr>`).join("")}</table>`;
   const st = [...A.states_best.slice(0, 6), ...A.states_worst.slice(0, 6)];
