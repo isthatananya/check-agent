@@ -22,3 +22,4 @@ One line each: what, why, alternative.
 - Claude Code sample labelled "ends amber", not red. Why: none of the 23 bench transcripts goes red; we don't fake one. Alt: commit a private session (rejected: privacy).
 - Logs from a known task are lit from that task's graph with the run left out (same leave-one-run-out rule as the replay). Why: sharper and matches the hero story. Alt: atlas only.
 - Simplified map: forward edges with n >= 3, orthogonal routing, islands dropped. Why: readable at a glance. Full map stays on explore.html.
+- Vercel project root directory set to site/ (framework none). Why: linking connected the GitHub repo and a push built the repo root, which 404d. Alt: unlink git and deploy by CLI only.
