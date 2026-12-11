@@ -132,7 +132,9 @@ def run_one(name: str, cond: str, seed: int, model: str, max_turns: int, atlas_s
         out, timed_out = (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), True
     secs = round(time.time() - t0, 1)
     TRANSCRIPTS.mkdir(parents=True, exist_ok=True)
-    (TRANSCRIPTS / f"{safe}.jsonl").write_text(out, encoding="utf-8")
+    # Keep the agent conversation and result; drop "system" events (local environment metadata).
+    kept = [l for l in out.splitlines() if l.startswith("{") and '"type":"system"' not in l[:40]]
+    (TRANSCRIPTS / f"{safe}.jsonl").write_text("\n".join(kept) + "\n", encoding="utf-8")
     tokens, stats = tokens_from_stream(out.splitlines(), initial)
     g = grade(name, repo)
     tokens = tokens + ["submit"]
