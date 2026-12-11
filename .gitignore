@@ -13,3 +13,4 @@ node_modules/
 runs_tmp/
 CLAUDE.md
 work/
+bench/__pycache__/
