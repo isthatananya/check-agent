@@ -238,12 +238,12 @@ def atlas_for_browser() -> dict:
                   for r in c.execute(
             "MATCH (p:Pattern {kind: 'state'}) RETURN p.key AS key, p.label AS label, p.n_runs AS n, "
             "p.n_tasks AS tasks, p.mean_adv AS adv, p.ci_lo AS lo, p.ci_hi AS hi, p.pooled_rate AS rate, "
-            "p.dead AS dead, p.low_support AS low").fetchall()}
+            "p.dead AS dead, p.low_support AS low, p.n_resolved AS k").fetchall()}
         leads = {}
         for r in c.execute(
             "MATCH (a:Pattern)-[l:LEADS_TO]->(b:Pattern) WHERE l.n >= 10 AND l.n_tasks >= 3 "
             "RETURN a.key AS a, l.action AS action, b.key AS b, l.n AS n, l.n_tasks AS tasks, "
-            "l.mean_adv AS adv, l.ci_lo AS lo, l.ci_hi AS hi").fetchall():
+            "l.mean_adv AS adv, l.ci_lo AS lo, l.ci_hi AS hi, l.n_resolved AS k").fetchall():
             d = r.data()
             leads.setdefault(d.pop("a"), []).append({k: (round(v, 9) if isinstance(v, float) else v) for k, v in d.items()})
     rng = random.Random(3)

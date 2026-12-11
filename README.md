@@ -2,6 +2,8 @@
 
 **A check-engine light for AI agents.**
 
+**Live: https://check-agent-relate.vercel.app** -- drop your agent's log (Claude Code `.jsonl` or SWE-agent `.traj`) and see the step where it went wrong. Parsed in your browser; nothing is uploaded.
+
 > Your agent didn't fail at step 40. It failed at step 4. It just didn't know yet.
 
 Evals tell you *if* a coding agent failed. Check Agent tells you *where*. It merges 28,165 real SWE-agent runs on 620 tasks into Relate graphs, one per task, where runs that reach the same state share one node. Every edge carries a success rate computed from real outcomes. From that it finds each task's **wrong turn** (the state where winners and losers split), the **points of no return**, and a cross-task **atlas** of what winning runs do next. A live agent asks the atlas over MCP, mid-task: "I'm in this state. How did runs like me do, and what did the winners do next?"

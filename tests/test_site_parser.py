@@ -1,0 +1,76 @@
+"""The in-browser parser (site/parse.js) + grammar (site/cluster.js walk) must agree with Python.
+
+Runs the real JS under node on
+  * every Claude Code bench transcript (vs checkagent.live.tokens_from_stream), and
+  * 40 SWE-agent trajectories from the dataset (vs checkagent.grammar.walk_messages),
+then compares action tokens and the final state key from checkagent.check.
+"""
+import gzip
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from checkagent.check import check
+from checkagent.grammar import walk_actions, walk_messages
+from checkagent.live import tokens_from_stream
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "bench"))
+NODE = shutil.which("node")
+pytestmark = pytest.mark.skipif(not NODE, reason="needs node")
+
+JS = r"""
+const fs = require('fs'); const P = require(process.argv[1]);
+global.window = {}; require(process.argv[2]); const walk = window.CA.walk;
+const out = {};
+for (const f of JSON.parse(fs.readFileSync(0, 'utf8'))) {
+  const r = P.parse(fs.readFileSync(f, 'utf8'), f); const t = P.tokens(r.steps);
+  out[f] = {format: r.format, tokens: t, key: walk(t)};
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def run_js(files):
+    # cluster.js expects a browser; give it a stub document so only the pure functions load.
+    stub = ROOT / "tests" / "fixtures" / "_cluster_node.js"
+    src = (ROOT / "site" / "cluster.js").read_text(encoding="utf-8")
+    stub.write_text("global.document = {createElementNS(){return {setAttribute(){}, appendChild(){}}}};\n" + src, encoding="utf-8")
+    r = subprocess.run([NODE, "-e", JS, str(ROOT / "site" / "parse.js"), str(stub)], input=json.dumps([str(f) for f in files]),
+                       capture_output=True, text=True, encoding="utf-8", check=True)
+    return json.loads(r.stdout)
+
+
+def test_claude_code_transcripts_match_python():
+    from tasks import TASKS
+    files = sorted((ROOT / "bench" / "transcripts").glob("*.jsonl"))
+    assert files
+    js = run_js(files)
+    for f in files:
+        task = next(t for t in TASKS if f"_{t}_" in f.name)
+        py, _ = tokens_from_stream(f.read_text(encoding="utf-8").splitlines(), set(TASKS[task]["files"]))
+        py = py + ["submit"]
+        got = js[str(f)]
+        assert got["format"] == "Claude Code session"
+        assert got["tokens"] == py, f.name
+        assert got["key"] == check(py)["state"] == walk_actions(py)[-1]
+
+
+def test_swe_agent_trajectories_match_python(tmp_path):
+    files = []
+    with gzip.open(ROOT / "tests" / "fixtures" / "swe_runs.jsonl.gz", "rt", encoding="utf-8") as fh:
+        rows = [json.loads(l) for l in fh]
+    for i, r in enumerate(rows):
+        p = tmp_path / f"{i}.traj"
+        p.write_text(json.dumps({"trajectory": r["trajectory"]}), encoding="utf-8")
+        files.append(p)
+    js = run_js(files)
+    for p, r in zip(files, rows):
+        py = [s.action + ("!" if s.error else "") for s in walk_messages(r["trajectory"])]
+        assert js[str(p)]["tokens"] == py, r["id"]
+        if py:
+            assert js[str(p)]["key"] == walk_actions(py)[-1]

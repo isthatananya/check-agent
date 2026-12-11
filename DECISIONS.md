@@ -17,3 +17,8 @@ One line each: what, why, alternative.
 - Viewer and landing page share one renderer in site/ (index.html + explore.html) instead of a separate viewer/ folder. Why: one subway-map implementation. Alt: duplicate code in viewer/index.html.
 - Hero replay uses the within-task leave-one-run-out light, not the atlas. Why: the atlas is a cross-task prior and too blunt for one task. For a failed run, leaving it out can only raise the rates it sees, so the light errs toward green. The run is chosen by a fixed rule in scripts/export_viewer.py and labelled an illustration.
 - Site not deployed (owner's call); `make demo` serves it locally.
+- Deployed site/ to Vercel (project check-agent-relate). Why: user reversed the no-deploy call in the UX revamp. Alt: GitHub Pages.
+- Browser parser mirrors Python exactly (Bash `cat` -> view, `grep` -> search, python script -> run_repro), checked by a node-vs-Python test. Why: one grammar, two runtimes, no drift. Alt: a looser JS-only mapping.
+- Claude Code sample labelled "ends amber", not red. Why: none of the 23 bench transcripts goes red; we don't fake one. Alt: commit a private session (rejected: privacy).
+- Logs from a known task are lit from that task's graph with the run left out (same leave-one-run-out rule as the replay). Why: sharper and matches the hero story. Alt: atlas only.
+- Simplified map: forward edges with n >= 3, orthogonal routing, islands dropped. Why: readable at a glance. Full map stays on explore.html.

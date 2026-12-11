@@ -1,5 +1,8 @@
 # Check Agent: Devpost submission
 
+**Live site:** https://check-agent-relate.vercel.app
+**Repo:** https://github.com/isthatananya/check-agent
+
 **Tagline:** A check-engine light for AI agents. Evals tell you if. Check Agent tells you where.
 
 ## Inspiration

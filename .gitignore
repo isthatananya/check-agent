@@ -14,3 +14,5 @@ runs_tmp/
 CLAUDE.md
 work/
 bench/__pycache__/
+tests/fixtures/_cluster_node.js
+.vercel

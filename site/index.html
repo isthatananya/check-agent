@@ -4,134 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check Agent. A check-engine light for AI agents.</title>
-<meta name="description" content="Check Agent merges 28,165 real coding-agent runs into Relate graphs, finds the step where a run was lost, and warns a live agent before it gets there.">
+<meta name="description" content="Drop your coding agent's log and see the step where it went wrong. Built from 28,165 real agent runs in Relate graphs. Runs in your browser; nothing is uploaded.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4a62a' d='M7 4h8v2h-3v2h4l2 2h2V8h2v9h-2v-2h-2l-3 3H9l-2-2H5v2H3V9h2v2h2V9l1-1h2V6H7z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <style>
-  .hero { padding-top: 20px; }
-  .hero h1 { max-width: 24ch; }
+  .hero { padding-top: 26px; }
+  .hero h1 { max-width: 22ch; }
   .hero .lede { margin-top: 14px; }
-  .hero .race { margin-top: 28px; }
-  .race { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
-  .race-main { padding: 22px 22px 16px; border-right: 1px solid var(--rule); min-width: 0; }
-  .race-side { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-  .race-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .race-head .who { font-size: 15px; color: var(--dim); }
-  .race-head .who b { color: var(--dial); font-weight: 600; }
-  #race { width: 100%; height: auto; display: block; margin-top: 10px; }
-  #race .axis { fill: var(--faint); font: 500 10px var(--mono); }
-  #race .base { stroke: var(--faint); stroke-dasharray: 3 5; }
-  #race .ghost { fill: none; stroke: var(--ghost); stroke-width: 2.5; stroke-dasharray: 6 6; }
-  #race .seg { stroke-width: 3.5; stroke-linecap: round; }
-  #race .dot { stroke: var(--graphite); stroke-width: 2; }
-  #race .split { stroke: var(--red); stroke-width: 1; stroke-dasharray: 2 4; }
-  .legend { display: flex; gap: 22px; font-size: 13px; color: var(--dim); margin-top: 8px; flex-wrap: wrap; }
-  .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--dial); vertical-align: middle; margin-right: 6px; }
-  .legend i.g { border-top: 2.5px dashed var(--ghost); }
-  .light-big { display: flex; align-items: center; gap: 14px; }
-  .light-big .cel { font-size: 58px; }
-  .light-big .state { font-weight: 700; font-variation-settings: "wdth" 112; font-size: 20px; }
-  .gauge { width: 100%; height: auto; }
-  .gauge .arc { fill: none; stroke: var(--rule); stroke-width: 10; }
-  .gauge .needle { stroke: var(--dial); stroke-width: 3; stroke-linecap: round; transition: transform .45s cubic-bezier(.3,1.4,.5,1); transform-origin: 110px 104px; }
-  .gauge text { fill: var(--dim); font: 500 10px var(--mono); }
-  .gauge .val { fill: var(--dial); font: 500 22px var(--mono); }
-  .caption { min-height: 118px; font-size: 15px; line-height: 1.5; }
-  .caption b { color: var(--dial); }
-  .caption .red { color: var(--red); font-weight: 600; }
-  .ctrl { display: flex; gap: 10px; align-items: center; }
+
+  .drop { margin-top: 30px; border: 2px dashed var(--rule); border-radius: 16px; background: var(--panel); padding: 38px 28px 30px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; display: block; position: relative; }
+  .drop:hover, .drop.over { border-color: var(--amber); background: #23231f; }
+  .drop .cel { font-size: 54px; color: var(--amber); }
+  .drop .big { font-weight: 800; font-variation-settings: "wdth" 115; font-size: clamp(22px, 2.6vw, 32px); margin: 10px 0 6px; }
+  .drop .sub { color: var(--dim); font-size: 15px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .privacy { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--dim); }
+  .samples { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+  .samples > span { color: var(--dim); font-size: 14px; }
+  .sbtn { background: var(--panel-2); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 14px; cursor: pointer; font-weight: 600; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+  .sbtn:hover { border-color: var(--dim); }
+  .sbtn .cel { font-size: 18px; }
+  .paste { margin-top: 14px; }
+  .paste summary { cursor: pointer; color: var(--dim); font-size: 14px; }
+  .paste textarea { width: 100%; min-height: 110px; margin-top: 10px; background: #121416; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; color: var(--dial); font: 13px/1.5 var(--mono); font-variation-settings: "wdth" 85; resize: vertical; }
+  .paste .btn { margin-top: 8px; }
   .btn { background: var(--panel-2); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 14px; cursor: pointer; font-weight: 600; font-size: 14px; }
   .btn:hover { border-color: var(--dim); }
-  .stepinfo { font-size: 13px; color: var(--dim); margin-top: 6px; min-height: 20px; }
-  @media (max-width: 900px) { .race { grid-template-columns: 1fr; } .race-main { border-right: 0; border-bottom: 1px solid var(--rule); } }
+  .errmsg { color: var(--amber); margin-top: 14px; }
 
-  .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-  @media (max-width: 860px) { .split2 { grid-template-columns: 1fr; gap: 28px; } }
-  .facts { display: grid; gap: 18px; margin-top: 8px; }
-  .fact { display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 16px; }
-  .fact .v { font: 500 30px/1 var(--mono); font-variation-settings: "wdth" 80; color: var(--amber); }
-  .fact p { margin: 0; color: var(--dim); }
-  .fact p b { color: var(--dial); font-weight: 600; }
+  .result { margin-top: 34px; }
+  .result[hidden] { display: none; }
+  .verdict { padding: 24px 26px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+  .verdict .cel { font-size: 66px; }
+  .verdict .line { font-weight: 800; font-variation-settings: "wdth" 112; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.2; }
+  .verdict .meta { color: var(--dim); font-size: 14px; margin-top: 6px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border-top: 1px solid var(--rule); border-radius: 0 0 14px 14px; overflow: hidden; }
+  .strip div { background: var(--panel); padding: 14px 18px; }
+  .strip .n { font: 500 24px/1 var(--mono); font-variation-settings: "wdth" 80; }
+  .strip .l { color: var(--dim); font-size: 13px; margin-top: 6px; }
+  @media (max-width: 760px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+  .tl-head { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 10px; gap: 12px; flex-wrap: wrap; }
+  .tl-head label { font-size: 14px; color: var(--dim); display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .tl-head input { accent-color: var(--amber); width: 16px; height: 16px; }
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 52px; top: 10px; bottom: 10px; width: 2px; background: var(--rule); }
+  .step { display: grid; grid-template-columns: 34px 28px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 8px 6px 8px 0; position: relative; }
+  .step .i { font: 500 12px/22px var(--mono); color: var(--faint); text-align: right; }
+  .step .dot { width: 16px; height: 16px; border-radius: 50%; margin: 3px 0 0 6px; border: 3px solid var(--graphite); position: relative; z-index: 1; }
+  .step .dot.green { background: var(--green); } .step .dot.amber { background: var(--amber); } .step .dot.red { background: var(--red); } .step .dot.unknown { background: var(--faint); }
+  .step .what { font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+  .step .what .e { color: var(--amber); }
+  .step.red .what .e { color: var(--red); }
+  .step .sub { color: var(--dim); font-size: 13px; }
+  .step .odds { font: 500 12px/22px var(--mono); font-variation-settings: "wdth" 85; color: var(--dim); white-space: nowrap; }
+  .step.turn { background: linear-gradient(90deg, rgba(244,166,42,.10), transparent 75%); border-radius: 8px; }
+  .step.turn.isred { background: linear-gradient(90deg, rgba(232,69,60,.14), transparent 75%); }
+  .step.dead .what { color: var(--dim); }
+  .callout { grid-column: 3 / 5; margin-top: 10px; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--amber); border-radius: 8px; padding: 12px 14px; font-size: 14px; }
+  .step.isred .callout { border-left-color: var(--red); }
+  .callout .moves { display: grid; gap: 4px; margin-top: 6px; }
+  .callout .moves div { display: flex; justify-content: space-between; gap: 14px; }
+  .det { display: none; font: 500 11px/1.6 var(--mono); font-variation-settings: "wdth" 85; color: var(--faint); }
+  .timeline.details .det { display: block; }
+  .collapsed-note { color: var(--faint); font-size: 13px; padding: 4px 0 4px 80px; }
 
-  .map-wrap { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; }
-  .map-wrap .subway-scroll { padding: 14px 8px 8px; border-right: 1px solid var(--rule); }
-  .inspect { padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
-  .inspect h3 { font-size: 17px; }
-  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
-  .kv dt { color: var(--dim); }
-  .kv dd { margin: 0; font-family: var(--mono); font-variation-settings: "wdth" 85; font-size: 13px; }
-  .moves { display: grid; gap: 6px; font-size: 13px; }
-  .moves div { display: flex; justify-content: space-between; gap: 10px; }
-  @media (max-width: 900px) { .map-wrap { grid-template-columns: 1fr; } .map-wrap .subway-scroll { border-right: 0; border-bottom: 1px solid var(--rule); } }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .stats3 .bezel { padding: 20px; }
+  .stats3 .v { font: 500 32px/1 var(--mono); font-variation-settings: "wdth" 80; color: var(--amber); }
+  .stats3 p { color: var(--dim); margin: 10px 0 0; font-size: 15px; }
+  @media (max-width: 900px) { .stats3 { grid-template-columns: 1fr; } }
+  .mapbox { margin-top: 16px; padding: 14px 8px 6px; }
+  .legend { display: flex; gap: 22px; font-size: 13px; color: var(--dim); margin: 8px 12px 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--dial); vertical-align: middle; margin-right: 6px; }
+  .legend i.g { border-top: 2.5px dashed var(--ghost); }
+  .legend i.k { border-top: 3px solid #4a5056; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .two .bezel { padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .two p { margin: 0; color: var(--dim); }
+  pre.code { background: #121416; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; font-size: 12.5px; line-height: 1.7; overflow-x: auto; white-space: pre; }
+  .prompt { color: var(--faint); user-select: none; }
+  table.mini { border-collapse: collapse; font-size: 14px; width: 100%; }
+  table.mini td, table.mini th { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); }
+  table.mini th { color: var(--dim); font-weight: 500; }
+  table.mini td.n { font-family: var(--mono); font-variation-settings: "wdth" 85; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
 
-  .ask { margin-top: 32px; padding: 22px; }
-  .ask form { display: flex; gap: 10px; }
-  .ask input { flex: 1; background: #121416; border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; color: var(--dial); font: inherit; }
-  .ask input::placeholder { color: var(--faint); }
-  .qs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .qs button { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--dim); cursor: pointer; }
+  .ask { margin-top: 28px; padding: 22px; }
+  .qs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qs button { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 13px; font-size: 14px; color: var(--dim); cursor: pointer; }
   .qs button:hover, .qs button[aria-pressed="true"] { color: var(--dial); border-color: var(--dim); }
-  .answer { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-  .answer .out { font-size: 14px; }
-  .answer table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .answer td, .answer th { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .answer { margin-top: 18px; font-size: 15px; }
+  .answer table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  .answer td, .answer th { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .answer th { color: var(--dim); font-weight: 500; }
   .answer td.n { font-family: var(--mono); font-variation-settings: "wdth" 85; white-space: nowrap; }
-  @media (max-width: 860px) { .answer { grid-template-columns: 1fr; } }
-
-  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-  .results .bezel { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .results svg { width: 100%; height: auto; }
-  .results svg text { fill: var(--dim); font: 500 10px var(--mono); }
-  .results .note { font-size: 13px; color: var(--dim); margin: 0; }
-  .results .big { font: 500 26px/1.1 var(--mono); font-variation-settings: "wdth" 80; }
-  @media (max-width: 980px) { .results { grid-template-columns: 1fr; } }
-
-  .install { margin-top: 28px; display: grid; gap: 14px; }
-  .install pre { background: #121416; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; font-size: 13px; line-height: 1.7; overflow-x: auto; white-space: pre; }
-  .install .prompt { color: var(--faint); user-select: none; }
-
-  .cta { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
-  .cta a { text-decoration: none; }
-  .btn-primary { background: var(--amber); color: #1a1408; border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 700; font-size: 15px; display: inline-block; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-ghost { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 17px; font-weight: 600; font-size: 15px; display: inline-block; }
-  .btn-ghost:hover { border-color: var(--dim); }
-
-  .try { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .try-in { padding: 22px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 16px; }
-  .try-out { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
-  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .pad button { background: var(--panel-2); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 8px; cursor: pointer; text-align: left; }
-  .pad button:hover { border-color: var(--dim); }
-  .pad b { display: block; font-size: 14px; }
-  .pad span { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; }
-  .errtoggle { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dim); }
-  .errtoggle input { accent-color: var(--amber); width: 18px; height: 18px; }
-  .history { min-height: 44px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #121416; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; }
-  .history .tok { font: 500 12px var(--mono); font-variation-settings: "wdth" 85; background: var(--panel-2); border-radius: 4px; padding: 3px 7px; cursor: pointer; }
-  .history .tok.e { color: var(--amber); }
-  .history .tok:hover { text-decoration: line-through; }
-  .history .hint { color: var(--faint); font-size: 13px; }
-  .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--dim); }
-  .presets button { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 11px; font-size: 13px; color: var(--dim); cursor: pointer; }
-  .presets button:hover { color: var(--dial); border-color: var(--dim); }
-  .verdict { display: flex; gap: 16px; align-items: center; }
-  .verdict .cel { font-size: 64px; }
-  .verdict .l { font-weight: 800; font-variation-settings: "wdth" 115; font-size: 24px; }
-  .verdict .odds { font: 500 15px var(--mono); font-variation-settings: "wdth" 85; color: var(--dim); }
-  .nextlist { display: grid; gap: 6px; font-size: 14px; }
-  .nextlist div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
-  .cmd { font-size: 12px; }
-  @media (max-width: 900px) { .try { grid-template-columns: 1fr; } .try-in { border-right: 0; border-bottom: 1px solid var(--rule); } .pad { grid-template-columns: repeat(2, 1fr); } }
-
-  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-  .ways .bezel { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-  .ways p { margin: 0; color: var(--dim); font-size: 15px; }
-  .ways pre { background: #121416; border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre; }
-  @media (max-width: 980px) { .ways { grid-template-columns: 1fr; } }
+  .answer details { margin-top: 14px; }
+  .answer summary { cursor: pointer; color: var(--dim); font-size: 14px; }
+  .answer .cypher { margin-top: 8px; }
   footer { border-top: 1px solid var(--rule); margin-top: 96px; padding: 28px 0 40px; color: var(--dim); font-size: 14px; }
-  .err { color: var(--amber); padding: 20px; }
 </style>
 </head>
 <body>
@@ -139,298 +109,290 @@
   <header class="bar">
     <a class="brand" href="./" id="brand">Check Agent</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#try">Check a run</a>
-      <a href="#where">Where runs fail</a>
-      <a href="#numbers">Results</a>
-      <a href="#plug">Use it</a>
+      <a href="#check">Check a log</a>
+      <a href="#trust">Why trust it</a>
+      <a href="#agent">Use it</a>
       <a href="explore.html">Explore runs</a>
       <a href="https://github.com/isthatananya/check-agent">GitHub</a>
     </nav>
   </header>
 
   <main>
-  <section class="hero" aria-labelledby="hook">
+  <section class="hero" id="check" aria-labelledby="hook">
     <h1 class="display" id="hook">Your agent didn't fail at step 40. It failed at step 4. It just didn't know yet.</h1>
-    <p class="lede">Check Agent is a check-engine light for coding agents. It merges <span class="tele" data-k="runs">28,165</span> real agent runs into Relate graphs, finds the step where each failed run was lost, and tells a live agent while there is still time to turn back.</p>
-    <div class="cta"><a class="btn-primary" href="#try">Check a run</a><a class="btn-ghost" href="#plug">Add it to your agent</a></div>
+    <p class="lede">Check Agent is a check-engine light for coding agents, built from 28,165 real agent runs. Give it a log and it shows the step where the run went wrong, and what winning runs did from there.</p>
 
-    <div class="race bezel" id="race-panel">
-      <div class="race-main">
-        <div class="race-head">
-          <div class="who">Replaying a real failed run on a task <b id="r-task"></b> held out from training. The dashed line is a winning run of the same task.</div>
-        </div>
-        <svg id="race" viewBox="0 0 760 300" role="img" aria-label="Odds of resolving at each step, for the failed run and a winning run"></svg>
-        <div class="legend"><span><i></i>this run</span><span><i class="g"></i>a winning run of the same task</span><span>dotted: the task's base rate</span></div>
-        <div class="stepinfo" id="r-step" aria-live="polite"></div>
-      </div>
-      <div class="race-side">
-        <div class="light-big"><span id="r-cel"></span><div><div class="state" id="r-light">Ready</div><div class="small dim" id="r-sub">odds vs this task's base rate</div></div></div>
-        <svg class="gauge" id="gauge" viewBox="0 0 220 124" aria-hidden="true"></svg>
-        <div class="caption" id="r-cap" aria-live="polite"></div>
-        <div class="ctrl"><button class="btn" id="r-play" type="button">Replay</button><a class="small" href="explore.html#replay">Step through it</a></div>
-      </div>
+    <label class="drop" id="drop" for="file">
+      <span id="drop-cel"></span>
+      <div class="big">Drop your agent's log. See where it went wrong.</div>
+      <div class="sub">A Claude Code session <code>.jsonl</code>, a SWE-agent <code>.traj</code>, or click to choose a file.</div>
+      <input type="file" id="file" accept=".jsonl,.json,.traj,.txt,.log">
+    </label>
+    <div class="privacy">
+      <span>Read in your browser. Nothing is uploaded.</span>
+      <span>Claude Code keeps sessions in <code>~/.claude/projects/&lt;project&gt;/&lt;session&gt;.jsonl</code></span>
     </div>
+    <div class="samples" id="samples">
+      <span>Try a sample:</span>
+      <button class="sbtn" type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task"><span data-l="red"></span>SWE-agent run that failed</button>
+      <button class="sbtn" type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task"><span data-l="green"></span>SWE-agent run that won</button>
+      <button class="sbtn" type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench"><span data-l="amber"></span>Claude Code run, ends amber</button>
+    </div>
+    <details class="paste">
+      <summary>Or paste a log, or one command per line</summary>
+      <textarea id="pasted" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
+      <button class="btn" type="button" id="paste-go">Check it</button>
+    </details>
+    <p class="errmsg" id="err" role="alert" hidden></p>
 
-    <div class="odo" id="odo" aria-label="What is in the graphs">
-      <div><div class="n" data-k="runs">0</div><div class="l">agent runs, each a path</div></div>
-      <div><div class="n" data-k="tasks">0</div><div class="l">tasks, one Relate store each</div></div>
-      <div><div class="n" data-k="states">0</div><div class="l">merged states</div></div>
-      <div><div class="n" data-k="relationships">0</div><div class="l">relationships</div></div>
-      <div><div class="n" data-k="atlas_runs">0</div><div class="l">runs in the atlas, live ones included</div></div>
+    <div class="result" id="result" hidden aria-live="polite">
+      <div class="bezel">
+        <div class="verdict" id="verdict"></div>
+        <div class="strip" id="strip"></div>
+      </div>
+      <div class="tl-head">
+        <h3 id="tl-title">Step by step</h3>
+        <label><input type="checkbox" id="details"> Details: state keys and confidence intervals</label>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
     </div>
   </section>
 
-  <section id="try" aria-labelledby="try-h">
-    <h2 class="display" id="try-h">Check a run. No install, no sign-in.</h2>
-    <p class="lede">Tap the steps your agent took, in order. Tick "it errored" before tapping a step whose output was an error or a failing test. The light comes from the real atlas: 22,827 runs on 496 tasks.</p>
-    <div class="try bezel">
-      <div class="try-in">
-        <div class="pad" id="pad" aria-label="Add a step"></div>
-        <label class="errtoggle"><input type="checkbox" id="errchk"> it errored (traceback, failing tests, rejected edit)</label>
-        <div><div class="small dim" style="margin-bottom:6px">Your run so far (click a step to remove it)</div><div class="history" id="history" aria-live="polite"></div></div>
-        <div class="presets"><span>Or load one:</span><button data-p="search view edit! edit! edit!">Stuck on a rejected edit</button><button data-p="search view view submit">Submitted without a fix</button><button data-p="search view create run_repro! edit run_repro">Fixed and verified</button><button data-p="">Clear</button></div>
+  <section id="trust" aria-labelledby="trust-h">
+    <h2 class="display" id="trust-h">Why trust it</h2>
+    <p class="lede">The light is not a model's opinion. It is a count: of the real runs that reached the same state, how many went on to win, compared with their own task's base rate. 28,165 SWE-agent runs on 620 tasks, merged into one Relate graph per task. The numbers below are on 124 tasks held out while the graphs were built.</p>
+    <div class="stats3" id="stats3"></div>
+    <div class="bezel mapbox">
+      <div class="subway-scroll" id="map" tabindex="0" aria-label="State graph of one task, scroll horizontally"></div>
+      <div class="legend"><span><i></i>the failed sample run</span><span><i class="g"></i>a winning run of the same task</span><span><i class="k"></i>paths taken by 3 or more runs</span><span id="map-task"></span></div>
+    </div>
+    <p class="small dim">Each station is a state, merged across runs: what the agent just did, and whether it has reproduced the bug, edited source, run the tests, or got them passing. Station colour: how often runs from there won, against the task's base rate. <a href="explore.html">Explore all 133 tasks with a wrong turn.</a></p>
+  </section>
+
+  <section id="agent" aria-labelledby="agent-h">
+    <h2 class="display" id="agent-h">Put it in your agent</h2>
+    <div class="two">
+      <div class="bezel">
+        <h3>One line for Claude Code</h3>
+        <p>The atlas is one Relate file, served read-only over MCP. No server to host, no account.</p>
+<pre class="code"><span class="prompt">$ </span>git clone https://github.com/isthatananya/check-agent && cd check-agent
+<span class="prompt">$ </span>claude mcp add checkagent -- relate serve --mcp stdio \
+    --database "$(pwd)/data/atlas.rl" --read-only
+<span class="prompt">$ </span>cp -r skill/check-agent ~/.claude/skills/</pre>
       </div>
-      <div class="try-out" id="verdict" aria-live="polite"></div>
+      <div class="bezel">
+        <h3>When it checks itself</h3>
+        <p>The skill tells the agent to call the atlas before its first edit to source, right after any error, and before it says it is done. It sends its own step history and gets back the light, the odds and what winners did next. Any MCP host works: the server is plain stdio.</p>
+        <p class="small">Needs the Relate CLI: <code>curl -sSfL https://relatedb.ai/install.sh | bash</code></p>
+      </div>
     </div>
   </section>
 
-  <section id="where" aria-labelledby="where-h">
-    <div class="split2">
-      <div>
-        <h2 class="display" id="where-h">Evals tell you if. Check Agent tells you where.</h2>
-        <p class="lede">Runs of the same task that land in the same state merge into one station. Each station knows how many runs passed through and how many of them won. Where winners and losers split, there is a wrong turn.</p>
+  <section id="pipeline" aria-labelledby="pipe-h">
+    <h2 class="display" id="pipe-h">Put it in your pipeline</h2>
+    <div class="two">
+      <div class="bezel">
+        <h3>Check any run from the command line</h3>
+<pre class="code"><span class="prompt">$ </span>pip install -r requirements.txt
+<span class="prompt">$ </span>python -m checkagent check --trajectory run.json --json
+<span class="prompt">$ </span>python -m checkagent check --trajectory run.json --all-steps
+<span class="prompt">$ </span>python -m checkagent check --actions "search view edit! edit!"</pre>
+        <p>Takes SWE-agent trajectories or a list of steps. Same rules as this page.</p>
       </div>
-      <div class="facts" id="facts"></div>
+      <div class="bezel">
+        <h3>Stop doomed runs early</h3>
+        <p>Stop a run when it enters a state from which few of the task's other runs won. On held-out runs:</p>
+        <table class="mini" id="stoptable"></table>
+        <p class="small">Points of no return are task-specific, so this uses per-task graphs. Build them from your own runs with <code>make graphs</code>.</p>
+      </div>
     </div>
-    <div class="map-wrap bezel">
-      <div class="subway-scroll" id="map" tabindex="0" aria-label="State graph, scroll horizontally"></div>
-      <aside class="inspect" id="inspect" aria-live="polite"></aside>
-    </div>
-    <p class="small dim" id="map-note"></p>
   </section>
 
-  <section aria-labelledby="ask-h">
-    <h2 class="display" id="ask-h">Ask the atlas what winners did.</h2>
-    <p class="lede">The atlas pools <span class="tele" data-k="atlas_tasks">496</span> training tasks. Every effect is measured against the same task, so hard tasks can't fake it. Each answer below is a saved Cypher query run against <code>data/atlas.rl</code>.</p>
+  <section id="ask" aria-labelledby="ask-h">
+    <h2 class="display" id="ask-h">Ask the atlas</h2>
+    <p class="lede">Each answer is a saved Cypher query, run against <code>data/atlas.rl</code>. Effects are measured against the same task, so hard tasks can't fake them.</p>
     <div class="ask bezel">
-      <form id="ask-form" role="search">
-        <label class="small dim" for="ask-in" hidden>Question</label>
-        <input id="ask-in" placeholder="Try: what do winning runs do after a failing test?" autocomplete="off">
-        <button class="btn" type="submit">Ask</button>
-      </form>
       <div class="qs" id="qs"></div>
-      <div class="answer"><div class="out" id="ask-out"></div><pre class="cypher" id="ask-cy"></pre></div>
-    </div>
-  </section>
-
-  <section id="numbers" aria-labelledby="num-h">
-    <h2 class="display" id="num-h">The numbers, held out, with confidence intervals.</h2>
-    <p class="lede">Measured on 124 tasks the graphs never saw while being built. Where a baseline is close, it says so.</p>
-    <div class="results">
-      <div class="bezel" id="res-auc"></div>
-      <div class="bezel" id="res-stop"></div>
-      <div class="bezel" id="res-lift"></div>
-    </div>
-  </section>
-
-  <section id="plug" aria-labelledby="plug-h">
-    <h2 class="display" id="plug-h">How to use it</h2>
-    <p class="lede">Check Agent is open source and runs on your machine. The whole atlas is one file. Nothing to sign up for.</p>
-    <div class="ways">
-      <div class="bezel"><h3>In the browser</h3><p>Check a run by hand, explore all 133 tasks with a wrong turn, step through any run.</p><p><a href="#try">Check a run</a> or <a href="explore.html">explore runs</a>.</p></div>
-      <div class="bezel"><h3>Inside your coding agent</h3><p>Add the atlas as an MCP server. The skill tells the agent to check itself before its first edit, after any error, and before it finishes.</p>
-<pre>claude mcp add checkagent -- relate serve \
-  --mcp stdio --database "$(pwd)/data/atlas.rl" --read-only
-cp -r skill/check-agent ~/.claude/skills/</pre></div>
-      <div class="bezel"><h3>In your eval or RL pipeline</h3><p>Check any partial run from the command line, or stop runs that hit a point of no return to save compute.</p>
-<pre>python -m checkagent check \
-  --actions "search view edit! edit!"
-python -m checkagent check --trajectory run.json --json</pre></div>
-    </div>
-    <div class="install">
-      <h3>Run it yourself in two minutes</h3>
-<pre><span class="prompt">$ </span>git clone https://github.com/isthatananya/check-agent && cd check-agent
-<span class="prompt">$ </span>pip install -r requirements.txt
-<span class="prompt">$ </span>python -m checkagent.demo     # no API keys, no downloads: reads the committed .rl stores, opens this site</pre>
+      <div class="answer" id="answer"></div>
     </div>
   </section>
   </main>
 
   <footer>
     <p>Every failed run, warning the next one.</p>
-    <p>Built on <a href="https://relatedb.ai">Relate</a> single-file graph stores. Data: the <a href="https://huggingface.co/datasets/nebius/SWE-agent-trajectories">nebius/SWE-agent-trajectories</a> dataset. No model touches a label, a state or a verdict. <a href="https://github.com/isthatananya/check-agent">Source</a>.</p>
+    <p>Built on <a href="https://relatedb.ai">Relate</a> single-file graph stores. Data: <a href="https://huggingface.co/datasets/nebius/SWE-agent-trajectories">nebius/SWE-agent-trajectories</a>. No model touches a label, a state or a verdict. <a href="https://github.com/isthatananya/check-agent">Source and full results</a>.</p>
   </footer>
 </div>
 
 <script src="cluster.js"></script>
+<script src="parse.js"></script>
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
-  document.getElementById("brand").insertAdjacentHTML("afterbegin", CA.cel("amber", "Check Agent"));
-  let S, R, T;
+  $("brand").insertAdjacentHTML("afterbegin", CA.cel("amber", "Check Agent"));
+  $("drop-cel").innerHTML = CA.cel("amber", "check engine light");
+  document.querySelectorAll("[data-l]").forEach((n) => (n.innerHTML = CA.cel(n.dataset.l)));
+  function showErr(m) { $("err").textContent = m; $("err").hidden = !m; }
+  let S, ATL, R, T;
   try {
-    [S, R] = await Promise.all([CA.load("data/summary.json"), CA.load("data/replay.json")]);
+    [S, ATL, R] = await Promise.all([CA.load("data/summary.json"), CA.load("data/atlas.json"), CA.load("data/replay.json")]);
     T = await CA.load(`data/task/${R.task}.json`);
-  } catch (e) {
-    document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="err">${e.message}</p>`);
-    return;
-  }
-  const C = S.counters;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) { showErr(e.message); return; }
+  CA.checkSelfTest(ATL);
 
-  // ---------- odometers ----------
-  document.querySelectorAll("[data-k]").forEach((n) => { if (!n.closest("#odo")) n.textContent = CA.num(C[n.dataset.k]); });
-  const odo = [...document.querySelectorAll("#odo .n")];
-  function spin() {
-    odo.forEach((n) => {
-      const target = C[n.dataset.k], t0 = performance.now(), dur = 1400;
-      const tick = (t) => {
-        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        n.textContent = CA.num(Math.round(target * e));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      reduce ? (n.textContent = CA.num(target)) : requestAnimationFrame(tick);
+  // ---------- input ----------
+  const drop = $("drop");
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+  $("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ""; });
+  function readFile(f) {
+    if (f.size > 60e6) return showErr("That file is over 60 MB. Try a single session file.");
+    const r = new FileReader();
+    r.onload = () => analyse(r.result, f.name);
+    r.onerror = () => showErr("Could not read that file.");
+    r.readAsText(f);
+  }
+  $("paste-go").addEventListener("click", () => analyse($("pasted").value, "pasted log"));
+  $("samples").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const t = await (await fetch(b.dataset.s)).text();
+    analyse(t, b.dataset.n);
+  });
+
+  // ---------- analysis ----------
+  const VERB = { search: "searched", view: "read a file", create: "created a file", edit: "edited source", edit_test: "edited a test or scratch file",
+    run_repro: "ran a script", run_tests: "ran the tests", submit: "finished", other: "did something else" };
+  function moveText(m) {
+    const err = String(m.b).endsWith("X1");
+    let t = VERB[m.action] || m.action;
+    if (m.action === "run_tests" || m.action === "run_repro") t += err ? ", and it failed" : ", and it passed";
+    else if (err) t += m.action === "edit" ? ", and the edit was rejected" : ", and it errored";
+    return t[0].toUpperCase() + t.slice(1);
+  }
+  const won = (m) => m.k != null ? `${Math.round(100 * m.k / m.n)}% won, n=${CA.num(m.n)}` : `n=${CA.num(m.n)}`;
+  const errWordFor = (a) => ({ edit: "rejected", edit_test: "rejected", run_tests: "tests failed", run_repro: "errored", create: "failed", submit: "after an error" }[a] || "errored");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // If the log comes from one of our 620 tasks, use that task's own graph (sharper than the
+  // cross-task atlas), leaving this run out of every count when we can identify it.
+  async function taskGraph(id) {
+    if (!id) return null;
+    try { const res = await fetch(`data/task/${id}.json`); return res.ok ? await res.json() : null; } catch { return null; }
+  }
+  function taskCheck(G, keys, runId) {
+    const idx = Object.fromEntries(G.nodes.map((n, i) => [n.key, i]));
+    const runs = G.runs.filter((x) => x.id !== runId);
+    const left = runs.length < G.runs.length;
+    const base = runs.filter((x) => x.resolved).length / runs.length;
+    let last = "green";
+    return keys.map((key) => {
+      const ni = idx[key];
+      let n = 0, k = 0; const nxt = {};
+      if (ni != null) for (const x of runs) {
+        const pos = x.path.indexOf(ni);
+        if (pos < 0) continue;
+        n++; if (x.resolved) k++;
+        for (let j = 0; j < x.path.length - 1; j++) if (x.path[j] === ni) {
+          const b = G.nodes[x.path[j + 1]].key, m = (nxt[b] = nxt[b] || { action: b.split("|")[1], b, n: 0, k: 0, ids: new Set() });
+          if (!m.ids.has(x.id)) { m.ids.add(x.id); m.n++; if (x.resolved) m.k++; }
+        }
+      }
+      const rate = n ? k / n : null;
+      if (n >= 5) last = n >= 10 && rate < 0.05 ? "red" : rate < base ? "amber" : "green";
+      const best = Object.values(nxt).filter((m) => m.n >= 3).map((m) => ({ ...m, adv: m.k / m.n - base })).sort((a, b) => b.adv - a.adv);
+      return { state: key, light: n >= 5 ? last : last, task: true, n, k, rate, base, adv: rate == null ? null : rate - base, best, leftOut: left };
     });
   }
-  new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { spin(); ob.disconnect(); } }, { threshold: .4 }).observe($("odo"));
 
-  // ---------- ghost race ----------
-  $("r-task").textContent = R.task.replace("__", "/");
-  const run = R.steps, ghost = R.ghost.lights, base = R.base_rate_excl_this_run;
-  const fill = (arr) => { let last = arr[0].rate ?? base; return arr.map((s) => (last = s.rate ?? last)); };
-  const rr = fill(run), gr = fill(ghost);
-  const N = Math.max(rr.length, gr.length);
-  const svg = $("race"), W = 760, H = 300, L = 44, Rm = 16, Tm = 14, B = 30;
-  const X = (i) => L + (i / (N - 1)) * (W - L - Rm), Y = (v) => Tm + (1 - v) * (H - Tm - B);
-  const col = { green: "#44c283", amber: "#f4a62a", red: "#e8453c", unknown: "#5b6167" };
-  let html = "";
-  for (const v of [0, .25, .5, .75, 1]) html += `<text class="axis" x="${L - 8}" y="${Y(v) + 3}" text-anchor="end">${v * 100}%</text>`;
-  for (let i = 0; i < N; i += 5) html += `<text class="axis" x="${X(i)}" y="${H - 8}" text-anchor="middle">${i === 0 ? "step 0" : i}</text>`;
-  html += `<line class="base" x1="${L}" x2="${W - Rm}" y1="${Y(base)}" y2="${Y(base)}"/>`;
-  html += `<text class="axis" x="${W - Rm}" y="${Y(base) - 6}" text-anchor="end">task base rate ${CA.pct(base)}</text>`;
-  html += `<polyline class="ghost" id="g-line" points=""/>`;
-  html += `<g id="segs"></g><line class="split" id="split" x1="0" x2="0" y1="${Tm}" y2="${H - B}" opacity="0"/><circle class="dot" id="dot" r="6" cx="${X(0)}" cy="${Y(rr[0])}" fill="#44c283"/>`;
-  svg.innerHTML = html;
+  async function analyse(text, name) {
+    showErr("");
+    let r;
+    try { r = CAParse.parse(text, name); } catch (e) { return showErr(e.message); }
+    if (!r.steps.length) return showErr("No agent steps found in that log.");
+    const toks = CAParse.tokens(r.steps);
+    const G = await taskGraph(r.meta && r.meta.instance_id);
+    const tc = G ? taskCheck(G, toks.map((_, i) => CA.walk(toks.slice(0, i + 1))), r.meta.run_id) : null;
+    const rows = [];
+    let dead = false;
+    toks.forEach((_, i) => {
+      const v = tc ? { ...tc[i], fromState: false, milestoneAdv: null } : CA.check(ATL, toks.slice(0, i + 1));
+      if (v.light === "red") dead = true;   // once past a dead state, the light stays red
+      rows.push({ ...v, light: dead ? "red" : v.light, ownLight: v.light, adv: tc ? v.adv : v.fromState ? v.p.adv : v.milestoneAdv, step: r.steps[i] });
+    });
+    r.source = tc ? `Lights from this task's own graph (${G.task.id.replace("__", "/")}: ${G.runs.length} runs${tc[0].leftOut ? ", this run left out" : ""})` : "Lights from the cross-task atlas (22,827 runs, 496 tasks)";
+    const firstRed = rows.findIndex((x) => x.light === "red");
+    const firstAmber = rows.findIndex((x) => x.light === "amber" || x.light === "red");
+    const turn = firstRed >= 0 ? firstRed : firstAmber;
+    const final = rows[rows.length - 1];
+    const recovered = firstRed < 0 && firstAmber >= 0 && final.light === "green";
+    const below = rows.filter((x) => x.light === "amber" || x.light === "red").length;
+    const lbl = (i) => `step ${i + 1} (${esc(r.steps[i].label)}${r.steps[i].error ? ", " + errWordFor(r.steps[i].action) : ""})`;
 
-  // gauge
-  const gauge = $("gauge");
-  const ang = (v) => -90 + v * 180;
-  const arcPt = (v, r) => { const a = (ang(v) - 90) * Math.PI / 180; return [110 + r * Math.cos(a), 104 + r * Math.sin(a)]; };
-  const [bx1, by1] = arcPt(base, 84), [bx2, by2] = arcPt(base, 100);
-  gauge.innerHTML = `<path class="arc" d="M18,104 A92,92 0 0 1 202,104"/>
-    <path d="M18,104 A92,92 0 0 1 ${arcPt(0.05, 92).join(",")}" fill="none" stroke="#e8453c" stroke-width="10"/>
-    <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#ddd8cc" stroke-width="2"/>
-    <text x="${bx2}" y="${by2 - 4}" text-anchor="middle">base</text>
-    <text x="14" y="120">0%</text><text x="206" y="120" text-anchor="end">100%</text>
-    <line class="needle" id="needle" x1="110" y1="104" x2="110" y2="22"/>
-    <text class="val" id="g-val" x="110" y="96" text-anchor="middle"></text>`;
+    let line, light;
+    if (firstRed >= 0) { light = "red"; line = `Passed the point of no return at ${lbl(firstRed)}, then kept going for ${rows.length - 1 - firstRed} more steps.`; }
+    else if (firstAmber >= 0 && !recovered) { light = "amber"; line = `Fell below the odds at ${lbl(firstAmber)} and ended there.`; }
+    else if (recovered) { light = "green"; line = `Dipped below the odds at ${lbl(firstAmber)}, then got back on track.`; }
+    else { light = "green"; line = "On track the whole way: every step was at or above the odds for runs like it."; }
+    const outcome = r.meta && r.meta.resolved != null ? (r.meta.resolved ? "This run did resolve" : "This run did not resolve") : null;
+    const meta = [r.format, esc(name), outcome, r.checks ? `The agent checked itself ${r.checks} times` : null, r.source].filter(Boolean).join(". ");
+    $("verdict").innerHTML = `${CA.cel(light)}<div><div class="line">${line}</div><div class="meta">${meta}.</div></div>`;
+    $("strip").innerHTML = [
+      [rows.length, "steps read"],
+      [turn >= 0 ? `step ${turn + 1}` : "none", firstRed >= 0 ? "went red" : "went amber"],
+      [firstRed >= 0 ? rows.length - 1 - firstRed : 0, "steps after the point of no return"],
+      [below, "steps below the odds"],
+    ].map(([n, l]) => `<div><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 
-  const wtStep = R.wrong_turn_step, red = R.first_red_step, w = R.wrong_turn;
-  const redStep = run[red];
-  function caption(i) {
-    if (i < red) return `<b>${CA.pct(run[i].rate ?? base)}</b> of this task's other runs that reached this state went on to win. So far, so good.`;
-    if (i < run.length - 1) return `<span class="red">Step ${red}: the light goes red.</span> Its first edit to the source was rejected. <b>${redStep.k} of the ${redStep.n}</b> other runs that hit this state ever resolved. The winners' first edit went through, and <b>${CA.pct(w.winners_rate)}</b> of those ${w.winners_n} runs won.`;
-    return `It kept going for <b>${R.steps_after_red} more steps</b> after the light went red, and never resolved. ${CA.pct(base)} of runs on this task did.`;
+    // Long runs: fold long stretches of green steps far from the turn.
+    const keep = new Set();
+    rows.forEach((x, i) => { if (i < 3 || i >= rows.length - 3 || x.light !== "green" || Math.abs(i - turn) <= 2 || r.steps[i].error) keep.add(i); });
+    let html = "", skipped = 0;
+    rows.forEach((x, i) => {
+      if (rows.length > 40 && !keep.has(i)) { skipped++; return; }
+      if (skipped) { html += `<li class="collapsed-note">${skipped} more steps on track</li>`; skipped = 0; }
+      const s = x.step, isTurn = i === turn;
+      const errTxt = s.error ? ` <span class="e">${errWordFor(s.action)}</span>` : "";
+      const sub = [s.result, x.light === "red" && i > firstRed ? "past the point of no return" : null].filter(Boolean).join(". ");
+      let call = "";
+      if (isTurn) {
+        const moves = x.best.slice(0, 3), nxt = r.steps[i + 1];
+        const head = x.task ? (x.ownLight === "red" ? `${x.k} of the ${x.n} other runs that reached this state ever won.` : `${x.k} of the ${x.n} other runs that reached this state won (${CA.pct(x.rate)}), against ${CA.pct(x.base)} for the task.`)
+          : x.ownLight === "red" ? "Under 5% of the runs that reached this state ever won." : `Runs in this state did ${CA.pts(x.adv)} against their own task's base rate.`;
+        call = `<div class="callout"><b>${head}</b>
+          ${moves.length ? `<div class="small dim" style="margin-top:6px">Runs that got here did next:</div><div class="moves">${moves.map((m) => `<div><span>${moveText(m)}</span><span class="tele ${m.adv >= 0 ? "pos" : "neg"}">${won(m)}</span></div>`).join("")}</div>` : ""}
+          ${i > 0 && x.ownLight === "red" && rows[i - 1].best && rows[i - 1].best.length && rows[i - 1].best[0].adv > 0 ? `<div class="small dim" style="margin-top:10px">One step earlier, at step ${i}, the best move was:</div><div class="moves"><div><span>${moveText(rows[i - 1].best[0])}</span><span class="tele pos">${won(rows[i - 1].best[0])}</span></div></div>` : ""}
+          ${nxt ? `<div class="small" style="margin-top:8px">This run did next: ${esc(nxt.label)}${nxt.error ? ", " + errWordFor(nxt.action) : ""}.</div>` : ""}</div>`;
+      }
+      const det = x.task ? `<span class="det">${x.state}   ${x.k} of ${x.n} other runs here won${x.rate == null ? "" : ` (${CA.pct(x.rate)})`}, task base rate ${CA.pct(x.base)}${x.n < 5 ? "; under 5 runs, light carried over" : ""}</span>` : `<span class="det">${x.state}${x.fromState ? `   ${CA.num(x.p.n)} runs, ${x.p.tasks} tasks, 95% CI ${CA.pts(x.p.lo)} to ${CA.pts(x.p.hi)}` : x.milestoneAdv != null ? "   rare state: estimate from runs at the same milestones" : "   not in the atlas"}</span>`;
+      html += `<li class="step ${x.light}${isTurn ? " turn" : ""}${isTurn && x.light === "red" ? " isred" : ""}${x.light === "red" && i > firstRed ? " dead" : ""}">
+        <span class="i">${i + 1}</span><span class="dot ${x.light}" title="${x.light}"></span>
+        <div class="what">${esc(s.label)}${errTxt}${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${det}</div>
+        <span class="odds" title="vs the task's base rate">${x.adv == null ? "" : CA.pts(x.adv)}</span>${call}</li>`;
+    });
+    if (skipped) html += `<li class="collapsed-note">${skipped} more steps on track</li>`;
+    $("timeline").innerHTML = html;
+    $("tl-title").textContent = `Step by step: ${rows.length} steps`;
+    $("result").hidden = false;
+    $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
-  let timer = null;
-  function show(i) {
-    const s = run[Math.min(i, run.length - 1)];
-    const end = i >= run.length - 1;
-    const light = end ? "red" : s.light;
-    $("r-cel").innerHTML = CA.cel(light);
-    $("r-light").textContent = end ? "Run failed" : light === "red" ? "Point of no return" : light === "amber" ? "Below this task's odds" : "On track";
-    $("r-light").style.color = light === "red" ? "var(--red)" : light === "amber" ? "var(--amber)" : "var(--dial)";
-    const v = rr[Math.min(i, rr.length - 1)];
-    $("needle").style.transform = `rotate(${ang(v)}deg)`;
-    $("g-val").textContent = CA.pct(v);
-    $("r-sub").textContent = s.n >= 5 ? `${s.k} of ${s.n} other runs here won` : "few runs here yet";
-    $("r-cap").innerHTML = caption(i);
-    $("r-step").textContent = `Step ${i} of ${run.length - 1}: ${s.label}`;
-    // run segments up to i
-    let segs = "";
-    for (let j = 1; j <= Math.min(i, rr.length - 1); j++)
-      segs += `<line class="seg" x1="${X(j - 1)}" y1="${Y(rr[j - 1])}" x2="${X(j)}" y2="${Y(rr[j])}" stroke="${col[run[j].light]}"/>`;
-    $("segs").innerHTML = segs;
-    $("g-line").setAttribute("points", gr.slice(0, Math.min(i, gr.length - 1) + 1).map((v, j) => `${X(j)},${Y(v)}`).join(" "));
-    const k = Math.min(i, rr.length - 1);
-    $("dot").setAttribute("cx", X(k)); $("dot").setAttribute("cy", Y(rr[k])); $("dot").setAttribute("fill", col[run[k].light]);
-    const sp = $("split");
-    if (i >= red) { sp.setAttribute("x1", X(red)); sp.setAttribute("x2", X(red)); sp.setAttribute("opacity", 1); } else sp.setAttribute("opacity", 0);
-  }
-  function play() {
-    clearInterval(timer);
-    let i = 0; show(0);
-    timer = setInterval(() => {
-      i++;
-      show(i);
-      if (i >= N - 1) clearInterval(timer);
-    }, i === red ? 1400 : 620);
-  }
-  $("r-play").addEventListener("click", play);
-  if (reduce) show(N - 1);
-  else new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { play(); ob.disconnect(); } }, { threshold: .35 }).observe($("race-panel"));
+  $("details").addEventListener("change", (e) => $("timeline").classList.toggle("details", e.target.checked));
 
-
-  // ---------- check a run ----------
-  const ATL = await CA.load("data/atlas.json");
-  CA.checkSelfTest(ATL);
-  const PAD = [["search", "Search", "grep, find, ls"], ["view", "Read a file", "open, cat"], ["create", "Create a file", "a new script"],
-    ["edit", "Edit source", "change the code"], ["edit_test", "Edit a test", "or a scratch script"], ["run_repro", "Run a script", "python repro.py"],
-    ["run_tests", "Run tests", "pytest, tox"], ["submit", "Submit", "declare done"], ["other", "Other", "anything else"]];
-  let hist = [];
-  $("pad").innerHTML = PAD.map(([a, t, d]) => `<button type="button" data-a="${a}"><b>${t}</b><span>${d}</span></button>`).join("");
-  $("pad").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; hist.push(b.dataset.a + ($("errchk").checked ? "!" : "")); $("errchk").checked = false; renderCheck(); });
-  $("history").addEventListener("click", (e) => { const t = e.target.closest(".tok"); if (!t) return; hist.splice(+t.dataset.i, 1); renderCheck(); });
-  document.querySelector(".presets").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; hist = b.dataset.p ? b.dataset.p.split(" ") : []; renderCheck(); });
-  const NAME = Object.fromEntries(PAD.map(([a, t]) => [a, t.toLowerCase()]));
-  function renderCheck() {
-    $("history").innerHTML = hist.length ? hist.map((t, i) => `<span class="tok ${t.endsWith("!") ? "e" : ""}" data-i="${i}" title="remove">${t}</span>`).join("") : '<span class="hint">No steps yet. Tap one on the left.</span>';
-    const v = CA.check(ATL, hist);
-    const head = { green: "On track", amber: "Below this task's odds", red: "Point of no return", unknown: "Not enough runs here" }[v.light];
-    const adv = v.fromState ? v.p.adv : v.milestoneAdv;
-    let html = `<div class="verdict">${CA.cel(v.light)}<div><div class="l" style="color:${v.light === "red" ? "var(--red)" : v.light === "amber" ? "var(--amber)" : "var(--dial)"}">${head}</div>
-      <div class="odds">${adv == null ? "no estimate" : CA.pts(adv) + " vs the task's base rate"}</div></div></div>`;
-    html += `<p class="small">${v.p ? v.p.label[0].toUpperCase() + v.p.label.slice(1) + "." : "A state no run in the atlas reached."}${v.fromState ? ` Seen in ${CA.num(v.p.n)} runs on ${v.p.tasks} tasks; 95% CI ${CA.pts(v.p.lo)} to ${CA.pts(v.p.hi)}.` : v.milestoneAdv != null ? " Rare state: estimate from runs at the same milestones." : ""}</p>`;
-    if (v.best.length) {
-      html += `<div class="small dim">What runs that got here did next, best first</div><div class="nextlist">${v.best.map((m) =>
-        `<div><span>${NAME[m.action]}${m.b.endsWith("X1") ? ", and it errored" : ""}</span><span class="tele ${m.adv >= 0 ? "pos" : "neg"}">${CA.pts(m.adv)} <span class="dim">n=${m.n}</span></span></div>`).join("")}</div>`;
-      if (v.worst && !v.best.includes(v.worst)) html += `<div class="small">Avoid: ${NAME[v.worst.action]}${v.worst.b.endsWith("X1") ? " that errors" : ""} <span class="tele neg">${CA.pts(v.worst.adv)}</span> <span class="dim tele">n=${v.worst.n}</span></div>`;
-    }
-    const acts = JSON.stringify(hist);
-    html += `<div class="small dim">Same check from a terminal, or from an agent over MCP:</div>
-      <pre class="cypher cmd">python -m checkagent check --actions "${hist.join(" ")}"
-# MCP: read_cypher(queries/09_check_me.cypher, {"actions": ${acts}})</pre>`;
-    $("verdict").innerHTML = html;
-  }
-  hist = "search view edit! edit! edit!".split(" ");
-  renderCheck();
-
-  // ---------- facts ----------
-  const h = S.headlines;
-  $("facts").innerHTML = [
-    [`${h.pct_steps_after_point_of_no_return.value}%`, `of all agent steps on held-out tasks came <b>after the run had already lost</b>: past a state that under 5% of the task's other runs ever recovered from.`],
-    [`step ${h.median_step_failed_runs_became_dead.value}`, `is when the median doomed run crossed its point of no return. It then kept going for a median <b>${h.median_steps_wasted_after_no_return.value} more steps</b>.`],
-    [`${h.wrong_turn_failed_runs.pct_took_bad_branch}%`, `of failed runs on tasks with a wrong turn took <b>the losing branch</b> there, at a median step of ${h.wrong_turn_failed_runs.median_step}.`],
-  ].map(([v, t]) => `<div class="fact"><div class="v">${v}</div><p>${t}</p></div>`).join("");
-
-  // ---------- subway map ----------
-  const sw = CA.subway($("map"), T, { paths: [R.path_idx, R.ghost.path_idx], onPick: inspect });
+  // ---------- why trust it ----------
+  const h = S.headlines, es = S.early_stop.within_task;
+  $("stats3").innerHTML = [
+    [`${h.pct_steps_after_point_of_no_return.value}%`, "of all agent steps came after the run had already lost: past a state that under 5% of the task's other runs recovered from."],
+    [`step ${h.median_step_failed_runs_became_dead.value}`, `is when the median doomed run crossed that line. It then kept going for ${h.median_steps_wasted_after_no_return.value} more steps.`],
+    [`${es[1].steps_saved_pct}%`, `of steps saved by stopping runs at a point of no return, for ${es[1].wins_lost_pct}% of wins lost.`],
+  ].map(([v, t]) => `<div class="bezel"><div class="v">${v}</div><p>${t}</p></div>`).join("");
+  const sw = CA.subway($("map"), T, { simple: true, minRuns: 3, paths: [R.path_idx, R.ghost.path_idx] });
   sw.drawPaths(R.path_idx, R.ghost.path_idx);
-  $("map-note").textContent = `${T.task.id}: ${T.task.n_runs} runs merged into ${T.nodes.length} states. Station size is how many runs passed through; colour is the share that won against the task's ${CA.pct(T.task.base_rate)} base rate (green above, amber below, red where under 5% of at least 10 runs won). Solid white line: the replayed run. Dashed: the winning run. Stations with fewer than 3 runs are hidden.`;
-  function inspect(i, n) {
-    const out = T.edges.filter((e) => e.a === i && e.n >= 2).sort((a, b) => b.rate - a.rate || b.n - a.n).slice(0, 5);
-    const q = `MATCH (s:State {key: '${n.key}'})-[e:NEXT]->(n:State)\nWHERE e.n >= 2\nRETURN s.n_runs, s.rate, s.ci_lo, s.ci_hi,\n       e.action, n.key, e.n, e.rate\nORDER BY e.rate DESC`;
-    $("inspect").innerHTML = `<h3>${n.label}</h3>
-      <dl class="kv"><dt>state</dt><dd>${n.key}</dd><dt>runs here</dt><dd>${n.n} (${n.k} won)</dd>
-      <dt>won from here</dt><dd>${CA.pct(n.rate)} <span class="dim">95% CI ${CA.pct(n.lo)} to ${CA.pct(n.hi)}</span></dd>
-      <dt>vs task</dt><dd class="${n.adv >= 0 ? "pos" : "neg"}">${CA.pts(n.adv)}</dd></dl>
-      <div><div class="small dim" style="margin-bottom:6px">What runs did next</div><div class="moves">${out.map((e) =>
-        `<div><span>${e.action} <span class="dim">to ${T.nodes[e.b].key.slice(0, 8)}${T.nodes[e.b].key.endsWith("X1") ? ", error" : ""}</span></span><span class="tele ${e.rate >= T.task.base_rate ? "pos" : "neg"}">${CA.pct(e.rate)} of ${e.n}</span></div>`).join("") || '<span class="dim">no next steps with 2+ runs</span>'}</div></div>
-      <pre class="cypher">${CA.cypherHTML(q)}</pre>`;
-  }
-  const wtIdx = T.nodes.findIndex((n) => n.key === w.wrong_turn_state);
-  sw.select(wtIdx);
-  sw.scrollTo(wtIdx, $("map"));
+  $("map-task").textContent = `${T.task.id.replace("__", "/")}: ${T.task.n_runs} runs, ${T.nodes.length} states`;
+  sw.scrollTo(T.nodes.findIndex((n) => n.key === R.wrong_turn.wrong_turn_state), $("map"));
+
+  // ---------- pipeline ----------
+  $("stoptable").innerHTML = `<tr><th>stop when under</th><th>steps saved</th><th>tokens saved</th><th>wins lost</th></tr>` +
+    es.map((e) => `<tr><td class="n">${e.threshold * 100}% won</td><td class="n">${e.steps_saved_pct}%</td><td class="n">${e.tokens_saved_pct}%</td><td class="n">${e.wins_lost_pct}%</td></tr>`).join("");
 
   // ---------- ask ----------
   const asks = S.asks;
@@ -439,78 +401,24 @@ python -m checkagent check --trajectory run.json --json</pre></div>
   function answer(i) {
     const a = asks[i];
     document.querySelectorAll("#qs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.i == i));
-    $("ask-cy").innerHTML = CA.cypherHTML(a.cypher.trim());
-    let out = `<h3>${a.q}</h3>`;
+    let out = "";
     if (a.file.startsWith("09")) {
       const r = a.rows[0];
-      out += `<p>${CA.cel(r.light)} <b>${r.light}</b>: ${r.meaning}. Runs in this state did <b class="${(r.adv_vs_task_base_rate ?? 0) >= 0 ? "pos" : "neg"}">${CA.pts(r.adv_vs_task_base_rate)}</b> against their own task's base rate (95% CI ${CA.pts(r.adv_ci95[0])} to ${CA.pts(r.adv_ci95[1])}; ${CA.num(r.runs_seen)} runs, ${r.tasks_seen} tasks).</p>`;
-      if (r.best_next.length) out += `<table><tr><th>next</th><th>vs task</th><th>runs</th></tr>${r.best_next.map((m) => `<tr><td>${m.action}</td><td class="n">${CA.pts(m.adv)}</td><td class="n">${m.runs}</td></tr>`).join("")}</table>`;
-      out += `<p class="small dim">Parameters: <code>${JSON.stringify(a.params)}</code></p>`;
+      out += `<p>${CA.cel(r.light)} <b>${r.light}</b>. ${r.meaning[0].toUpperCase() + r.meaning.slice(1)}. Runs in this state did <b class="${(r.adv_vs_task_base_rate ?? 0) >= 0 ? "pos" : "neg"}">${CA.pts(r.adv_vs_task_base_rate)}</b> against their own task's base rate (${CA.num(r.runs_seen)} runs, ${r.tasks_seen} tasks).</p>`;
+      if (r.best_next.length) out += `<table><tr><th>what runs did next</th><th>vs task</th><th>won</th></tr>${r.best_next.map((m) =>
+        `<tr><td>${moveText({ action: m.action, b: m.next_state })}</td><td class="n">${CA.pts(m.adv)}</td><td class="n">${Math.round(100 * m.resolved_runs / m.runs)}% of ${m.runs}</td></tr>`).join("")}</table>`;
+    } else if (a.file.startsWith("04")) {
+      out += `<table><tr><th>what runs did next</th><th>vs task</th><th>runs</th></tr>${a.rows.map((m) =>
+        `<tr><td>${moveText({ action: m.next_action, b: m.next_state })}</td><td class="n">${CA.pts(m.advantage)}</td><td class="n">${m.runs}</td></tr>`).join("")}</table>`;
     } else {
-      const cols = Object.keys(a.rows[0]).filter((k) => !["meaning", "from_state", "from_advantage"].includes(k)).slice(0, 4);
+      const cols = Object.keys(a.rows[0]).filter((k) => !["behavior", "state", "from_state", "from_advantage", "ci95", "ci95_pts", "pooled_rate", "dead"].includes(k)).slice(0, 4);
       out += `<table><tr>${cols.map((c) => `<th>${c.replace(/_/g, " ")}</th>`).join("")}</tr>${a.rows.map((r) => `<tr>${cols.map((c, j) => `<td class="${j ? "n" : ""}">${fmt(r[c])}</td>`).join("")}</tr>`).join("")}</table>`;
     }
-    $("ask-out").innerHTML = out;
+    out += `<details><summary>Show the Cypher</summary><pre class="cypher">${CA.cypherHTML(a.cypher.trim())}</pre>${Object.keys(a.params).length ? `<p class="small dim">Parameters: <code>${JSON.stringify(a.params)}</code></p>` : ""}</details>`;
+    $("answer").innerHTML = out;
   }
   $("qs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) answer(+b.dataset.i); });
-  $("ask-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = $("ask-in").value.toLowerCase();
-    let best = 0, score = -1;
-    asks.forEach((a, i) => { const s = a.words.filter((w) => q.includes(w)).length; if (s > score) { score = s; best = i; } });
-    if (score <= 0) { $("ask-out").innerHTML = `<p>No saved query matches that yet. Pick one of the questions above, or run any Cypher against <code>data/atlas.rl</code> with <code>relate query</code>.</p>`; $("ask-cy").textContent = ""; return; }
-    answer(best);
-  });
   answer(0);
-
-  // ---------- results ----------
-  const M = S.metrics.by_k;
-  const methods = [["graph_within_task_path", "Task graph", "#ddd8cc"], ["baseline_heuristics_lr", "Heuristics", "#8d9298"], ["baseline_bag_of_actions_lr", "Bag of actions", "#5b6167"]];
-  {
-    const w = 300, hgt = 170, l = 30, b = 22, ks = ["3", "5", "10"];
-    const y = (v) => 8 + (1 - (v - 0.45) / 0.25) * (hgt - b - 8);
-    let s = `<svg viewBox="0 0 ${w} ${hgt}" role="img" aria-label="Within-task AUROC by steps seen">`;
-    for (const v of [0.5, 0.6, 0.7]) s += `<line x1="${l}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#33383d"/><text x="${l - 4}" y="${y(v) + 3}" text-anchor="end">${v.toFixed(1)}</text>`;
-    ks.forEach((k, ki) => {
-      const cx = l + 30 + ki * 88;
-      s += `<text x="${cx + 18}" y="${hgt - 6}" text-anchor="middle">first ${k}</text>`;
-      methods.forEach(([m, , c], mi) => {
-        const r = M[k][m], x = cx + mi * 18;
-        s += `<line x1="${x}" x2="${x}" y1="${y(r.auroc_within_task_ci[0])}" y2="${y(r.auroc_within_task_ci[1])}" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y(r.auroc_within_task)}" r="4" fill="${c}"/>`;
-      });
-    });
-    s += `</svg>`;
-    const g = M["10"].graph_within_task_path, hb = M["10"].baseline_heuristics_lr;
-    $("res-auc").innerHTML = `<h3>Early warning</h3>
-      <div class="big">${g.auroc_within_task.toFixed(2)} <span class="small dim">vs ${hb.auroc_within_task.toFixed(2)}</span></div>
-      <p class="note">AUROC for telling winners from losers <b>of the same task</b> after 10 steps: the task graph vs the best baseline. Across tasks it reaches ${g.auroc_pooled.toFixed(2)}, but the task's own base rate alone gets ${M["10"].baseline_task_base_rate.auroc_pooled.toFixed(2)}, so we report the harder within-task number. At 3 and 5 steps the graph and the baselines overlap.</p>
-      ${s}<div class="legend">${methods.map(([, n, c]) => `<span><i style="border-color:${c}"></i>${n}</span>`).join("")}</div>`;
-  }
-  {
-    const E = S.early_stop.within_task;
-    const w = 300, hgt = 150, l = 30, b = 22, xmax = 20, ymax = 6;
-    const x = (v) => l + v / xmax * (w - l - 10), y = (v) => 8 + (1 - v / ymax) * (hgt - b - 8);
-    let s = `<svg viewBox="0 0 ${w} ${hgt}" role="img" aria-label="Compute saved against wins lost">`;
-    for (const v of [0, 2, 4, 6]) s += `<line x1="${l}" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#33383d"/><text x="${l - 4}" y="${y(v) + 3}" text-anchor="end">${v}%</text>`;
-    for (const v of [0, 5, 10, 15, 20]) s += `<text x="${x(v)}" y="${hgt - 6}" text-anchor="middle">${v}%</text>`;
-    s += `<polyline fill="none" stroke="#f4a62a" stroke-width="2" points="${x(0)},${y(0)} ${E.map((e) => `${x(e.steps_saved_pct)},${y(e.wins_lost_pct)}`).join(" ")}"/>`;
-    E.forEach((e) => (s += `<circle cx="${x(e.steps_saved_pct)}" cy="${y(e.wins_lost_pct)}" r="4" fill="#f4a62a"/><text x="${x(e.steps_saved_pct) + (e === E[E.length - 1] ? -6 : 6)}" y="${y(e.wins_lost_pct) - 8}" text-anchor="${e === E[E.length - 1] ? "end" : "start"}">kill at ${e.threshold * 100}%</text>`));
-    s += `</svg>`;
-    const mid = E[1];
-    $("res-stop").innerHTML = `<h3>Kill doomed runs early</h3>
-      <div class="big">${Math.round(mid.steps_saved_pct)}% <span class="small dim">of steps saved, ${mid.wins_lost_pct}% of wins lost</span></div>
-      <p class="note">Stop a run the moment it enters a state from which under ${mid.threshold * 100}% of the task's other runs won. Across: steps saved. Up: wins lost. Held-out runs, rates from the other folds.</p>${s}`;
-  }
-  {
-    const Lf = S.lift;
-    if (!Lf) { $("res-lift").innerHTML = `<h3>Lift on a live agent</h3><p class="note">Run <code>python bench/run_lift.py</code> to measure it.</p>`; }
-    else {
-      const a = Lf.conditions.without, b = Lf.conditions.with;
-      $("res-lift").innerHTML = `<h3>Lift on a live agent</h3>
-        <div class="big">${b.resolved}/${b.runs} <span class="small dim">with the check, ${a.resolved}/${a.runs} without</span></div>
-        <p class="note">Claude Code (${Lf.model.join(", ")}) on ${Lf.tasks.length} small bug-fix repos with hidden tests, one seed each. Both conditions solved nearly everything, so this bench cannot show a lift either way. Lift: ${Lf.lift_pts} pts (95% CI ${Lf.lift_pts_ci95[0]} to ${Lf.lift_pts_ci95[1]}). Checking cost ${Math.round(b.mean_seconds - a.mean_seconds)} s and about ${Math.round((b.mean_input_tokens - a.mean_input_tokens) / 1000)}k input tokens per run. Every run was merged into the atlas.</p>`;
-    }
-  }
 })();
 </script>
 </body>

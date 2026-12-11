@@ -1,7 +1,7 @@
 # Morning status (updated Fri Dec 11, ~23:30 IST)
 
 ## Preflight
-- gh: logged in as isthatananya. Vercel: logged in, **not used** (your call: no deploy).
+- gh: logged in as isthatananya. Vercel: logged in. Site deployed at https://check-agent-relate.vercel.app (Vercel project check-agent-relate; you asked for the deploy in the UX revamp).
 - Relate CLI v1.6.0, relate-db 1.6.0, Python 3.12 venv, Claude Code 2.1.345.
 - No `make` on this Windows machine: `make` targets are thin wrappers, run `python -m checkagent.demo` directly.
 
@@ -30,3 +30,11 @@
 ## Optional, if you want
 - Finish the last lift run: `python bench/run_lift.py --seeds 1 --jobs 1` (about 30 s, ~$0.01). It skips the 23 done runs.
 - Earlier commits contain Claude Code "system" events in `bench/transcripts/` (plugin names, local temp paths; no name, email or keys). Current files are clean. Rewriting history is possible but not done.
+
+## UX revamp (Dec 12, ~00:30 IST)
+- Live: https://check-agent-relate.vercel.app. Repo homepage set to it.
+- Hero is now a drop zone: Claude Code `.jsonl`, SWE-agent `.traj`, or pasted commands. Parsed client-side (`site/parse.js`), same rules as `checkagent/grammar.py` + `checkagent/live.py`; `tests/test_site_parser.py` runs the JS under node and checks it matches Python on all 23 bench transcripts and 40 dataset runs.
+- Samples: a failed SWE-agent run (goes red at step 4), a winning run of the same task, and a Claude Code bench run. **No Claude Code bench run goes red** (Haiku solved almost everything), so that sample is labelled "ends amber".
+- For a log from one of our tasks, the page uses that task's own graph with the run left out; otherwise the cross-task atlas.
+- Lift card removed from the page; lift stays in the README.
+- To record: drop one of your own sessions from `~/.claude/projects/<project>/`. Don't commit it.

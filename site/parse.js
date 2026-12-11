@@ -1,0 +1,176 @@
+// Parse an agent log into steps, entirely in the browser (nothing is uploaded).
+// Supports: Claude Code session .jsonl (~/.claude/projects/... or `claude -p --output-format stream-json`),
+// SWE-agent .traj (trajectory of {action, observation} or history of {role, content}),
+// the nebius/SWE-agent-trajectories format ({role: ai|user, text}), and pasted plain text.
+// Each step -> {action, error, label}. Action types and error rules mirror checkagent/grammar.py and
+// checkagent/live.py; tests/test_site_parser.py runs this file under node and compares with Python.
+(function (root) {
+  "use strict";
+  const ACTIONS = ["search", "view", "create", "edit", "edit_test", "run_repro", "run_tests", "submit", "other"];
+
+  // --- regexes ported from checkagent/grammar.py ---
+  const BLOCK = /```[^\n`]*\n([\s\S]*?)```/g;
+  const BLOCK_INLINE = /```([\s\S]*?)```/g;
+  const OPEN_FILE = /\(Open file: ([^)\n]+)\)/g;
+  const SEARCH = /^(find_file|search_dir|search_file|grep|egrep|rg|find|ls|tree|locate|which|pwd)(?=\s|$)/;
+  const VIEW = /^(open|goto|scroll_up|scroll_down|cat|head|tail|less|more|nl)(?=\s|$)/;
+  const CREATE = /^(create|touch)(?=\s|$)/;
+  const EDIT = /^(edit|sed\s+-i|insert|append)\b/;
+  const SUBMIT = /^submit(?=\s|$)/;
+  const TEST_RUNNER = /(^|\s|\/)(pytest|py\.test|tox|nox|nosetests|trial)\b|-m\s+(pytest|unittest|nose|twisted\.trial)\b|runtests(\.py)?\b|manage\.py\s+test\b|make\s+test\b|setup\.py\s+test\b/;
+  const PYTHON = /^(python3?(\.\d+)?|\.\/\S+\.(py|sh)|bash\s+\S+\.sh|sh\s+\S+\.sh)\b/;
+  const PY_TARGET = /^python3?(?:\.\d+)?\s+(?:-\w+\s+)*([^\s;|&]+)/;
+  const ERROR = /Traceback \(most recent call last\)|^\s*\w*(Error|Exception|Failure)\b[:(]|^E\s{2,}\S|\b\d+ (failed|errors?)\b|^FAILED\b|^FAIL:|^ERROR:|Your proposed edit has introduced new syntax error|command not found|No such file or directory|SyntaxError|AssertionError/m;
+  const VIEW_SH = /^(sed\s+-n|type|Get-Content)\b/;
+
+  const hasError = (obs) => ERROR.test(obs || "");
+  const basename = (p) => String(p || "").trim().replace(/^['"]|['"]$/g, "").replace(/\\/g, "/").split("/").pop();
+  function isTestPath(path) {
+    const p = String(path || "").toLowerCase().replace(/\\/g, "/");
+    const name = p.split("/").pop();
+    return p.includes("/tests/") || p.includes("/test/") || p.includes("/testing/") || p.startsWith("tests/") || p.startsWith("test/")
+      || name.startsWith("test_") || name.endsWith("_test.py") || name.endsWith("_tests.py") || name === "conftest.py";
+  }
+  function extractCommand(text) {
+    let m = [...String(text || "").matchAll(BLOCK)];
+    if (!m.length) m = [...String(text || "").matchAll(BLOCK_INLINE)];
+    return m.length ? m[m.length - 1][1].trim() : "";
+  }
+  const short = (s, n = 48) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+  function errWord(action) {
+    return { edit: "rejected", edit_test: "rejected", create: "failed", run_tests: "tests failed", run_repro: "errored", submit: "after an error" }[action] || "errored";
+  }
+
+  // --- SWE-agent: same Walker.classify as grammar.py ---
+  function sweSteps(pairs) {
+    let open = "", created = new Set();
+    const steps = [];
+    for (const [cmd, obs] of pairs) {
+      const c = String(cmd || "").trim(), first = c.split("\n", 1)[0].trim();
+      let action = "other", label = short(first) || "(no command)";
+      if (!c) action = "other";
+      else if (SUBMIT.test(first)) { action = "submit"; label = "Submit"; }
+      else if (EDIT.test(first)) { action = open && (isTestPath(open) || created.has(basename(open))) ? "edit_test" : "edit"; label = `Edit ${basename(open) || "a file"}`; }
+      else if (CREATE.test(first)) { action = "create"; const f = first.split(/\s+/)[1]; if (f) created.add(basename(f)); label = `Create ${basename(f)}`; }
+      else if (TEST_RUNNER.test(first)) { action = "run_tests"; label = `Run tests: ${short(first, 36)}`; }
+      else if (PYTHON.test(first)) {
+        const m = first.match(PY_TARGET), target = m ? m[1] : "";
+        action = target && !created.has(basename(target)) && (target.includes("tests/") || target.includes("/test/")) ? "run_tests" : "run_repro";
+        label = `Run ${short(target || first, 36)}`;
+      }
+      else if (VIEW.test(first)) { action = "view"; const f = first.split(/\s+/)[1]; label = first.startsWith("open") || first.startsWith("cat") ? `Read ${basename(f) || basename(open)}` : `Scroll ${basename(open)}`; }
+      else if (SEARCH.test(first)) {
+        action = "search";
+        const [cmd0, ...rest] = first.split(/\s+/), arg = short(rest.join(" ").replace(/^["']|["']$/g, ""), 36);
+        label = cmd0 === "ls" || cmd0 === "tree" ? `List files${arg && !arg.startsWith("-") ? " in " + arg : ""}` : cmd0 === "find_file" ? `Find file ${arg}`
+          : cmd0.startsWith("search_") ? `Search for ${arg}` : `Search: ${short(first, 40)}`;
+      }
+      const error = hasError(obs);
+      const of = [...String(obs || "").matchAll(OPEN_FILE)];
+      if (of.length) { const f = of[of.length - 1][1].trim(); open = f === "n/a" ? "" : f; }
+      steps.push({ action, error, label, detail: short(c, 160) });
+    }
+    return steps;
+  }
+
+  // --- Claude Code: same mapping as checkagent/live.py ---
+  function bashAction(cmd) {
+    const first = String(cmd).trim().split("\n", 1)[0].trim();
+    const last = first.split(/&&|;/).pop().trim();
+    if (TEST_RUNNER.test(first)) return "run_tests";
+    if (PYTHON.test(last)) return "run_repro";
+    if (VIEW.test(last) || VIEW_SH.test(last)) return "view";
+    if (SEARCH.test(last)) return "search";
+    return "other";
+  }
+  function resultText(content) {
+    if (typeof content === "string") return content;
+    if (Array.isArray(content)) return content.map((c) => (c && c.text) || "").join("\n");
+    return "";
+  }
+  function claudeSteps(events, initialFiles) {
+    const known = new Set(initialFiles || []);
+    const created = new Set(), pending = new Map(), order = [];
+    let checks = 0;
+    for (const ev of events) {
+      const msg = ev.message || {};
+      const content = Array.isArray(msg.content) ? msg.content : [];
+      for (const b of content) {
+        if (!b || typeof b !== "object") continue;
+        if (b.type === "tool_use") {
+          const name = b.name || "", inp = b.input || {};
+          if (name.startsWith("mcp__checkagent")) { checks++; continue; }
+          let action = "", label = name;
+          if (["Grep", "Glob", "LS"].includes(name)) { action = "search"; label = `Search: ${short(inp.pattern || inp.path || "", 36)}`; }
+          else if (["Read", "NotebookRead"].includes(name)) { action = "view"; label = `Read ${basename(inp.file_path || inp.notebook_path)}`; known.add(String(inp.file_path || "").replace(/\\/g, "/")); }
+          else if (["Edit", "MultiEdit", "Write", "NotebookEdit"].includes(name)) {
+            const path = String(inp.file_path || inp.notebook_path || "").replace(/\\/g, "/");
+            const rel = path.split("/").pop();
+            const isKnown = [...known].some((f) => f && (path === f || path.endsWith("/" + f)));
+            if (name === "Write" && !isKnown && !created.has(rel)) { created.add(rel); action = "create"; label = `Create ${rel}`; }
+            else if (isTestPath(path) || created.has(rel)) { action = "edit_test"; label = `Edit ${rel}`; }
+            else { action = "edit"; label = `Edit ${rel}`; }
+            known.add(path);
+          }
+          else if (name === "Bash") { const cmd = String(inp.command || ""); action = bashAction(cmd); label = `Run ${short(cmd.split("\n")[0], 44)}`; }
+          if (action) { pending.set(b.id, { action, label, error: false, detail: short(JSON.stringify(inp), 200) }); order.push(b.id); }
+        } else if (b.type === "tool_result" && pending.has(b.tool_use_id)) {
+          const s = pending.get(b.tool_use_id), txt = resultText(b.content);
+          s.error = !!b.is_error || hasError(txt);
+          const m = txt.match(/\b(\d+) passed\b/), f = txt.match(/\b(\d+) failed\b/);
+          if (s.action === "run_tests" && (m || f)) s.result = [f && `${f[1]} failed`, m && `${m[1]} passed`].filter(Boolean).join(", ");
+        }
+      }
+    }
+    const steps = order.map((id) => pending.get(id));
+    steps.push({ action: "submit", error: false, label: "Session ended", detail: "" });
+    return { steps, checks };
+  }
+
+  // --- format detection ---
+  function parse(text, name) {
+    const t = String(text || "").trim();
+    if (!t) throw new Error("The file is empty.");
+    const lines = t.split(/\r?\n/).filter((l) => l.trim());
+    // JSONL: Claude Code
+    if (lines.length > 1 && lines[0].trim().startsWith("{") && lines.slice(0, 5).every((l) => { try { JSON.parse(l); return true; } catch { return false; } })) {
+      const events = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+      if (events.some((e) => e.message && Array.isArray(e.message.content))) {
+        const { steps, checks } = claudeSteps(events);
+        return { format: "Claude Code session", steps, checks };
+      }
+    }
+    // JSON: SWE-agent
+    if (t.startsWith("{") || t.startsWith("[")) {
+      let d;
+      try { d = JSON.parse(t); } catch { d = null; }
+      if (d) {
+        const traj = Array.isArray(d) ? d : d.trajectory || d.history || d.messages;
+        if (Array.isArray(traj) && traj.length) {
+          if (traj[0] && ("action" in traj[0]) && ("observation" in traj[0]))
+            return { format: "SWE-agent .traj", steps: sweSteps(traj.map((s) => [s.action, s.observation])), meta: d.info || {} };
+          const msgs = traj.map((m) => ({ role: m.role === "assistant" ? "ai" : m.role, text: typeof m.text === "string" ? m.text : resultText(m.content) }))
+            .filter((m) => m.role === "ai" || m.role === "user");
+          const pairs = [];
+          msgs.forEach((m, i) => { if (m.role === "ai") pairs.push([extractCommand(m.text), msgs[i + 1] && msgs[i + 1].role === "user" ? msgs[i + 1].text : ""]); });
+          if (pairs.length) return { format: "SWE-agent trajectory", steps: sweSteps(pairs), meta: { instance_id: d.instance_id, resolved: d.target, run_id: d.run_id } };
+        }
+      }
+    }
+    // Plain text: one step per line, either action tokens ("view edit! run_tests") or shell commands.
+    const toks = t.split(/[\s,]+/);
+    if (toks.every((x) => ACTIONS.includes(x.replace(/!$/, ""))))
+      return { format: "action list", steps: toks.map((x) => ({ action: x.replace(/!$/, ""), error: x.endsWith("!"), label: x.replace(/!$/, "").replace("_", " ") })) };
+    const cmdLines = lines.map((l) => l.replace(/^\s*[$>#]\s*/, "")).filter((l) => l && !/^\s*(\/\/|--)/.test(l));
+    if (cmdLines.length) {
+      const pairs = cmdLines.map((l) => [l, /\b(error|failed|traceback|exception)\b/i.test(l) ? "Error" : ""]);
+      return { format: "pasted commands", steps: sweSteps(pairs).map((s) => ({ ...s, error: s.error })) };
+    }
+    throw new Error("Could not read this log. Drop a Claude Code .jsonl, a SWE-agent .traj, or paste one command per line.");
+  }
+
+  const tokens = (steps) => steps.map((s) => s.action + (s.error ? "!" : ""));
+  const api = { parse, tokens, claudeSteps, sweSteps, extractCommand, hasError, ACTIONS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.CAParse = api;
+})(typeof window !== "undefined" ? window : globalThis);

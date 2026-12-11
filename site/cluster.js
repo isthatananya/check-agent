@@ -51,7 +51,18 @@
     const maxStep = opts.maxStep ?? 36;
     const nodes = data.nodes, edges = data.edges, base = data.task.base_rate;
     const must = new Set([...(opts.paths || []).flat()]);
-    const show = nodes.map((n, i) => n.n >= minRuns || must.has(i));
+    const simple = !!opts.simple;
+    const fwd = (e) => e.a !== e.b && nodes[e.b].x > nodes[e.a].x;
+    const edgeOk = (e) => e.n >= minRuns && (!simple || fwd(e));
+    const linked = new Set();
+    if (simple) {
+      // keep only what is reachable from the drawn runs (or the start) along kept edges: no islands
+      const adj = {};
+      edges.forEach((e) => { if (edgeOk(e)) { (adj[e.a] = adj[e.a] || []).push(e.b); (adj[e.b] = adj[e.b] || []).push(e.a); } });
+      const stack = [...must, 0];
+      while (stack.length) { const i = stack.pop(); if (linked.has(i)) continue; linked.add(i); (adj[i] || []).forEach((j) => stack.push(j)); }
+    }
+    const show = nodes.map((n, i) => must.has(i) || (simple ? linked.has(i) : n.n >= minRuns));
 
     const lanes = {};
     nodes.forEach((n, i) => {
@@ -102,9 +113,15 @@
     const gTracks = el("g", {}, svg);
     const maxN = Math.max(...edges.map((e) => e.n));
     for (const e of edges) {
-      if (e.n < minRuns || !pos[e.a] || !pos[e.b]) continue;
+      if (!edgeOk(e) || !pos[e.a] || !pos[e.b] || (simple && (!linked.has(e.a) || !linked.has(e.b)))) continue;
       const [ax, ay] = pos[e.a], [bx, by] = pos[e.b];
       let d;
+      if (simple) {
+        const mx = ax + Math.max(10, (bx - ax) / 2);
+        el("path", { class: "track", d: `M${ax},${ay} H${mx} V${by} H${bx}`, stroke: "#4a5056", "stroke-linejoin": "round",
+          "stroke-width": (1 + 5 * Math.sqrt(e.n / maxN)).toFixed(2) }, gTracks);
+        continue;
+      }
       if (e.a === e.b) d = `M${ax - 4},${ay - 4} C${ax - 14},${ay - 22} ${ax + 14},${ay - 22} ${ax + 4},${ay - 4}`;
       else if (bx > ax + 4) { const dx = (bx - ax) / 2; d = `M${ax},${ay} C${ax + dx},${ay} ${bx - dx},${by} ${bx},${by}`; }
       else { const bend = 26 + Math.abs(ax - bx) * 0.15; d = `M${ax},${ay} C${ax + bend},${ay + bend} ${bx - bend},${by + bend} ${bx},${by}`; }
@@ -137,7 +154,15 @@
     function line(path, cls, upto) {
       const p = path.slice(0, upto == null ? path.length : upto + 1).map((i) => pos[i]).filter(Boolean);
       if (p.length < 1) return null;
-      return el("polyline", { class: cls, points: p.map((q) => q.join(",")).join(" ") }, gPaths);
+      if (!simple) return el("polyline", { class: cls, points: p.map((q) => q.join(",")).join(" ") }, gPaths);
+      let d = `M${p[0][0]},${p[0][1]}`;
+      for (let k = 1; k < p.length; k++) {
+        const [ax, ay] = p[k - 1], [bx, by] = p[k];
+        if (ax === bx && ay === by) continue;
+        const mx = bx > ax ? ax + Math.max(10, (bx - ax) / 2) : ax + 10;
+        d += bx > ax ? ` H${mx} V${by} H${bx}` : ` H${mx} V${by} H${bx}`;
+      }
+      return el("path", { class: cls, d }, gPaths);
     }
     return {
       svg, pos, nodes,
