@@ -168,5 +168,40 @@
     return r.json();
   }
 
-  window.CA = { cel, subway, advColor, milestoneName, pts, pct, num, cypherHTML, load, el, ACTIONS };
+  // The live check, in the browser. Same grammar and same rules as queries/09_check_me.cypher,
+  // over atlas.json (exported from data/atlas.rl). checkSelfTest() replays verdicts made by the real query.
+  function walk(tokens) {
+    let s = { R: 0, E: 0, T: 0, P: 0, a: "start", x: 0 };
+    for (const t of tokens) {
+      const x = t.endsWith("!") ? 1 : 0, a = x ? t.slice(0, -1) : t;
+      s = { R: a === "run_repro" && x && !s.E ? 1 : s.R, E: a === "edit" ? 1 : s.E, T: a === "run_tests" ? 1 : s.T,
+        P: a === "edit" ? 0 : (["run_tests", "run_repro"].includes(a) && s.E ? 1 - x : s.P), a, x };
+    }
+    return tokens.length ? `R${s.R}E${s.E}T${s.T}P${s.P}|${s.a}|X${s.x}` : "start";
+  }
+  function check(atlas, tokens) {
+    const key = walk(tokens), p = atlas.states[key];
+    let num = 0, den = 0;
+    if (key !== "start") for (const k in atlas.states) {
+      const m = atlas.states[k];
+      if (k === "start" || m.low || k.slice(0, 4) !== key.slice(0, 4) || k.slice(6, 8) !== key.slice(6, 8) || k.slice(-2) !== key.slice(-2)) continue;
+      num += m.n * m.adv; den += m.n;
+    }
+    const madv = den ? num / den : null;
+    const moves = [...(atlas.leads[key] || [])].sort((a, b) => b.adv - a.adv);
+    const light = p && p.dead ? "red" : p && !p.low ? (p.adv < 0 ? "amber" : "green") : madv == null ? "unknown" : madv < 0 ? "amber" : "green";
+    return { state: key, p, light, fromState: !!(p && !p.low), milestoneAdv: madv, best: moves.slice(0, 3), worst: moves.length ? moves[moves.length - 1] : null };
+  }
+  function checkSelfTest(atlas) {
+    let bad = 0;
+    for (const t of atlas.selftest) {
+      const v = check(atlas, t.actions);
+      const best = v.best.map((m) => m.action + ">" + m.b);
+      if (v.state !== t.state || v.light !== t.light || best.sort().join() !== [...t.best].sort().join()) { bad++; console.warn("check mismatch", t, v); }
+    }
+    console.log(`[check-agent] in-browser check agrees with the Cypher query on ${atlas.selftest.length - bad}/${atlas.selftest.length} test histories`);
+    return bad;
+  }
+
+  window.CA = { cel, subway, walk, check, checkSelfTest, advColor, milestoneName, pts, pct, num, cypherHTML, load, el, ACTIONS };
 })();
