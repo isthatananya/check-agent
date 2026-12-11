@@ -63,7 +63,7 @@ The graph does the work, not storage. Python only loads raw facts (which run vis
 - atlas effects: mean within-task advantage across tasks, with a CI over tasks
 - the live check: [queries/09_check_me.cypher](queries/09_check_me.cypher) takes an agent's action history, walks the state grammar *inside Cypher* with `reduce`, finds the state in the atlas and returns the light plus the best next moves. The same statement runs from the CLI and over MCP; the CLI asserts that Cypher and the Python grammar agree.
 
-**The loop.** Each live run gets its own throwaway `.rl`, then [checkagent/live.py](checkagent/live.py) merges it into the atlas append-only: a new `(:Run {source: 'live'})` and +1 counters on every pattern it touched. Merging twice is a no-op. The atlas now holds 22,827 dataset runs plus 23 live Claude Code runs from the lift bench (`python -m checkagent.live count`).
+**The loop.** Each live run gets its own throwaway `.rl`, then [checkagent/live.py](checkagent/live.py) merges it into the atlas append-only: a new `(:Run {source: 'live'})` and +1 counters on every pattern it touched. Merging twice is a no-op. Live counts are kept apart from the dataset statistics (`live_n`, `live_resolved`), so they are recorded but do not yet move the light; folding them in is future work. The atlas now holds 22,827 dataset runs plus 23 live Claude Code runs from the lift bench (`python -m checkagent.live count`).
 
 **Named queries** judges can rerun, in [queries/](queries): wrong turn per task, top atlas states, within-task habits, what winners did next, routes that avoid a trap, points of no return, early warning at k, atlas overview, check-me.
 
