@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore runs. Check Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4a62a' d='M7 4h8v2h-3v2h4l2 2h2V8h2v9h-2v-2h-2l-3 3H9l-2-2H5v2H3V9h2v2h2V9l1-1h2V6H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tabs { display: flex; gap: 6px; margin: 8px 0 20px; }
+  .tabs button { background: transparent; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 14px; cursor: pointer; color: var(--dim); font-weight: 600; }
+  .tabs button[aria-selected="true"] { color: var(--dial); border-color: var(--dim); background: var(--panel); }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 320px; gap: 0; min-height: 70vh; }
+  .list { border-right: 1px solid var(--rule); overflow: auto; max-height: 78vh; }
+  .list input { width: calc(100% - 24px); margin: 12px; background: #121416; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; color: var(--dial); font: inherit; font-size: 14px; }
+  .list button { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--rule); padding: 10px 14px; cursor: pointer; font-size: 13px; }
+  .list button:hover, .list button[aria-current="true"] { background: var(--panel-2); }
+  .list .t { font-weight: 600; word-break: break-all; }
+  .list .m { color: var(--dim); font-family: var(--mono); font-variation-settings: "wdth" 85; font-size: 11px; margin-top: 2px; }
+  .center { min-width: 0; display: flex; flex-direction: column; }
+  .center .head { padding: 14px 18px; border-bottom: 1px solid var(--rule); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+  .center .subway-scroll { padding: 12px 8px; flex: 1; }
+  .side { border-left: 1px solid var(--rule); padding: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; overflow: auto; max-height: 78vh; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
+  .kv dt { color: var(--dim); }
+  .kv dd { margin: 0; font-family: var(--mono); font-variation-settings: "wdth" 85; font-size: 12px; word-break: break-all; }
+  .moves div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 2px 0; }
+  select, .btn { background: var(--panel-2); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; color: var(--dial); font: inherit; font-size: 13px; }
+  .btn { cursor: pointer; font-weight: 600; }
+  input[type=range] { width: 260px; accent-color: var(--amber); }
+  .bigcel .cel { font-size: 44px; }
+  .atlas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .atlas .bezel { padding: 20px; }
+  .atlas table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .atlas td, .atlas th { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .atlas th { color: var(--dim); font-weight: 500; }
+  .atlas td.n { font-family: var(--mono); font-variation-settings: "wdth" 85; white-space: nowrap; }
+  .bar-ci { position: relative; height: 10px; width: 140px; background: #121416; border-radius: 2px; }
+  .bar-ci i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+  .bar-ci b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--dial); }
+  .bar-ci .zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--faint); left: 50%; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .list, .side { max-height: 300px; border: 0; } .atlas { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width: 1500px">
+  <header class="bar">
+    <a class="brand" href="./" id="brand">Check Agent</a>
+    <nav class="nav"><a href="./">Overview</a><a href="explore.html" aria-current="page">Explore runs</a><a href="https://github.com/isthatananya/check-agent">GitHub</a></nav>
+  </header>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-tasks" aria-selected="true">Task graphs</button>
+    <button role="tab" id="tab-atlas" aria-selected="false">Atlas</button>
+  </div>
+
+  <div id="pane-tasks" class="bezel layout">
+    <div class="list"><input id="filter" placeholder="Filter tasks" aria-label="Filter tasks"><div id="tasks"></div></div>
+    <div class="center">
+      <div class="head" id="head"></div>
+      <div class="subway-scroll" id="map" tabindex="0"></div>
+      <div class="head" id="replay" style="border-top:1px solid var(--rule); border-bottom:0"></div>
+    </div>
+    <aside class="side" id="side" aria-live="polite"><p class="dim">Click a station to see its odds, the runs behind it, what they did next, and the Cypher.</p></aside>
+  </div>
+
+  <div id="pane-atlas" hidden>
+    <p class="lede" style="margin:0 0 20px">Patterns pooled over <span id="a-tasks"></span> training tasks in <code>data/atlas.rl</code>. Each effect is the mean, over tasks, of (rate with the pattern minus that same task's rate without it), with a 95% CI across tasks.</p>
+    <div class="atlas">
+      <div class="bezel"><h3>Habits, measured within task</h3><div id="a-beh"></div><pre class="cypher" id="a-beh-cy" style="margin-top:14px"></pre></div>
+      <div class="bezel"><h3>States that predict the outcome</h3><div id="a-states"></div><pre class="cypher" id="a-st-cy" style="margin-top:14px"></pre></div>
+    </div>
+  </div>
+  <p class="small dim" style="margin:16px 0 40px">Data exported from the Relate stores by <code>scripts/export_viewer.py</code>. Station colour: share of runs that won from there against the task's base rate. Red: under 5% of at least 10 runs won.</p>
+</div>
+<script src="cluster.js"></script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  $("brand").insertAdjacentHTML("afterbegin", CA.cel("amber", "Check Agent"));
+  const [S, tasks, R] = await Promise.all([CA.load("data/summary.json"), CA.load("data/tasks.json"), CA.load("data/replay.json")]);
+
+  // tabs
+  const tab = (t) => {
+    $("tab-tasks").setAttribute("aria-selected", t === "tasks"); $("tab-atlas").setAttribute("aria-selected", t === "atlas");
+    $("pane-tasks").hidden = t !== "tasks"; $("pane-atlas").hidden = t !== "atlas";
+  };
+  $("tab-tasks").onclick = () => tab("tasks"); $("tab-atlas").onclick = () => tab("atlas");
+
+  // task list
+  function renderList() {
+    const f = $("filter").value.toLowerCase();
+    $("tasks").innerHTML = tasks.filter((t) => t.id.toLowerCase().includes(f)).map((t) =>
+      `<button data-id="${t.id}"><div class="t">${t.id.replace("__", "/")}</div><div class="m">${t.n_runs} runs, base ${CA.pct(t.base_rate)}, split ${t.split}, gap ${CA.pct(t.gap)}</div></button>`).join("");
+  }
+  $("filter").oninput = renderList;
+  $("tasks").onclick = (e) => { const b = e.target.closest("button"); if (b) open(b.dataset.id); };
+  renderList();
+
+  let T, sw, runIdx = 0;
+  async function open(id, runId) {
+    T = await CA.load(`data/task/${id}.json`);
+    document.querySelectorAll("#tasks button").forEach((b) => b.setAttribute("aria-current", b.dataset.id === id));
+    const w = T.wrong_turn;
+    $("head").innerHTML = `<b>${id}</b><span class="dim">${T.task.n_runs} runs, ${T.nodes.length} states, base rate ${CA.pct(T.task.base_rate)} (CI ${CA.pct(T.task.ci_lo)} to ${CA.pct(T.task.ci_hi)})</span>` +
+      (w ? `<span>Wrong turn: <span class="pos">${w.winners_next} ${CA.pct(w.winners_rate)} of ${w.winners_n}</span> vs <span class="neg">${w.losers_next}${w.losers_next_state.endsWith("X1") ? " (error)" : ""} ${CA.pct(w.losers_rate)} of ${w.losers_n}</span></span>` : "");
+    runIdx = runId ? Math.max(0, T.runs.findIndex((r) => r.id === runId)) : T.runs.findIndex((r) => !r.resolved);
+    drawRun(runId ? null : 0);
+  }
+  function drawRun(step) {
+    const run = T.runs[runIdx];
+    sw = CA.subway($("map"), T, { paths: [run.path], onPick: inspect });
+    const st = step == null ? run.path.length - 1 : step;
+    sw.drawPaths(run.path, null, st);
+    const opts = T.runs.map((r, i) => `<option value="${i}" ${i === runIdx ? "selected" : ""}>${r.resolved ? "won" : "lost"}: ${r.id.split("#")[1]} (${r.path.length - 1} steps)</option>`).join("");
+    const node = T.nodes[run.path[st]];
+    const light = node.n >= 10 && node.rate < 0.05 ? "red" : node.n < 5 ? "unknown" : node.rate < T.task.base_rate ? "amber" : "green";
+    $("replay").innerHTML = `<span class="bigcel">${CA.cel(light)}</span>
+      <label>Run <select id="runsel">${opts}</select></label>
+      <label>Step <input type="range" id="slider" min="0" max="${run.path.length - 1}" value="${st}"></label>
+      <span class="tele">${st} / ${run.path.length - 1}</span><button class="btn" id="playbtn" type="button">Play</button>
+      <span class="small dim" style="flex-basis:100%">${node.label}. ${node.k} of ${node.n} runs here won (${CA.pct(node.rate)}). In-sample: this run is one of them; the landing page replay leaves it out.</span>`;
+    $("runsel").onchange = (e) => { runIdx = +e.target.value; drawRun(0); };
+    $("slider").oninput = (e) => drawRun(+e.target.value);
+    $("playbtn").onclick = () => { let s = 0; const t = setInterval(() => { drawRun(s); if (++s >= run.path.length) clearInterval(t); }, 500); };
+    inspect(run.path[st], node, true);
+    sw.scrollTo(run.path[st], $("map"));
+  }
+  function inspect(i, n) {
+    const out = T.edges.filter((e) => e.a === i && e.n >= 2).sort((a, b) => b.rate - a.rate || b.n - a.n).slice(0, 6);
+    const q = `MATCH (s:State {key: '${n.key}'})\nOPTIONAL MATCH (s)-[e:NEXT]->(n:State)\nRETURN s.n_runs, s.n_resolved, s.rate, s.ci_lo, s.ci_hi,\n       s.adv, s.dead, e.action, n.key, e.n, e.rate\nORDER BY e.rate DESC`;
+    $("side").innerHTML = `<h3>${n.label}</h3>
+      <dl class="kv"><dt>state</dt><dd>${n.key}</dd><dt>runs here</dt><dd>${n.n} (${n.k} won)</dd>
+      <dt>won from here</dt><dd>${CA.pct(n.rate)}, CI ${CA.pct(n.lo)} to ${CA.pct(n.hi)}</dd>
+      <dt>vs task</dt><dd class="${n.adv >= 0 ? "pos" : "neg"}">${CA.pts(n.adv)}${n.low ? " (low support)" : ""}</dd>
+      <dt>median step</dt><dd>${n.x}</dd>${n.dead ? '<dt>status</dt><dd class="dead">point of no return</dd>' : ""}</dl>
+      <div class="small dim">What runs did next</div>
+      <div class="moves">${out.map((e) => `<div><span>${e.action}${T.nodes[e.b].key.endsWith("X1") ? " (error)" : ""}</span><span class="tele ${e.rate >= T.task.base_rate ? "pos" : "neg"}">${CA.pct(e.rate)} of ${e.n}</span></div>`).join("") || '<span class="dim">none with 2+ runs</span>'}</div>
+      <pre class="cypher">${CA.cypherHTML(q)}</pre>
+      <p class="small dim">Run it: <code>relate query -d data/tasks/${T.task.id}.rl --read-only</code></p>`;
+  }
+
+  // atlas
+  const A = S.atlas;
+  $("a-tasks").textContent = A.meta.n_tasks;
+  const ci = (adv, lo, hi) => { const s = (v) => 50 + v * 125; return `<div class="bar-ci"><span class="zero"></span><i style="left:${s(lo)}%;width:${s(hi) - s(lo)}%;background:${adv >= 0 ? "rgba(68,194,131,.45)" : "rgba(244,166,42,.45)"}"></i><b style="left:${s(adv)}%"></b></div>`; };
+  $("a-beh").innerHTML = `<table><tr><th>habit</th><th>effect</th><th></th><th>tasks</th></tr>${A.behaviors.map((b) =>
+    `<tr><td>${b.label}</td><td class="n ${b.adv >= 0 ? "pos" : "neg"}">${CA.pts(b.adv)}</td><td>${ci(b.adv, b.lo, b.hi)}</td><td class="n">${b.tasks}</td></tr>`).join("")}</table>`;
+  const st = [...A.states_best.slice(0, 6), ...A.states_worst.slice(0, 6)];
+  $("a-states").innerHTML = `<table><tr><th>state</th><th>effect</th><th></th><th>runs</th></tr>${st.map((b) =>
+    `<tr><td>${b.label}${b.dead ? ' <span class="dead">dead</span>' : ""}</td><td class="n ${b.adv >= 0 ? "pos" : "neg"}">${CA.pts(b.adv)}</td><td>${ci(b.adv, b.lo, b.hi)}</td><td class="n">${CA.num(b.runs)}</td></tr>`).join("")}</table>`;
+  $("a-beh-cy").innerHTML = CA.cypherHTML(S.cypher.behaviors.trim());
+  $("a-st-cy").innerHTML = CA.cypherHTML(S.cypher.atlas_states.trim());
+
+  // start on the landing-page replay (#replay) or the top task
+  if (location.hash === "#replay") open(R.task, R.run);
+  else open(R.task, R.run);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+// Shared rendering for the landing page and the explorer. No framework.
+// Every number drawn here comes from site/data/*.json, exported from the .rl stores.
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const ACTIONS = ["search", "view", "create", "edit", "edit_test", "run_repro", "run_tests", "submit", "other"];
+
+  // The check-engine light: an engine block outline. Logo, favicon and status light.
+  const CEL_PATH = "M7 4h8v2h-3v2h4l2 2h2V8h2v9h-2v-2h-2l-3 3H9l-2-2H5v2H3V9h2v2h2V9l1-1h2V6H7z";
+  function cel(light, title) {
+    return `<svg class="cel" data-light="${light || "unknown"}" viewBox="0 0 24 24" role="img" aria-label="${title || "check engine light: " + (light || "unknown")}"><path fill="currentColor" d="${CEL_PATH}"/></svg>`;
+  }
+
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  const pts = (x, digits = 1) => x == null ? "n/a" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(digits) + " pts";
+  const pct = (x, digits = 0) => x == null ? "n/a" : (x * 100).toFixed(digits) + "%";
+  const num = (x) => x == null ? "n/a" : x.toLocaleString("en-US");
+
+  // Colour by advantage against the task's base rate: amber below, green above, red at a dead state.
+  function mix(a, b, t) {
+    const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+    return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+  function advColor(adv, rate, n) {
+    if (rate != null && n >= 10 && rate < 0.05) return "#e8453c";
+    if (adv == null) return "#5b6167";
+    const t = Math.min(1, Math.abs(adv) / 0.35);
+    return adv >= 0 ? mix("8d9298", "44c283", t) : mix("8d9298", "f4a62a", t);
+  }
+
+  function milestoneName(m) {
+    if (m === "start") return "start";
+    const f = { R: +m[1], E: +m[3], T: +m[5], P: +m[7] };
+    const bits = [];
+    if (f.R) bits.push("reproduced");
+    if (f.E) bits.push("edited");
+    if (f.T) bits.push("tested");
+    if (f.P) bits.push("passing");
+    return bits.length ? bits.join(", ") : "exploring";
+  }
+
+  // Subway map: stations are states, lines are milestone lanes, x = median step runs reach it.
+  function subway(container, data, opts = {}) {
+    const minRuns = opts.minRuns ?? 3;
+    const stepW = opts.stepW ?? 34, rowH = opts.rowH ?? 15, laneGap = 20, left = 132, top = 26;
+    const maxStep = opts.maxStep ?? 36;
+    const nodes = data.nodes, edges = data.edges, base = data.task.base_rate;
+    const must = new Set([...(opts.paths || []).flat()]);
+    const show = nodes.map((n, i) => n.n >= minRuns || must.has(i));
+
+    const lanes = {};
+    nodes.forEach((n, i) => {
+      if (!show[i]) return;
+      const m = n.key === "start" ? "start" : n.key.slice(0, 8);
+      const row = n.key === "start" ? "start" : n.key.split("|")[1] + n.key.slice(-1);
+      (lanes[m] = lanes[m] || new Set()).add(row);
+    });
+    const laneOrder = Object.keys(lanes).sort((a, b) => {
+      if (a === "start") return -1;
+      if (b === "start") return 1;
+      const k = (m) => [+m[3], +m[1], +m[5], +m[7]];
+      const ka = k(a), kb = k(b);
+      for (let i = 0; i < 4; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i];
+      return 0;
+    });
+    const rowY = {}, laneY = {};
+    let y = top;
+    for (const m of laneOrder) {
+      const rows = [...lanes[m]].sort((a, b) => ACTIONS.indexOf(a.slice(0, -1)) - ACTIONS.indexOf(b.slice(0, -1)) || a.slice(-1) - b.slice(-1));
+      laneY[m] = [y, y + Math.max(1, rows.length) * rowH];
+      rows.forEach((r, i) => (rowY[m + "/" + r] = y + i * rowH + rowH / 2));
+      y += Math.max(1, rows.length) * rowH + laneGap;
+    }
+    const H = y + 10;
+    const xs = nodes.map((n) => Math.min(n.x, maxStep));
+    const W = left + Math.max(...xs.filter((_, i) => show[i])) * stepW + 70;
+    const pos = nodes.map((n, i) => {
+      if (!show[i]) return null;
+      const m = n.key === "start" ? "start" : n.key.slice(0, 8);
+      const row = n.key === "start" ? "start" : n.key.split("|")[1] + n.key.slice(-1);
+      return [left + xs[i] * stepW, rowY[m + "/" + row]];
+    });
+
+    container.innerHTML = "";
+    const svg = el("svg", { class: "subway", width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
+      "aria-label": `State graph of ${data.task.id}: ${nodes.length} states from ${data.task.n_runs} runs` }, container);
+    for (const m of laneOrder) {
+      const [y0, y1] = laneY[m];
+      el("line", { class: "lane-rule", x1: 8, x2: W - 8, y1: y0 - laneGap / 2, y2: y0 - laneGap / 2 }, svg);
+      const t = el("text", { class: "lane-label", x: 10, y: y0 + 11 }, svg);
+      t.textContent = milestoneName(m);
+    }
+    for (let s = 0; s <= Math.min(maxStep, Math.ceil((W - left) / stepW)); s += 5) {
+      const t = el("text", { class: "step-label", x: left + s * stepW, y: 12, "text-anchor": "middle" }, svg);
+      t.textContent = s === 0 ? "step 0" : s;
+    }
+    const gTracks = el("g", {}, svg);
+    const maxN = Math.max(...edges.map((e) => e.n));
+    for (const e of edges) {
+      if (e.n < minRuns || !pos[e.a] || !pos[e.b]) continue;
+      const [ax, ay] = pos[e.a], [bx, by] = pos[e.b];
+      let d;
+      if (e.a === e.b) d = `M${ax - 4},${ay - 4} C${ax - 14},${ay - 22} ${ax + 14},${ay - 22} ${ax + 4},${ay - 4}`;
+      else if (bx > ax + 4) { const dx = (bx - ax) / 2; d = `M${ax},${ay} C${ax + dx},${ay} ${bx - dx},${by} ${bx},${by}`; }
+      else { const bend = 26 + Math.abs(ax - bx) * 0.15; d = `M${ax},${ay} C${ax + bend},${ay + bend} ${bx - bend},${by + bend} ${bx},${by}`; }
+      el("path", { class: "track", d, stroke: advColor(e.adv, e.rate, e.n), "stroke-width": (1 + 7 * Math.sqrt(e.n / maxN)).toFixed(2) }, gTracks);
+    }
+    const gPaths = el("g", {}, svg);
+    const gStations = el("g", {}, svg);
+    const maxRuns = data.task.n_runs;
+    const circles = nodes.map((n, i) => {
+      if (!pos[i]) return null;
+      const c = el("circle", { class: "station", cx: pos[i][0], cy: pos[i][1], r: (3 + 8 * Math.sqrt(n.n / maxRuns)).toFixed(2),
+        fill: advColor(n.adv, n.rate, n.n), tabindex: 0, role: "button",
+        "aria-label": `${n.label}. ${n.n} runs, ${pct(n.rate)} resolved` }, gStations);
+      const title = el("title", {}, c);
+      title.textContent = `${n.key}\n${n.label}\n${n.n} runs, ${pct(n.rate)} resolved (task ${pct(base)})`;
+      const pick = () => { svg.querySelectorAll(".station.sel").forEach((x) => x.classList.remove("sel")); c.classList.add("sel"); opts.onPick && opts.onPick(i, n); };
+      c.addEventListener("click", pick);
+      c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
+      return c;
+    });
+    const w = data.wrong_turn;
+    if (w) {
+      const i = nodes.findIndex((n) => n.key === w.wrong_turn_state);
+      if (pos[i]) {
+        el("circle", { class: "junction", cx: pos[i][0], cy: pos[i][1], r: 15 }, svg);
+        const t = el("text", { class: "wt-label", x: pos[i][0] + 18, y: pos[i][1] - 12 }, svg);
+        t.textContent = "wrong turn";
+      }
+    }
+    function line(path, cls, upto) {
+      const p = path.slice(0, upto == null ? path.length : upto + 1).map((i) => pos[i]).filter(Boolean);
+      if (p.length < 1) return null;
+      return el("polyline", { class: cls, points: p.map((q) => q.join(",")).join(" ") }, gPaths);
+    }
+    return {
+      svg, pos, nodes,
+      drawPaths(run, ghost, upto) {
+        gPaths.innerHTML = "";
+        if (ghost) line(ghost, "ghost-path", upto);
+        if (run) {
+          line(run, "run-path", upto);
+          const i = run[Math.min(upto ?? run.length - 1, run.length - 1)];
+          if (pos[i]) el("circle", { cx: pos[i][0], cy: pos[i][1], r: 7, fill: "none", stroke: "#ddd8cc", "stroke-width": 2 }, gPaths);
+        }
+      },
+      select(i) { circles[i] && circles[i].dispatchEvent(new Event("click")); },
+      scrollTo(i, scroller) { if (pos[i] && scroller) scroller.scrollTo({ left: Math.max(0, pos[i][0] - scroller.clientWidth / 2), behavior: "smooth" }); },
+    };
+  }
+
+  // Minimal Cypher highlighting for display.
+  const KW = /\b(MATCH|OPTIONAL|WHERE|WITH|RETURN|ORDER BY|ORDER|BY|DESC|ASC|LIMIT|UNWIND|AS|AND|OR|NOT|IN|CASE|WHEN|THEN|ELSE|END|EXISTS|MERGE|SET|collect|count|sum|round|size|reduce|toString|left|right|substring|coalesce)\b/g;
+  function cypherHTML(q) {
+    const esc = q.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return esc.split("\n").map((l) => l.trim().startsWith("//") ? `<span class="dim">${l}</span>` : l.replace(KW, '<span class="kw">$1</span>')).join("\n");
+  }
+
+  async function load(name) {
+    const r = await fetch(name);
+    if (!r.ok) throw new Error(`Could not load ${name} (${r.status}). Serve the site folder over http: python -m http.server -d site`);
+    return r.json();
+  }
+
+  window.CA = { cel, subway, advColor, milestoneName, pts, pct, num, cypherHTML, load, el, ACTIONS };
+})();

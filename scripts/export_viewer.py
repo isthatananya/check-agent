@@ -202,6 +202,33 @@ def atlas_tables() -> dict:
             "counts": counts, "pattern_kinds": kinds, "dead_states": dead}
 
 
+# Canned questions for the "Ask" panel: each is a real query run against data/atlas.rl at export time.
+ASKS = [
+    {"q": "What do winning runs do after a failing test?", "words": ["fail", "test"],
+     "file": "09_check_me.cypher", "params": {"actions": ["search", "view", "edit", "run_tests!"]}},
+    {"q": "My edit was just rejected. What now?", "words": ["reject", "syntax", "edit"],
+     "file": "04_what_winners_did_next.cypher", "params": {}},
+    {"q": "Can I submit without touching the source code?", "words": ["submit", "safe", "finish", "done"],
+     "file": "09_check_me.cypher", "params": {"actions": ["search", "view", "view", "submit"]}},
+    {"q": "Which habits change the odds, measured within task?", "words": ["habit", "behav", "help", "matter", "reproduc"],
+     "file": "03_behaviors.cypher", "params": {}},
+    {"q": "Which states predict failure across tasks?", "words": ["state", "predict", "worst", "die", "dead"],
+     "file": "02_top_atlas_states.cypher", "params": {}, "reverse": True},
+]
+
+
+def run_asks() -> list[dict]:
+    out = []
+    with relate.connect(str(ATLAS), read_only=True) as c:
+        for a in ASKS:
+            q = (ROOT / "queries" / a["file"]).read_text(encoding="utf-8")
+            rows = [r.data() for r in c.execute(q.rstrip().rstrip(";"), a["params"]).fetchall()]
+            if a.get("reverse"):
+                rows = rows[::-1]
+            out.append({**a, "cypher": q, "rows": rows[:8]})
+    return out
+
+
 def main() -> None:
     m = manifest()
     split = m["split"]
@@ -251,7 +278,7 @@ def main() -> None:
             "dead_patterns": at["dead_states"],
         },
         "atlas": at, "metrics": load("metrics.json"), "early_stop": load("early_stop.json"),
-        "headlines": load("headlines.json"), "lift": load("lift.json"), "cypher": CYPHER_SHOWN,
+        "headlines": load("headlines.json"), "lift": load("lift.json"), "cypher": CYPHER_SHOWN, "asks": run_asks(),
         "dataset": "nebius/SWE-agent-trajectories",
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=0), encoding="utf-8")

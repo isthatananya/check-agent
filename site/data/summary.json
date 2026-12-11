@@ -938,7 +938,71 @@
 "wins_lost": 29
 }
 },
-"lift": null,
+"lift": {
+"n_runs": 23,
+"tasks": [
+"chunks",
+"date_range",
+"dotted",
+"duration",
+"intervals",
+"lru",
+"mean_by",
+"roman",
+"slugify",
+"split_money",
+"versions",
+"wrap"
+],
+"model": [
+"haiku"
+],
+"conditions": {
+"without": {
+"runs": 12,
+"resolved": 12,
+"resolve_rate": 1.0,
+"resolve_rate_ci95": [
+1.0,
+1.0
+],
+"mean_steps": 5.2,
+"mean_turns": 5.4,
+"mean_input_tokens": 117587.8,
+"mean_output_tokens": 1053.5,
+"mean_cost_usd": 0.0045,
+"mean_seconds": 11.4,
+"mean_checks": 0.0,
+"failed_tasks": []
+},
+"with": {
+"runs": 11,
+"resolved": 10,
+"resolve_rate": 0.909,
+"resolve_rate_ci95": [
+0.727,
+1.0
+],
+"mean_steps": 6.1,
+"mean_turns": 9.1,
+"mean_input_tokens": 280474.8,
+"mean_output_tokens": 4954.0,
+"mean_cost_usd": 0.0109,
+"mean_seconds": 28.6,
+"mean_checks": 2.0,
+"failed_tasks": [
+"mean_by"
+]
+}
+},
+"lift_pts": -9.1,
+"lift_pts_ci95": [
+-27.3,
+0.0
+],
+"pairs": 11,
+"note": "Paired by (task, seed). Bootstrap CI over pairs. Hidden grading tests; visible tests restored before grading. Small n: read the CI, not the point estimate."
+},
 "cypher": {
 "station": "MATCH (s:State {key: $key})\nRETURN s.rate, s.adv, s.ci_lo, s.ci_hi, s.n_runs, s.dead",
 "winners_next": "// 04 -- \"I'm in this state. What did winning runs do next?\"      store: data/atlas.rl\n// Edit the state on the WITH line. Ranks next steps by within-task advantage.\nWITH 'R0E1T0P0|edit|X1' AS state   // just edited source; the edit was rejected (syntax error)\nMATCH (s:Pattern {kind: 'state', key: state})-[l:LEADS_TO]->(n:Pattern)\nWHERE NOT l.low_support AND l.n_tasks >= 5\nRETURN s.key AS from_state, round(s.mean_adv, 3) AS from_advantage,\n       l.action AS next_action, n.key AS next_state,\n       l.n AS runs, l.n_tasks AS tasks,\n       round(l.mean_adv, 3) AS advantage, [round(l.ci_lo, 3), round(l.ci_hi, 3)] AS ci95\nORDER BY advantage DESC\nLIMIT 8;\n",
@@ -948,5 +1012,458 @@
 "atlas_states": "// 02 -- States that predict success or failure across tasks.     store: data/atlas.rl\n// mean_adv = average over tasks of (rate at this state - that task's base rate).\n// Comparing each task only with itself removes the task-difficulty confound.\nMATCH (p:Pattern {kind: 'state'})\nWHERE NOT p.low_support AND p.n_tasks >= 20\nRETURN p.key AS state, p.label AS meaning, p.n_tasks AS tasks, p.n_runs AS runs,\n       round(p.mean_adv, 3) AS within_task_advantage,\n       [round(p.ci_lo, 3), round(p.ci_hi, 3)] AS ci95,\n       round(p.pooled_rate, 3) AS pooled_rate, p.dead AS dead\nORDER BY within_task_advantage DESC;\n",
 "no_return": "// 06 -- Points of no return and the steps spent after them.   store: data/tasks/<task>.rl\n// dead = at least 10 runs reached the state and fewer than 5% of them resolved.\nMATCH (r:Run)-[v:VISITS]->(s:State {dead: true})\nWITH r, min(v.step) AS died_at\nRETURN count(r) AS runs_that_entered_a_dead_state,\n       count(CASE WHEN r.resolved THEN 1 END) AS of_which_won,\n       round(avg(r.n_steps - died_at), 1) AS avg_steps_after_death,\n       sum(r.n_steps - died_at) AS steps_after_death;\n"
 },
+"asks": [
+{
+"q": "What do winning runs do after a failing test?",
+"words": [
+"fail",
+"test"
+],
+"file": "09_check_me.cypher",
+"params": {
+"actions": [
+"search",
+"view",
+"edit",
+"run_tests!"
+]
+},
+"cypher": "// Check me: the check-engine light for a live agent.\n// Input $actions: the agent's own action history, oldest first, one token per\n// step, from: search view create edit edit_test run_repro run_tests submit other.\n// Append \"!\" when that step's output was an error, e.g.\n//   {\"actions\": [\"search\", \"view\", \"run_repro!\", \"edit\", \"run_tests!\"]}\n// The query walks the same deterministic grammar as checkagent/grammar.py\n// inside Relate, finds the agent's state in the atlas, and returns the light\n// plus what runs that reached this state did next, ranked by within-task advantage.\nWITH [t IN $actions | {a: CASE WHEN t ENDS WITH '!' THEN left(t, size(t) - 1) ELSE t END,\n                       x: CASE WHEN t ENDS WITH '!' THEN 1 ELSE 0 END}] AS steps\nWITH steps, reduce(s = {R: 0, E: 0, T: 0, P: 0, a: 'start', x: 0}, st IN steps | {\n       R: CASE WHEN st.a = 'run_repro' AND st.x = 1 AND s.E = 0 THEN 1 ELSE s.R END,\n       E: CASE WHEN st.a = 'edit' THEN 1 ELSE s.E END,\n       T: CASE WHEN st.a = 'run_tests' THEN 1 ELSE s.T END,\n       P: CASE WHEN st.a = 'edit' THEN 0\n               WHEN st.a IN ['run_tests', 'run_repro'] AND s.E = 1 THEN 1 - st.x\n               ELSE s.P END,\n       a: st.a, x: st.x}) AS s\nWITH CASE WHEN size(steps) = 0 THEN 'start'\n          ELSE 'R' + toString(s.R) + 'E' + toString(s.E) + 'T' + toString(s.T) + 'P' + toString(s.P)\n               + '|' + s.a + '|X' + toString(s.x) END AS key\nOPTIONAL MATCH (p:Pattern {key: key})\n// Fallback for rare states: same R, E, P and X flags, any T and last action, run-weighted.\n// (SWE-agent rarely ran a test runner, so T=1 states are sparse in the atlas.)\nOPTIONAL MATCH (m:Pattern {kind: 'state'})\nWHERE key <> 'start' AND NOT m.low_support AND m.key <> 'start'\n  AND left(m.key, 4) = left(key, 4) AND substring(m.key, 6, 2) = substring(key, 6, 2)\n  AND right(m.key, 2) = right(key, 2)\nWITH key, p, sum(m.n_runs * m.mean_adv) / CASE WHEN sum(m.n_runs) > 0 THEN sum(m.n_runs) END AS milestone_adv\nOPTIONAL MATCH (p)-[l:LEADS_TO]->(nxt:Pattern)\nWHERE l.n >= 10 AND l.n_tasks >= 3\nWITH key, p, milestone_adv, l, nxt ORDER BY l.mean_adv DESC\nWITH key, p, milestone_adv, collect(CASE WHEN l IS NULL THEN NULL ELSE {\n       action: l.action, next_state: nxt.key, runs: l.n, tasks: l.n_tasks,\n       adv: round(l.mean_adv, 3), ci: [round(l.ci_lo, 3), round(l.ci_hi, 3)],\n       resolved_runs: l.n_resolved} END) AS moves\nRETURN key AS state,\n       p.label AS meaning,\n       CASE WHEN p IS NOT NULL AND p.dead THEN 'red'\n            WHEN p IS NOT NULL AND NOT p.low_support THEN CASE WHEN p.mean_adv < 0 THEN 'amber' ELSE 'green' END\n            WHEN milestone_adv IS NULL THEN 'unknown'\n            WHEN milestone_adv < 0 THEN 'amber'\n            ELSE 'green' END AS light,\n       CASE WHEN p IS NOT NULL AND NOT p.low_support THEN 'state' ELSE 'milestones' END AS light_from,\n       round(milestone_adv, 3) AS milestone_adv,\n       p.n_runs AS runs_seen, p.n_tasks AS tasks_seen,\n       round(p.mean_adv, 3) AS adv_vs_task_base_rate,\n       [round(p.ci_lo, 3), round(p.ci_hi, 3)] AS adv_ci95,\n       round(p.pooled_rate, 3) AS resolve_rate_here,\n       moves[0..3] AS best_next,\n       moves[-1..] AS worst_next\n",
+"rows": [
+{
+"state": "R0E1T1P0|run_tests|X1",
+"meaning": "just ran tests; not reproduced, source edited, tests run; last output was an error",
+"light": "green",
+"light_from": "state",
+"milestone_adv": -0.036,
+"runs_seen": 493,
+"tasks_seen": 56,
+"adv_vs_task_base_rate": 0.022,
+"adv_ci95": [
+-0.035,
+0.079
+],
+"resolve_rate_here": 0.469,
+"best_next": [
+{
+"action": "edit_test",
+"adv": 0.224,
+"ci": [
+0.096,
+0.352
+],
+"next_state": "R0E1T1P0|edit_test|X0",
+"resolved_runs": 50,
+"runs": 87,
+"tasks": 10
+},
+{
+"action": "run_tests",
+"adv": 0.098,
+"ci": [
+-0.231,
+0.426
+],
+"next_state": "R0E1T1P1|run_tests|X0",
+"resolved_runs": 24,
+"runs": 53,
+"tasks": 5
+},
+{
+"action": "edit_test",
+"adv": 0.004,
+"ci": [
+-0.082,
+0.091
+],
+"next_state": "R0E1T1P0|edit_test|X1",
+"resolved_runs": 25,
+"runs": 46,
+"tasks": 5
+}
+],
+"worst_next": [
+{
+"action": "search",
+"adv": -0.143,
+"ci": [
+-0.351,
+0.064
+],
+"next_state": "R0E1T1P0|search|X0",
+"resolved_runs": 15,
+"runs": 38,
+"tasks": 4
+}
+]
+}
+]
+},
+{
+"q": "My edit was just rejected. What now?",
+"words": [
+"reject",
+"syntax",
+"edit"
+],
+"file": "04_what_winners_did_next.cypher",
+"params": {},
+"cypher": "// 04 -- \"I'm in this state. What did winning runs do next?\"      store: data/atlas.rl\n// Edit the state on the WITH line. Ranks next steps by within-task advantage.\nWITH 'R0E1T0P0|edit|X1' AS state   // just edited source; the edit was rejected (syntax error)\nMATCH (s:Pattern {kind: 'state', key: state})-[l:LEADS_TO]->(n:Pattern)\nWHERE NOT l.low_support AND l.n_tasks >= 5\nRETURN s.key AS from_state, round(s.mean_adv, 3) AS from_advantage,\n       l.action AS next_action, n.key AS next_state,\n       l.n AS runs, l.n_tasks AS tasks,\n       round(l.mean_adv, 3) AS advantage, [round(l.ci_lo, 3), round(l.ci_hi, 3)] AS ci95\nORDER BY advantage DESC\nLIMIT 8;\n",
+"rows": [
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "create",
+"next_state": "R0E1T0P0|create|X0",
+"runs": 129,
+"tasks": 5,
+"advantage": 0.059,
+"ci95": [
+-0.045,
+0.163
+]
+},
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "search",
+"next_state": "R0E1T0P0|search|X0",
+"runs": 113,
+"tasks": 7,
+"advantage": 0.018,
+"ci95": [
+-0.118,
+0.155
+]
+},
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "submit",
+"next_state": "R0E1T0P0|submit|X0",
+"runs": 77,
+"tasks": 7,
+"advantage": -0.002,
+"ci95": [
+-0.266,
+0.262
+]
+},
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "run_repro",
+"next_state": "R0E1T0P1|run_repro|X0",
+"runs": 68,
+"tasks": 8,
+"advantage": -0.015,
+"ci95": [
+-0.24,
+0.211
+]
+},
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "view",
+"next_state": "R0E1T0P0|view|X0",
+"runs": 742,
+"tasks": 97,
+"advantage": -0.055,
+"ci95": [
+-0.098,
+-0.012
+]
+},
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "edit",
+"next_state": "R0E1T0P0|edit|X0",
+"runs": 3843,
+"tasks": 322,
+"advantage": -0.085,
+"ci95": [
+-0.109,
+-0.061
+]
+},
+{
+"from_state": "R0E1T0P0|edit|X1",
+"from_advantage": -0.077,
+"next_action": "edit",
+"next_state": "R0E1T0P0|edit|X1",
+"runs": 2176,
+"tasks": 235,
+"advantage": -0.119,
+"ci95": [
+-0.145,
+-0.093
+]
+}
+]
+},
+{
+"q": "Can I submit without touching the source code?",
+"words": [
+"submit",
+"safe",
+"finish",
+"done"
+],
+"file": "09_check_me.cypher",
+"params": {
+"actions": [
+"search",
+"view",
+"view",
+"submit"
+]
+},
+"cypher": "// Check me: the check-engine light for a live agent.\n// Input $actions: the agent's own action history, oldest first, one token per\n// step, from: search view create edit edit_test run_repro run_tests submit other.\n// Append \"!\" when that step's output was an error, e.g.\n//   {\"actions\": [\"search\", \"view\", \"run_repro!\", \"edit\", \"run_tests!\"]}\n// The query walks the same deterministic grammar as checkagent/grammar.py\n// inside Relate, finds the agent's state in the atlas, and returns the light\n// plus what runs that reached this state did next, ranked by within-task advantage.\nWITH [t IN $actions | {a: CASE WHEN t ENDS WITH '!' THEN left(t, size(t) - 1) ELSE t END,\n                       x: CASE WHEN t ENDS WITH '!' THEN 1 ELSE 0 END}] AS steps\nWITH steps, reduce(s = {R: 0, E: 0, T: 0, P: 0, a: 'start', x: 0}, st IN steps | {\n       R: CASE WHEN st.a = 'run_repro' AND st.x = 1 AND s.E = 0 THEN 1 ELSE s.R END,\n       E: CASE WHEN st.a = 'edit' THEN 1 ELSE s.E END,\n       T: CASE WHEN st.a = 'run_tests' THEN 1 ELSE s.T END,\n       P: CASE WHEN st.a = 'edit' THEN 0\n               WHEN st.a IN ['run_tests', 'run_repro'] AND s.E = 1 THEN 1 - st.x\n               ELSE s.P END,\n       a: st.a, x: st.x}) AS s\nWITH CASE WHEN size(steps) = 0 THEN 'start'\n          ELSE 'R' + toString(s.R) + 'E' + toString(s.E) + 'T' + toString(s.T) + 'P' + toString(s.P)\n               + '|' + s.a + '|X' + toString(s.x) END AS key\nOPTIONAL MATCH (p:Pattern {key: key})\n// Fallback for rare states: same R, E, P and X flags, any T and last action, run-weighted.\n// (SWE-agent rarely ran a test runner, so T=1 states are sparse in the atlas.)\nOPTIONAL MATCH (m:Pattern {kind: 'state'})\nWHERE key <> 'start' AND NOT m.low_support AND m.key <> 'start'\n  AND left(m.key, 4) = left(key, 4) AND substring(m.key, 6, 2) = substring(key, 6, 2)\n  AND right(m.key, 2) = right(key, 2)\nWITH key, p, sum(m.n_runs * m.mean_adv) / CASE WHEN sum(m.n_runs) > 0 THEN sum(m.n_runs) END AS milestone_adv\nOPTIONAL MATCH (p)-[l:LEADS_TO]->(nxt:Pattern)\nWHERE l.n >= 10 AND l.n_tasks >= 3\nWITH key, p, milestone_adv, l, nxt ORDER BY l.mean_adv DESC\nWITH key, p, milestone_adv, collect(CASE WHEN l IS NULL THEN NULL ELSE {\n       action: l.action, next_state: nxt.key, runs: l.n, tasks: l.n_tasks,\n       adv: round(l.mean_adv, 3), ci: [round(l.ci_lo, 3), round(l.ci_hi, 3)],\n       resolved_runs: l.n_resolved} END) AS moves\nRETURN key AS state,\n       p.label AS meaning,\n       CASE WHEN p IS NOT NULL AND p.dead THEN 'red'\n            WHEN p IS NOT NULL AND NOT p.low_support THEN CASE WHEN p.mean_adv < 0 THEN 'amber' ELSE 'green' END\n            WHEN milestone_adv IS NULL THEN 'unknown'\n            WHEN milestone_adv < 0 THEN 'amber'\n            ELSE 'green' END AS light,\n       CASE WHEN p IS NOT NULL AND NOT p.low_support THEN 'state' ELSE 'milestones' END AS light_from,\n       round(milestone_adv, 3) AS milestone_adv,\n       p.n_runs AS runs_seen, p.n_tasks AS tasks_seen,\n       round(p.mean_adv, 3) AS adv_vs_task_base_rate,\n       [round(p.ci_lo, 3), round(p.ci_hi, 3)] AS adv_ci95,\n       round(p.pooled_rate, 3) AS resolve_rate_here,\n       moves[0..3] AS best_next,\n       moves[-1..] AS worst_next\n",
+"rows": [
+{
+"state": "R0E0T0P0|submit|X0",
+"meaning": "submitted; not reproduced, no source edit yet; last output clean",
+"light": "amber",
+"light_from": "state",
+"milestone_adv": -0.011,
+"runs_seen": 295,
+"tasks_seen": 34,
+"adv_vs_task_base_rate": -0.218,
+"adv_ci95": [
+-0.288,
+-0.147
+],
+"resolve_rate_here": 0.119,
+"best_next": [],
+"worst_next": []
+}
+]
+},
+{
+"q": "Which habits change the odds, measured within task?",
+"words": [
+"habit",
+"behav",
+"help",
+"matter",
+"reproduc"
+],
+"file": "03_behaviors.cypher",
+"params": {},
+"cypher": "// 03 -- Behaviours: does doing X change the odds, against the SAME task?   store: data/atlas.rl\n// Each SEEN_IN edge holds one task's (rate with X) - (rate without X) among\n// comparable runs; the pattern averages it over tasks with a 95% CI.\nMATCH (p:Pattern {kind: 'behavior'})\nRETURN replace(p.key, 'behavior:', '') AS behavior, p.label AS meaning,\n       p.n_tasks AS tasks, p.n_runs AS runs_with_behavior,\n       round(100 * p.mean_adv, 1) AS effect_pts,\n       [round(100 * p.ci_lo, 1), round(100 * p.ci_hi, 1)] AS ci95_pts\nORDER BY effect_pts DESC;\n",
+"rows": [
+{
+"behavior": "verified_after_edit",
+"meaning": "After the last source edit, a test or script came back clean (among runs that edited)",
+"tasks": 442,
+"runs_with_behavior": 10383,
+"effect_pts": 15.1,
+"ci95_pts": [
+12.5,
+17.7
+]
+},
+{
+"behavior": "edited_tests_or_scripts",
+"meaning": "Edited a test file or its own scratch script",
+"tasks": 291,
+"runs_with_behavior": 8045,
+"effect_pts": 3.0,
+"ci95_pts": [
+0.6,
+5.4
+]
+},
+{
+"behavior": "ran_test_suite",
+"meaning": "Ran the project's test runner (pytest, unittest, tox)",
+"tasks": 102,
+"runs_with_behavior": 738,
+"effect_pts": 0.2,
+"ci95_pts": [
+-4.5,
+4.9
+]
+},
+{
+"behavior": "reproduced_before_editing",
+"meaning": "Saw the bug fail in a script before the first source edit (among runs that edited)",
+"tasks": 158,
+"runs_with_behavior": 2565,
+"effect_pts": -4.4,
+"ci95_pts": [
+-8.1,
+-0.6
+]
+},
+{
+"behavior": "ran_script_before_editing",
+"meaning": "Ran any script before the first source edit (among runs that edited)",
+"tasks": 160,
+"runs_with_behavior": 2587,
+"effect_pts": -5.6,
+"ci95_pts": [
+-9.0,
+-2.2
+]
+},
+{
+"behavior": "submitted_after_error",
+"meaning": "Submitted right after a step that ended in an error (among runs that submitted)",
+"tasks": 128,
+"runs_with_behavior": 696,
+"effect_pts": -6.5,
+"ci95_pts": [
+-11.2,
+-1.8
+]
+},
+{
+"behavior": "rejected_edit",
+"meaning": "Had an edit rejected for syntax errors",
+"tasks": 448,
+"runs_with_behavior": 6614,
+"effect_pts": -9.2,
+"ci95_pts": [
+-11.6,
+-6.8
+]
+},
+{
+"behavior": "never_edited_source",
+"meaning": "Never edited a source file",
+"tasks": 192,
+"runs_with_behavior": 1730,
+"effect_pts": -37.6,
+"ci95_pts": [
+-41.1,
+-34.1
+]
+}
+]
+},
+{
+"q": "Which states predict failure across tasks?",
+"words": [
+"state",
+"predict",
+"worst",
+"die",
+"dead"
+],
+"file": "02_top_atlas_states.cypher",
+"params": {},
+"reverse": true,
+"cypher": "// 02 -- States that predict success or failure across tasks.     store: data/atlas.rl\n// mean_adv = average over tasks of (rate at this state - that task's base rate).\n// Comparing each task only with itself removes the task-difficulty confound.\nMATCH (p:Pattern {kind: 'state'})\nWHERE NOT p.low_support AND p.n_tasks >= 20\nRETURN p.key AS state, p.label AS meaning, p.n_tasks AS tasks, p.n_runs AS runs,\n       round(p.mean_adv, 3) AS within_task_advantage,\n       [round(p.ci_lo, 3), round(p.ci_hi, 3)] AS ci95,\n       round(p.pooled_rate, 3) AS pooled_rate, p.dead AS dead\nORDER BY within_task_advantage DESC;\n",
+"rows": [
+{
+"state": "R1E0T0P0|submit|X0",
+"meaning": "submitted; reproduced the bug, no source edit yet; last output clean",
+"tasks": 54,
+"runs": 411,
+"within_task_advantage": -0.257,
+"ci95": [
+-0.313,
+-0.202
+],
+"pooled_rate": 0.019,
+"dead": true
+},
+{
+"state": "R0E0T0P0|submit|X0",
+"meaning": "submitted; not reproduced, no source edit yet; last output clean",
+"tasks": 34,
+"runs": 295,
+"within_task_advantage": -0.218,
+"ci95": [
+-0.288,
+-0.147
+],
+"pooled_rate": 0.119,
+"dead": false
+},
+{
+"state": "R1E0T0P0|edit_test|X1",
+"meaning": "just edited a test/script; reproduced the bug, no source edit yet; last output was an error",
+"tasks": 55,
+"runs": 514,
+"within_task_advantage": -0.158,
+"ci95": [
+-0.212,
+-0.105
+],
+"pooled_rate": 0.167,
+"dead": false
+},
+{
+"state": "R1E0T0P0|other|X0",
+"meaning": "ran a shell command; reproduced the bug, no source edit yet; last output clean",
+"tasks": 102,
+"runs": 921,
+"within_task_advantage": -0.154,
+"ci95": [
+-0.192,
+-0.115
+],
+"pooled_rate": 0.243,
+"dead": false
+},
+{
+"state": "R1E0T0P0|create|X0",
+"meaning": "just created a file; reproduced the bug, no source edit yet; last output clean",
+"tasks": 61,
+"runs": 503,
+"within_task_advantage": -0.142,
+"ci95": [
+-0.188,
+-0.096
+],
+"pooled_rate": 0.207,
+"dead": false
+},
+{
+"state": "R1E0T0P0|other|X1",
+"meaning": "ran a shell command; reproduced the bug, no source edit yet; last output was an error",
+"tasks": 34,
+"runs": 285,
+"within_task_advantage": -0.137,
+"ci95": [
+-0.209,
+-0.064
+],
+"pooled_rate": 0.232,
+"dead": false
+},
+{
+"state": "R1E0T0P0|edit_test|X0",
+"meaning": "just edited a test/script; reproduced the bug, no source edit yet; last output clean",
+"tasks": 160,
+"runs": 2114,
+"within_task_advantage": -0.126,
+"ci95": [
+-0.157,
+-0.095
+],
+"pooled_rate": 0.279,
+"dead": false
+},
+{
+"state": "R0E1T0P1|search|X0",
+"meaning": "just searched; not reproduced, source edited; last output clean",
+"tasks": 33,
+"runs": 365,
+"within_task_advantage": -0.126,
+"ci95": [
+-0.22,
+-0.032
+],
+"pooled_rate": 0.304,
+"dead": false
+}
+]
+}
+],
 "dataset": "nebius/SWE-agent-trajectories"
 }

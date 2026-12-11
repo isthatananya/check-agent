@@ -1,0 +1,65 @@
+{
+ "n_runs": 23,
+ "tasks": [
+  "chunks",
+  "date_range",
+  "dotted",
+  "duration",
+  "intervals",
+  "lru",
+  "mean_by",
+  "roman",
+  "slugify",
+  "split_money",
+  "versions",
+  "wrap"
+ ],
+ "model": [
+  "haiku"
+ ],
+ "conditions": {
+  "without": {
+   "runs": 12,
+   "resolved": 12,
+   "resolve_rate": 1.0,
+   "resolve_rate_ci95": [
+    1.0,
+    1.0
+   ],
+   "mean_steps": 5.2,
+   "mean_turns": 5.4,
+   "mean_input_tokens": 117587.8,
+   "mean_output_tokens": 1053.5,
+   "mean_cost_usd": 0.0045,
+   "mean_seconds": 11.4,
+   "mean_checks": 0.0,
+   "failed_tasks": []
+  },
+  "with": {
+   "runs": 11,
+   "resolved": 10,
+   "resolve_rate": 0.909,
+   "resolve_rate_ci95": [
+    0.727,
+    1.0
+   ],
+   "mean_steps": 6.1,
+   "mean_turns": 9.1,
+   "mean_input_tokens": 280474.8,
+   "mean_output_tokens": 4954.0,
+   "mean_cost_usd": 0.0109,
+   "mean_seconds": 28.6,
+   "mean_checks": 2.0,
+   "failed_tasks": [
+    "mean_by"
+   ]
+  }
+ },
+ "lift_pts": -9.1,
+ "lift_pts_ci95": [
+  -27.3,
+  0.0
+ ],
+ "pairs": 11,
+ "note": "Paired by (task, seed). Bootstrap CI over pairs. Hidden grading tests; visible tests restored before grading. Small n: read the CI, not the point estimate."
+}
