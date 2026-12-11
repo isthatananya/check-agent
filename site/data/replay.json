@@ -1,0 +1,455 @@
+{
+"task": "ByteInternet__pip-install-privates-20",
+"run": "ByteInternet__pip-install-privates-20#00007-1271",
+"model": "swe-agent-llama-70b",
+"path": [
+"start",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|view|X0",
+"R0E1T0P0|edit|X1",
+"R0E1T0P0|edit|X0",
+"R0E1T0P0|create|X0",
+"R0E1T0P0|edit_test|X0",
+"R0E1T0P0|run_repro|X1",
+"R0E1T0P0|view|X0",
+"R0E1T0P0|edit|X1",
+"R0E1T0P0|view|X0",
+"R0E1T0P0|edit_test|X0",
+"R0E1T0P1|run_repro|X0",
+"R0E1T0P1|create|X1",
+"R0E1T0P0|run_repro|X1",
+"R0E1T0P0|other|X0",
+"R0E1T0P0|other|X0",
+"R0E1T0P0|other|X0",
+"R0E1T0P0|other|X1",
+"R0E1T0P0|submit|X0"
+],
+"path_idx": [
+39,
+4,
+4,
+6,
+12,
+11,
+8,
+9,
+15,
+18,
+12,
+18,
+9,
+24,
+20,
+15,
+13,
+13,
+13,
+14,
+17
+],
+"base_rate_excl_this_run": 0.667,
+"n_runs": 46,
+"wrong_turn_step": 3,
+"first_red_step": 4,
+"steps_after_red": 16,
+"wrong_turn": {
+"task": "ByteInternet__pip-install-privates-20",
+"task_base_rate": 0.652,
+"wrong_turn_state": "R0E0T0P0|view|X0",
+"meaning": "just viewed a file; not reproduced, no source edit yet; last output clean",
+"runs_reached_it": 44,
+"winners_next": "edit",
+"winners_next_state": "R0E1T0P0|edit|X0",
+"winners_rate": 0.806,
+"winners_ci": [
+0.65,
+0.902
+],
+"winners_n": 36,
+"losers_next": "edit",
+"losers_next_state": "R0E1T0P0|edit|X1",
+"losers_rate": 0.0,
+"losers_ci": [
+0.0,
+0.354
+],
+"losers_n": 7,
+"gap": 0.806
+},
+"steps": [
+{
+"state": "start",
+"label": "start of run",
+"light": "green",
+"n": 45,
+"k": 30,
+"rate": 0.667,
+"atlas_light": "green",
+"atlas_adv": 0.0
+},
+{
+"state": "R0E0T0P0|search|X0",
+"label": "just searched; not reproduced, no source edit yet; last output clean",
+"light": "green",
+"n": 45,
+"k": 30,
+"rate": 0.667,
+"atlas_light": "green",
+"atlas_adv": 0.012
+},
+{
+"state": "R0E0T0P0|search|X0",
+"label": "just searched; not reproduced, no source edit yet; last output clean",
+"light": "green",
+"n": 45,
+"k": 30,
+"rate": 0.667,
+"atlas_light": "green",
+"atlas_adv": 0.012
+},
+{
+"state": "R0E0T0P0|view|X0",
+"label": "just viewed a file; not reproduced, no source edit yet; last output clean",
+"light": "green",
+"n": 43,
+"k": 29,
+"rate": 0.674,
+"atlas_light": "green",
+"atlas_adv": 0.018
+},
+{
+"state": "R0E1T0P0|edit|X1",
+"label": "just edited source; not reproduced, source edited; last output was an error",
+"light": "red",
+"n": 10,
+"k": 0,
+"rate": 0.0,
+"atlas_light": "amber",
+"atlas_adv": -0.077
+},
+{
+"state": "R0E1T0P0|edit|X0",
+"label": "just edited source; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 44,
+"k": 29,
+"rate": 0.659,
+"atlas_light": "green",
+"atlas_adv": 0.029
+},
+{
+"state": "R0E1T0P0|create|X0",
+"label": "just created a file; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 14,
+"k": 8,
+"rate": 0.571,
+"atlas_light": "green",
+"atlas_adv": 0.042
+},
+{
+"state": "R0E1T0P0|edit_test|X0",
+"label": "just edited a test/script; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 14,
+"k": 8,
+"rate": 0.571,
+"atlas_light": "green",
+"atlas_adv": 0.033
+},
+{
+"state": "R0E1T0P0|run_repro|X1",
+"label": "just ran a script; not reproduced, source edited; last output was an error",
+"light": "amber",
+"n": 12,
+"k": 5,
+"rate": 0.417,
+"atlas_light": "amber",
+"atlas_adv": -0.011
+},
+{
+"state": "R0E1T0P0|view|X0",
+"label": "just viewed a file; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 7,
+"k": 1,
+"rate": 0.143,
+"atlas_light": "amber",
+"atlas_adv": -0.043
+},
+{
+"state": "R0E1T0P0|edit|X1",
+"label": "just edited source; not reproduced, source edited; last output was an error",
+"light": "red",
+"n": 10,
+"k": 0,
+"rate": 0.0,
+"atlas_light": "amber",
+"atlas_adv": -0.077
+},
+{
+"state": "R0E1T0P0|view|X0",
+"label": "just viewed a file; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 7,
+"k": 1,
+"rate": 0.143,
+"atlas_light": "amber",
+"atlas_adv": -0.043
+},
+{
+"state": "R0E1T0P0|edit_test|X0",
+"label": "just edited a test/script; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 14,
+"k": 8,
+"rate": 0.571,
+"atlas_light": "green",
+"atlas_adv": 0.033
+},
+{
+"state": "R0E1T0P1|run_repro|X0",
+"label": "just ran a script; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 16,
+"k": 10,
+"rate": 0.625,
+"atlas_light": "green",
+"atlas_adv": 0.057
+},
+{
+"state": "R0E1T0P1|create|X1",
+"label": "just created a file; not reproduced, source edited; last output was an error",
+"light": "amber",
+"n": 0,
+"k": 0,
+"rate": null,
+"atlas_light": "amber",
+"atlas_adv": -0.073
+},
+{
+"state": "R0E1T0P0|run_repro|X1",
+"label": "just ran a script; not reproduced, source edited; last output was an error",
+"light": "amber",
+"n": 12,
+"k": 5,
+"rate": 0.417,
+"atlas_light": "amber",
+"atlas_adv": -0.011
+},
+{
+"state": "R0E1T0P0|other|X0",
+"label": "ran a shell command; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 7,
+"k": 3,
+"rate": 0.429,
+"atlas_light": "green",
+"atlas_adv": 0.045
+},
+{
+"state": "R0E1T0P0|other|X0",
+"label": "ran a shell command; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 7,
+"k": 3,
+"rate": 0.429,
+"atlas_light": "green",
+"atlas_adv": 0.045
+},
+{
+"state": "R0E1T0P0|other|X0",
+"label": "ran a shell command; not reproduced, source edited; last output clean",
+"light": "amber",
+"n": 7,
+"k": 3,
+"rate": 0.429,
+"atlas_light": "green",
+"atlas_adv": 0.045
+},
+{
+"state": "R0E1T0P0|other|X1",
+"label": "ran a shell command; not reproduced, source edited; last output was an error",
+"light": "amber",
+"n": 1,
+"k": 0,
+"rate": null,
+"atlas_light": "amber",
+"atlas_adv": -0.008
+},
+{
+"state": "R0E1T0P0|submit|X0",
+"label": "submitted; not reproduced, source edited; last output clean",
+"light": "green",
+"n": 31,
+"k": 22,
+"rate": 0.71,
+"atlas_light": "green",
+"atlas_adv": 0.018
+}
+],
+"ghost": {
+"run": "ByteInternet__pip-install-privates-20#00007-1303",
+"path": [
+"start",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|view|X0",
+"R0E0T0P0|search|X0",
+"R0E0T0P0|view|X0",
+"R0E1T0P0|edit|X0",
+"R0E1T0P0|create|X0",
+"R0E1T0P0|edit_test|X0",
+"R0E1T0P1|run_repro|X0",
+"R0E1T0P1|create|X0",
+"R0E1T0P1|edit_test|X0",
+"R0E1T0P0|run_repro|X1",
+"R0E1T0P0|other|X0",
+"R0E1T0P0|other|X0",
+"R0E1T0P0|submit|X0"
+],
+"path_idx": [
+39,
+4,
+4,
+4,
+4,
+4,
+6,
+4,
+6,
+11,
+8,
+9,
+24,
+19,
+21,
+15,
+13,
+13,
+17
+],
+"lights": [
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 43,
+"k": 28,
+"rate": 0.651
+},
+{
+"light": "green",
+"n": 45,
+"k": 29,
+"rate": 0.644
+},
+{
+"light": "green",
+"n": 43,
+"k": 28,
+"rate": 0.651
+},
+{
+"light": "amber",
+"n": 44,
+"k": 28,
+"rate": 0.636
+},
+{
+"light": "amber",
+"n": 14,
+"k": 7,
+"rate": 0.5
+},
+{
+"light": "amber",
+"n": 14,
+"k": 7,
+"rate": 0.5
+},
+{
+"light": "amber",
+"n": 16,
+"k": 9,
+"rate": 0.562
+},
+{
+"light": "amber",
+"n": 2,
+"k": 2,
+"rate": null
+},
+{
+"light": "amber",
+"n": 5,
+"k": 3,
+"rate": 0.6
+},
+{
+"light": "amber",
+"n": 12,
+"k": 4,
+"rate": 0.333
+},
+{
+"light": "amber",
+"n": 7,
+"k": 2,
+"rate": 0.286
+},
+{
+"light": "amber",
+"n": 7,
+"k": 2,
+"rate": 0.286
+},
+{
+"light": "green",
+"n": 31,
+"k": 21,
+"rate": 0.677
+}
+]
+},
+"n_ghosts": 29,
+"note": "Chosen illustration (rule in scripts/export_viewer.py). Held-out task (test split). Light per step = resolve rate of the task's OTHER runs at that state vs the task's base rate without this run (leave-one-run-out); red = under 5% of at least 10 other runs resolved. atlas_light = the cross-task atlas verdict (train tasks only)."
+}

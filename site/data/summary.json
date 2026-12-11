@@ -1,0 +1,952 @@
+{
+"counters": {
+"runs": 28165,
+"tasks": 620,
+"task_stores": 620,
+"states": 22581,
+"nodes": 76225,
+"relationships": 754461,
+"tasks_with_wrong_turn": 133,
+"atlas_runs": 22850,
+"atlas_live_runs": 23,
+"atlas_tasks": 496,
+"atlas_patterns": 1512,
+"dead_patterns": 3
+},
+"atlas": {
+"meta": {
+"dataset": "nebius/SWE-agent-trajectories",
+"grammar": "R{r}E{e}T{t}P{p}|action|X{x}",
+"id": "atlas",
+"n_live_runs": 23,
+"n_runs": 22850,
+"n_source_runs": 22827,
+"n_tasks": 496
+},
+"behaviors": [
+{
+"key": "behavior:verified_after_edit",
+"label": "After the last source edit, a test or script came back clean (among runs that edited)",
+"tasks": 442,
+"runs": 10383,
+"adv": 0.151,
+"lo": 0.125,
+"hi": 0.177
+},
+{
+"key": "behavior:edited_tests_or_scripts",
+"label": "Edited a test file or its own scratch script",
+"tasks": 291,
+"runs": 8045,
+"adv": 0.03,
+"lo": 0.006,
+"hi": 0.054
+},
+{
+"key": "behavior:ran_test_suite",
+"label": "Ran the project's test runner (pytest, unittest, tox)",
+"tasks": 102,
+"runs": 738,
+"adv": 0.002,
+"lo": -0.045,
+"hi": 0.049
+},
+{
+"key": "behavior:reproduced_before_editing",
+"label": "Saw the bug fail in a script before the first source edit (among runs that edited)",
+"tasks": 158,
+"runs": 2565,
+"adv": -0.044,
+"lo": -0.081,
+"hi": -0.006
+},
+{
+"key": "behavior:ran_script_before_editing",
+"label": "Ran any script before the first source edit (among runs that edited)",
+"tasks": 160,
+"runs": 2587,
+"adv": -0.056,
+"lo": -0.09,
+"hi": -0.022
+},
+{
+"key": "behavior:submitted_after_error",
+"label": "Submitted right after a step that ended in an error (among runs that submitted)",
+"tasks": 128,
+"runs": 696,
+"adv": -0.065,
+"lo": -0.112,
+"hi": -0.018
+},
+{
+"key": "behavior:rejected_edit",
+"label": "Had an edit rejected for syntax errors",
+"tasks": 448,
+"runs": 6614,
+"adv": -0.092,
+"lo": -0.116,
+"hi": -0.068
+},
+{
+"key": "behavior:never_edited_source",
+"label": "Never edited a source file",
+"tasks": 192,
+"runs": 1730,
+"adv": -0.376,
+"lo": -0.411,
+"hi": -0.341
+}
+],
+"states_best": [
+{
+"key": "R0E1T1P0|edit_test|X0",
+"label": "just edited a test/script; not reproduced, source edited, tests run; last output clean",
+"tasks": 14,
+"runs": 187,
+"adv": 0.215,
+"lo": 0.09,
+"hi": 0.34,
+"rate": 0.535,
+"dead": false
+},
+{
+"key": "R1E1T0P1|other|X0",
+"label": "ran a shell command; reproduced the bug, source edited; last output clean",
+"tasks": 174,
+"runs": 3321,
+"adv": 0.13,
+"lo": 0.103,
+"hi": 0.157,
+"rate": 0.577,
+"dead": false
+},
+{
+"key": "R1E1T0P1|submit|X0",
+"label": "submitted; reproduced the bug, source edited; last output clean",
+"tasks": 184,
+"runs": 3533,
+"adv": 0.13,
+"lo": 0.104,
+"hi": 0.155,
+"rate": 0.572,
+"dead": false
+},
+{
+"key": "R1E1T0P1|run_repro|X0",
+"label": "just ran a script; reproduced the bug, source edited; last output clean",
+"tasks": 191,
+"runs": 3803,
+"adv": 0.104,
+"lo": 0.082,
+"hi": 0.127,
+"rate": 0.546,
+"dead": false
+},
+{
+"key": "R0E1T0P1|other|X0",
+"label": "ran a shell command; not reproduced, source edited; last output clean",
+"tasks": 364,
+"runs": 6479,
+"adv": 0.087,
+"lo": 0.07,
+"hi": 0.103,
+"rate": 0.551,
+"dead": false
+},
+{
+"key": "R0E1T0P1|submit|X0",
+"label": "submitted; not reproduced, source edited; last output clean",
+"tasks": 366,
+"runs": 6743,
+"adv": 0.082,
+"lo": 0.066,
+"hi": 0.098,
+"rate": 0.549,
+"dead": false
+},
+{
+"key": "R0E1T1P1|submit|X0",
+"label": "submitted; not reproduced, source edited, tests passing; last output clean",
+"tasks": 64,
+"runs": 473,
+"adv": 0.075,
+"lo": 0.009,
+"hi": 0.141,
+"rate": 0.524,
+"dead": false
+},
+{
+"key": "R0E1T1P0|edit|X0",
+"label": "just edited source; not reproduced, source edited, tests run; last output clean",
+"tasks": 15,
+"runs": 201,
+"adv": 0.068,
+"lo": -0.061,
+"hi": 0.197,
+"rate": 0.378,
+"dead": false
+}
+],
+"states_worst": [
+{
+"key": "R1E0T0P0|submit|X0",
+"label": "submitted; reproduced the bug, no source edit yet; last output clean",
+"tasks": 54,
+"runs": 411,
+"adv": -0.257,
+"lo": -0.313,
+"hi": -0.202,
+"rate": 0.019,
+"dead": true
+},
+{
+"key": "R0E0T0P0|submit|X0",
+"label": "submitted; not reproduced, no source edit yet; last output clean",
+"tasks": 34,
+"runs": 295,
+"adv": -0.218,
+"lo": -0.288,
+"hi": -0.147,
+"rate": 0.119,
+"dead": false
+},
+{
+"key": "R1E0T0P0|edit_test|X1",
+"label": "just edited a test/script; reproduced the bug, no source edit yet; last output was an error",
+"tasks": 55,
+"runs": 514,
+"adv": -0.158,
+"lo": -0.212,
+"hi": -0.105,
+"rate": 0.167,
+"dead": false
+},
+{
+"key": "R1E0T0P0|other|X0",
+"label": "ran a shell command; reproduced the bug, no source edit yet; last output clean",
+"tasks": 102,
+"runs": 921,
+"adv": -0.154,
+"lo": -0.192,
+"hi": -0.115,
+"rate": 0.243,
+"dead": false
+},
+{
+"key": "R1E0T0P0|create|X0",
+"label": "just created a file; reproduced the bug, no source edit yet; last output clean",
+"tasks": 61,
+"runs": 503,
+"adv": -0.142,
+"lo": -0.188,
+"hi": -0.096,
+"rate": 0.207,
+"dead": false
+},
+{
+"key": "R1E0T0P0|other|X1",
+"label": "ran a shell command; reproduced the bug, no source edit yet; last output was an error",
+"tasks": 34,
+"runs": 285,
+"adv": -0.137,
+"lo": -0.209,
+"hi": -0.064,
+"rate": 0.232,
+"dead": false
+},
+{
+"key": "R0E1T0P1|search|X0",
+"label": "just searched; not reproduced, source edited; last output clean",
+"tasks": 33,
+"runs": 365,
+"adv": -0.126,
+"lo": -0.22,
+"hi": -0.032,
+"rate": 0.304,
+"dead": false
+},
+{
+"key": "R1E0T0P0|edit_test|X0",
+"label": "just edited a test/script; reproduced the bug, no source edit yet; last output clean",
+"tasks": 160,
+"runs": 2114,
+"adv": -0.126,
+"lo": -0.157,
+"hi": -0.095,
+"rate": 0.279,
+"dead": false
+}
+],
+"counts": {
+"nodes": 24859,
+"rels": 91153
+},
+"pattern_kinds": {
+"behavior": 8,
+"state": 152,
+"transition": 1352
+},
+"dead_states": 3
+},
+"metrics": {
+"meta": {
+"test_tasks": 124,
+"test_runs": 5338,
+"train_tasks": 496,
+"train_runs": 22827,
+"ks": [
+3,
+5,
+10
+],
+"bootstrap": 1000,
+"smoothing_pseudo_runs": 2.0,
+"split_seed": 7,
+"within_task_protocol": "5-fold cross-fitting per task; within-task AUROC averaged over (task, fold) groups",
+"note": "Only runs still going after k steps are scored. AUROC = resolve vs not. Within-task AUROC averages per-task AUROC (task difficulty cannot help)."
+},
+"by_k": {
+"3": {
+"graph_within_task_state": {
+"method": "graph_within_task_state",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.7735,
+"auroc_pooled_ci": [
+0.74,
+0.7981
+],
+"auroc_within_task": 0.539,
+"auroc_within_task_ci": [
+0.5206,
+0.5579
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.7082,
+"accuracy_ci": [
+0.678,
+0.7346
+]
+},
+"graph_within_task_path": {
+"method": "graph_within_task_path",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.773,
+"auroc_pooled_ci": [
+0.7382,
+0.7985
+],
+"auroc_within_task": 0.528,
+"auroc_within_task_ci": [
+0.5077,
+0.5481
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.7104,
+"accuracy_ci": [
+0.6806,
+0.7384
+]
+},
+"graph_cross_task_atlas_state": {
+"method": "graph_cross_task_atlas_state",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5518,
+"auroc_pooled_ci": [
+0.5012,
+0.5991
+],
+"auroc_within_task": 0.5219,
+"auroc_within_task_ci": [
+0.5047,
+0.5404
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.5816,
+"accuracy_ci": [
+0.5336,
+0.6283
+]
+},
+"graph_cross_task_atlas_path": {
+"method": "graph_cross_task_atlas_path",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5512,
+"auroc_pooled_ci": [
+0.5003,
+0.6033
+],
+"auroc_within_task": 0.5254,
+"auroc_within_task_ci": [
+0.507,
+0.5461
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.5809,
+"accuracy_ci": [
+0.5351,
+0.631
+]
+},
+"baseline_task_base_rate": {
+"method": "baseline_task_base_rate",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.7666,
+"auroc_pooled_ci": [
+0.7321,
+0.7934
+],
+"auroc_within_task": 0.5,
+"auroc_within_task_ci": [
+0.5,
+0.5
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.7034,
+"accuracy_ci": [
+0.675,
+0.7334
+]
+},
+"baseline_model_identity": {
+"method": "baseline_model_identity",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5051,
+"auroc_pooled_ci": [
+0.4863,
+0.5232
+],
+"auroc_within_task": 0.5129,
+"auroc_within_task_ci": [
+0.5053,
+0.5223
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.5809,
+"accuracy_ci": [
+0.5361,
+0.6271
+]
+},
+"baseline_heuristics_lr": {
+"method": "baseline_heuristics_lr",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5375,
+"auroc_pooled_ci": [
+0.4936,
+0.5803
+],
+"auroc_within_task": 0.5249,
+"auroc_within_task_ci": [
+0.5073,
+0.5419
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.5939,
+"accuracy_ci": [
+0.5538,
+0.6356
+]
+},
+"baseline_bag_of_actions_lr": {
+"method": "baseline_bag_of_actions_lr",
+"n_runs": 5311,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5481,
+"auroc_pooled_ci": [
+0.5017,
+0.5982
+],
+"auroc_within_task": 0.5335,
+"auroc_within_task_ci": [
+0.5125,
+0.5544
+],
+"n_task_fold_groups": 521,
+"accuracy": 0.5929,
+"accuracy_ci": [
+0.5489,
+0.6357
+]
+}
+},
+"5": {
+"graph_within_task_state": {
+"method": "graph_within_task_state",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.7791,
+"auroc_pooled_ci": [
+0.7463,
+0.8046
+],
+"auroc_within_task": 0.5525,
+"auroc_within_task_ci": [
+0.5265,
+0.5787
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.7126,
+"accuracy_ci": [
+0.6842,
+0.74
+]
+},
+"graph_within_task_path": {
+"method": "graph_within_task_path",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.7784,
+"auroc_pooled_ci": [
+0.7457,
+0.8027
+],
+"auroc_within_task": 0.5501,
+"auroc_within_task_ci": [
+0.5189,
+0.5859
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.7133,
+"accuracy_ci": [
+0.6833,
+0.7406
+]
+},
+"graph_cross_task_atlas_state": {
+"method": "graph_cross_task_atlas_state",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.6013,
+"auroc_pooled_ci": [
+0.5622,
+0.6398
+],
+"auroc_within_task": 0.5507,
+"auroc_within_task_ci": [
+0.5195,
+0.5827
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.5806,
+"accuracy_ci": [
+0.5341,
+0.6266
+]
+},
+"graph_cross_task_atlas_path": {
+"method": "graph_cross_task_atlas_path",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5791,
+"auroc_pooled_ci": [
+0.5306,
+0.6301
+],
+"auroc_within_task": 0.5523,
+"auroc_within_task_ci": [
+0.5202,
+0.5863
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.581,
+"accuracy_ci": [
+0.5339,
+0.6286
+]
+},
+"baseline_task_base_rate": {
+"method": "baseline_task_base_rate",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.769,
+"auroc_pooled_ci": [
+0.735,
+0.7962
+],
+"auroc_within_task": 0.5,
+"auroc_within_task_ci": [
+0.5,
+0.5
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.7051,
+"accuracy_ci": [
+0.6762,
+0.7344
+]
+},
+"baseline_model_identity": {
+"method": "baseline_model_identity",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5066,
+"auroc_pooled_ci": [
+0.4869,
+0.5241
+],
+"auroc_within_task": 0.5142,
+"auroc_within_task_ci": [
+0.506,
+0.5241
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.5808,
+"accuracy_ci": [
+0.5331,
+0.6283
+]
+},
+"baseline_heuristics_lr": {
+"method": "baseline_heuristics_lr",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5529,
+"auroc_pooled_ci": [
+0.5088,
+0.5979
+],
+"auroc_within_task": 0.5366,
+"auroc_within_task_ci": [
+0.5091,
+0.5617
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.5898,
+"accuracy_ci": [
+0.5504,
+0.6302
+]
+},
+"baseline_bag_of_actions_lr": {
+"method": "baseline_bag_of_actions_lr",
+"n_runs": 5107,
+"n_tasks": 124,
+"n_tasks_within": 124,
+"auroc_pooled": 0.5809,
+"auroc_pooled_ci": [
+0.5355,
+0.6234
+],
+"auroc_within_task": 0.5425,
+"auroc_within_task_ci": [
+0.5111,
+0.5754
+],
+"n_task_fold_groups": 513,
+"accuracy": 0.5804,
+"accuracy_ci": [
+0.5339,
+0.6268
+]
+}
+},
+"10": {
+"graph_within_task_state": {
+"method": "graph_within_task_state",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.7744,
+"auroc_pooled_ci": [
+0.737,
+0.8026
+],
+"auroc_within_task": 0.5976,
+"auroc_within_task_ci": [
+0.5558,
+0.6418
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.722,
+"accuracy_ci": [
+0.6922,
+0.7494
+]
+},
+"graph_within_task_path": {
+"method": "graph_within_task_path",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.77,
+"auroc_pooled_ci": [
+0.7369,
+0.7976
+],
+"auroc_within_task": 0.6429,
+"auroc_within_task_ci": [
+0.6022,
+0.6818
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.7185,
+"accuracy_ci": [
+0.6911,
+0.7482
+]
+},
+"graph_cross_task_atlas_state": {
+"method": "graph_cross_task_atlas_state",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.6239,
+"auroc_pooled_ci": [
+0.587,
+0.6595
+],
+"auroc_within_task": 0.5829,
+"auroc_within_task_ci": [
+0.5451,
+0.6258
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.6534,
+"accuracy_ci": [
+0.6139,
+0.6879
+]
+},
+"graph_cross_task_atlas_path": {
+"method": "graph_cross_task_atlas_path",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.6019,
+"auroc_pooled_ci": [
+0.5555,
+0.6478
+],
+"auroc_within_task": 0.5919,
+"auroc_within_task_ci": [
+0.5516,
+0.6295
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.6207,
+"accuracy_ci": [
+0.5719,
+0.6653
+]
+},
+"baseline_task_base_rate": {
+"method": "baseline_task_base_rate",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.7542,
+"auroc_pooled_ci": [
+0.7152,
+0.7837
+],
+"auroc_within_task": 0.5,
+"auroc_within_task_ci": [
+0.5,
+0.5
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.7033,
+"accuracy_ci": [
+0.6688,
+0.7356
+]
+},
+"baseline_model_identity": {
+"method": "baseline_model_identity",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.5149,
+"auroc_pooled_ci": [
+0.4965,
+0.5345
+],
+"auroc_within_task": 0.5123,
+"auroc_within_task_ci": [
+0.503,
+0.5217
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.6201,
+"accuracy_ci": [
+0.5712,
+0.667
+]
+},
+"baseline_heuristics_lr": {
+"method": "baseline_heuristics_lr",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.5728,
+"auroc_pooled_ci": [
+0.5219,
+0.626
+],
+"auroc_within_task": 0.5737,
+"auroc_within_task_ci": [
+0.5347,
+0.6073
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.6201,
+"accuracy_ci": [
+0.5675,
+0.6653
+]
+},
+"baseline_bag_of_actions_lr": {
+"method": "baseline_bag_of_actions_lr",
+"n_runs": 3630,
+"n_tasks": 124,
+"n_tasks_within": 119,
+"auroc_pooled": 0.6089,
+"auroc_pooled_ci": [
+0.5668,
+0.6506
+],
+"auroc_within_task": 0.5504,
+"auroc_within_task_ci": [
+0.5066,
+0.5908
+],
+"n_task_fold_groups": 412,
+"accuracy": 0.6198,
+"accuracy_ci": [
+0.5732,
+0.6668
+]
+}
+}
+}
+},
+"early_stop": {
+"within_task": [
+{
+"threshold": 0.02,
+"runs_killed": 366,
+"steps_saved_pct": 6.05,
+"tokens_saved_pct": 6.51,
+"wins_lost_pct": 1.3,
+"wins_lost": 29
+},
+{
+"threshold": 0.05,
+"runs_killed": 549,
+"steps_saved_pct": 9.74,
+"tokens_saved_pct": 10.0,
+"wins_lost_pct": 2.19,
+"wins_lost": 49
+},
+{
+"threshold": 0.1,
+"runs_killed": 964,
+"steps_saved_pct": 16.98,
+"tokens_saved_pct": 17.41,
+"wins_lost_pct": 4.65,
+"wins_lost": 104
+}
+],
+"cross_task": [
+{
+"threshold": 0.02,
+"runs_killed": 116,
+"steps_saved_pct": 0.04,
+"tokens_saved_pct": 0.03,
+"wins_lost_pct": 0.0,
+"wins_lost": 0
+},
+{
+"threshold": 0.05,
+"runs_killed": 116,
+"steps_saved_pct": 0.04,
+"tokens_saved_pct": 0.03,
+"wins_lost_pct": 0.0,
+"wins_lost": 0
+},
+{
+"threshold": 0.1,
+"runs_killed": 121,
+"steps_saved_pct": 0.28,
+"tokens_saved_pct": 0.1,
+"wins_lost_pct": 0.09,
+"wins_lost": 2
+}
+],
+"totals": {
+"runs": 5338,
+"steps": 106059,
+"wins": 2235,
+"token_proxy": "characters read + written per step / 4"
+}
+},
+"headlines": {
+"pct_steps_after_point_of_no_return": {
+"value": 9.7,
+"how": "Held-out test tasks. For each run, the first step entering a state where <5% of the task's runs OUTSIDE the run's fold resolved (>=10 runs). Steps after that / all steps.",
+"cypher": "queries/06_point_of_no_return.cypher"
+},
+"pct_failed_runs_past_no_return": {
+"value": 16.1,
+"how": "Share of failed test runs that entered a point-of-no-return state before they ended."
+},
+"median_step_failed_runs_became_dead": {
+"value": 5.0,
+"how": "Median step at which failed test runs first entered a point-of-no-return state."
+},
+"median_steps_wasted_after_no_return": {
+"value": 13.0,
+"how": "Median steps a failed run kept going after its point of no return."
+},
+"wrong_turn_failed_runs": {
+"tasks_with_wrong_turn": 33,
+"failed_runs_in_those_tasks": 837,
+"took_bad_branch": 430,
+"pct_took_bad_branch": 51.4,
+"pct_of_those_within_first_5_steps": 46.5,
+"median_step": 6.0,
+"cypher": "queries/01_wrong_turn.cypher"
+},
+"early_stop_at_most_2pct_wins_lost": {
+"threshold": 0.02,
+"runs_killed": 366,
+"steps_saved_pct": 6.05,
+"tokens_saved_pct": 6.51,
+"wins_lost_pct": 1.3,
+"wins_lost": 29
+}
+},
+"lift": null,
+"cypher": {
+"station": "MATCH (s:State {key: $key})\nRETURN s.rate, s.adv, s.ci_lo, s.ci_hi, s.n_runs, s.dead",
+"winners_next": "// 04 -- \"I'm in this state. What did winning runs do next?\"      store: data/atlas.rl\n// Edit the state on the WITH line. Ranks next steps by within-task advantage.\nWITH 'R0E1T0P0|edit|X1' AS state   // just edited source; the edit was rejected (syntax error)\nMATCH (s:Pattern {kind: 'state', key: state})-[l:LEADS_TO]->(n:Pattern)\nWHERE NOT l.low_support AND l.n_tasks >= 5\nRETURN s.key AS from_state, round(s.mean_adv, 3) AS from_advantage,\n       l.action AS next_action, n.key AS next_state,\n       l.n AS runs, l.n_tasks AS tasks,\n       round(l.mean_adv, 3) AS advantage, [round(l.ci_lo, 3), round(l.ci_hi, 3)] AS ci95\nORDER BY advantage DESC\nLIMIT 8;\n",
+"wrong_turn": "// 01 -- The wrong turn of a task.                     store: data/tasks/<task>.rl\n// The state where winning and losing runs split: its best and worst\n// well-supported next steps (>= 5 runs each) have non-overlapping 95% CIs.\n// Run: relate query -d data/tasks/bids-standard__pybids-492.rl --read-only < queries/01_wrong_turn.cypher\nMATCH (s:State)-[w:WRONG_TURN]->(t:Task)\nMATCH (s)-[good:NEXT {action: w.good_action}]->(g:State {key: w.good_next})\nMATCH (s)-[bad:NEXT {action: w.bad_action}]->(b:State {key: w.bad_next})\nRETURN t.id AS task,\n       round(t.base_rate, 3) AS task_base_rate,\n       s.key AS wrong_turn_state, s.label AS meaning, s.n_runs AS runs_reached_it,\n       good.action AS winners_next, g.key AS winners_next_state, round(good.rate, 3) AS winners_rate,\n       [round(good.ci_lo, 3), round(good.ci_hi, 3)] AS winners_ci, good.n AS winners_n,\n       bad.action AS losers_next, b.key AS losers_next_state, round(bad.rate, 3) AS losers_rate,\n       [round(bad.ci_lo, 3), round(bad.ci_hi, 3)] AS losers_ci, bad.n AS losers_n,\n       round(w.gap, 3) AS gap;\n",
+"check_me": "// Check me: the check-engine light for a live agent.\n// Input $actions: the agent's own action history, oldest first, one token per\n// step, from: search view create edit edit_test run_repro run_tests submit other.\n// Append \"!\" when that step's output was an error, e.g.\n//   {\"actions\": [\"search\", \"view\", \"run_repro!\", \"edit\", \"run_tests!\"]}\n// The query walks the same deterministic grammar as checkagent/grammar.py\n// inside Relate, finds the agent's state in the atlas, and returns the light\n// plus what runs that reached this state did next, ranked by within-task advantage.\nWITH [t IN $actions | {a: CASE WHEN t ENDS WITH '!' THEN left(t, size(t) - 1) ELSE t END,\n                       x: CASE WHEN t ENDS WITH '!' THEN 1 ELSE 0 END}] AS steps\nWITH steps, reduce(s = {R: 0, E: 0, T: 0, P: 0, a: 'start', x: 0}, st IN steps | {\n       R: CASE WHEN st.a = 'run_repro' AND st.x = 1 AND s.E = 0 THEN 1 ELSE s.R END,\n       E: CASE WHEN st.a = 'edit' THEN 1 ELSE s.E END,\n       T: CASE WHEN st.a = 'run_tests' THEN 1 ELSE s.T END,\n       P: CASE WHEN st.a = 'edit' THEN 0\n               WHEN st.a IN ['run_tests', 'run_repro'] AND s.E = 1 THEN 1 - st.x\n               ELSE s.P END,\n       a: st.a, x: st.x}) AS s\nWITH CASE WHEN size(steps) = 0 THEN 'start'\n          ELSE 'R' + toString(s.R) + 'E' + toString(s.E) + 'T' + toString(s.T) + 'P' + toString(s.P)\n               + '|' + s.a + '|X' + toString(s.x) END AS key\nOPTIONAL MATCH (p:Pattern {key: key})\n// Fallback for rare states: same R, E, P and X flags, any T and last action, run-weighted.\n// (SWE-agent rarely ran a test runner, so T=1 states are sparse in the atlas.)\nOPTIONAL MATCH (m:Pattern {kind: 'state'})\nWHERE key <> 'start' AND NOT m.low_support AND m.key <> 'start'\n  AND left(m.key, 4) = left(key, 4) AND substring(m.key, 6, 2) = substring(key, 6, 2)\n  AND right(m.key, 2) = right(key, 2)\nWITH key, p, sum(m.n_runs * m.mean_adv) / CASE WHEN sum(m.n_runs) > 0 THEN sum(m.n_runs) END AS milestone_adv\nOPTIONAL MATCH (p)-[l:LEADS_TO]->(nxt:Pattern)\nWHERE l.n >= 10 AND l.n_tasks >= 3\nWITH key, p, milestone_adv, l, nxt ORDER BY l.mean_adv DESC\nWITH key, p, milestone_adv, collect(CASE WHEN l IS NULL THEN NULL ELSE {\n       action: l.action, next_state: nxt.key, runs: l.n, tasks: l.n_tasks,\n       adv: round(l.mean_adv, 3), ci: [round(l.ci_lo, 3), round(l.ci_hi, 3)],\n       resolved_runs: l.n_resolved} END) AS moves\nRETURN key AS state,\n       p.label AS meaning,\n       CASE WHEN p IS NOT NULL AND p.dead THEN 'red'\n            WHEN p IS NOT NULL AND NOT p.low_support THEN CASE WHEN p.mean_adv < 0 THEN 'amber' ELSE 'green' END\n            WHEN milestone_adv IS NULL THEN 'unknown'\n            WHEN milestone_adv < 0 THEN 'amber'\n            ELSE 'green' END AS light,\n       CASE WHEN p IS NOT NULL AND NOT p.low_support THEN 'state' ELSE 'milestones' END AS light_from,\n       round(milestone_adv, 3) AS milestone_adv,\n       p.n_runs AS runs_seen, p.n_tasks AS tasks_seen,\n       round(p.mean_adv, 3) AS adv_vs_task_base_rate,\n       [round(p.ci_lo, 3), round(p.ci_hi, 3)] AS adv_ci95,\n       round(p.pooled_rate, 3) AS resolve_rate_here,\n       moves[0..3] AS best_next,\n       moves[-1..] AS worst_next\n",
+"behaviors": "// 03 -- Behaviours: does doing X change the odds, against the SAME task?   store: data/atlas.rl\n// Each SEEN_IN edge holds one task's (rate with X) - (rate without X) among\n// comparable runs; the pattern averages it over tasks with a 95% CI.\nMATCH (p:Pattern {kind: 'behavior'})\nRETURN replace(p.key, 'behavior:', '') AS behavior, p.label AS meaning,\n       p.n_tasks AS tasks, p.n_runs AS runs_with_behavior,\n       round(100 * p.mean_adv, 1) AS effect_pts,\n       [round(100 * p.ci_lo, 1), round(100 * p.ci_hi, 1)] AS ci95_pts\nORDER BY effect_pts DESC;\n",
+"atlas_states": "// 02 -- States that predict success or failure across tasks.     store: data/atlas.rl\n// mean_adv = average over tasks of (rate at this state - that task's base rate).\n// Comparing each task only with itself removes the task-difficulty confound.\nMATCH (p:Pattern {kind: 'state'})\nWHERE NOT p.low_support AND p.n_tasks >= 20\nRETURN p.key AS state, p.label AS meaning, p.n_tasks AS tasks, p.n_runs AS runs,\n       round(p.mean_adv, 3) AS within_task_advantage,\n       [round(p.ci_lo, 3), round(p.ci_hi, 3)] AS ci95,\n       round(p.pooled_rate, 3) AS pooled_rate, p.dead AS dead\nORDER BY within_task_advantage DESC;\n",
+"no_return": "// 06 -- Points of no return and the steps spent after them.   store: data/tasks/<task>.rl\n// dead = at least 10 runs reached the state and fewer than 5% of them resolved.\nMATCH (r:Run)-[v:VISITS]->(s:State {dead: true})\nWITH r, min(v.step) AS died_at\nRETURN count(r) AS runs_that_entered_a_dead_state,\n       count(CASE WHEN r.resolved THEN 1 END) AS of_which_won,\n       round(avg(r.n_steps - died_at), 1) AS avg_steps_after_death,\n       sum(r.n_steps - died_at) AS steps_after_death;\n"
+},
+"dataset": "nebius/SWE-agent-trajectories"
+}
