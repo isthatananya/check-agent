@@ -122,8 +122,8 @@ Checked the tracked paths on `v1.1` and `launch-copy` for environment, auth toke
 - Record about 20 seconds of the hook firing on a real task for post 3. The thread in LAUNCH.md remains unposted by request.
 - An optional Vercel project rename is documented above.
 
-## UI revamp preview
+## UI revamp production release
 
-The local `ui-revamp` branch contains a working landing-page redesign for review. It puts a held-out wrong-turn case beside the opening copy, moves real samples ahead of upload, makes the longer graph story optional on small screens, and separates a checker warning from the recorded outcome. The public `main` and production site are unchanged. The project environment passed 55 tests, the inline browser script passed Node's syntax check, and the three sample flows were checked in the local preview. The latest copy-only edit also passed the syntax check.
+The reviewed landing-page redesign was approved for production on 2026-12-18 and promoted to `main`. It puts a held-out wrong-turn case beside the opening copy, moves real samples ahead of upload, makes the longer graph story optional on small screens, and separates a checker warning from the recorded outcome. The project environment passed 55 tests, the inline browser script passed Node's syntax check, and the three sample flows were checked in the local preview.
 
 The follow-up preview brings the real graph atlas directly after the opening evidence, with a rotating 3D projection driven by the existing state and move export. Visitors can drag to orbit it, and scrolling changes its view. A saved light/dark toggle, subtle diagnostic-card tilt, background dots, and section reveals complete the new motion system; reduced-motion settings keep a static view. The graph remains visible on phones, while the long terminal example stays on larger screens. Desktop, tablet and phone layouts, both themes, orbit drag and a failed-run sample were checked in the local browser. The full project suite passed 55 tests; inline JavaScript syntax and `git diff --check` passed. The SWE-bench runner files remain untouched.
