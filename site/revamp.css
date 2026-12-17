@@ -55,6 +55,8 @@ section[id], .result { scroll-margin-top: 94px; }
 .hero .ctas a { text-decoration: none; }
 .hero .ctas .cta-primary { display: inline-flex; justify-content: space-between; align-items: center; gap: 32px; padding: 17px 19px; background: var(--red); color: #fff; border: 1px solid var(--red); border-radius: 4px; font-weight: 600; }
 .hero .ctas .cta-primary:hover { background: #a91128; }
+.hero .ctas .cta-source { display: inline-flex; justify-content: space-between; align-items: center; gap: 22px; padding: 17px 19px; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); font-weight: 600; }
+.hero .ctas .cta-source:hover { background: var(--ink); color: var(--bg); }
 .hero .ctas .cta-secondary { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 6px; }
 .hero-aside { margin: 20px 0 0; color: var(--ink-4); font: 400 12px/1.6 var(--mono); }
 
@@ -234,6 +236,7 @@ footer a { color: var(--ink); }
   .hero h1 { font-size: 46px; }
   .hero .ctas { align-items: stretch; flex-direction: column; }
   .hero .ctas .cta-primary { width: 100%; }
+  .hero .ctas .cta-source { width: 100%; }
   .demo-task { font-size: 13px; }
   .demo-trail b { font-size: 10px; }
   .demo-signal strong { font-size: 72px; }
