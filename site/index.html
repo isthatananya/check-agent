@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
 <meta property="og:image" content="https://check-agent-relate.vercel.app/og.png">
 <meta name="twitter:image" content="https://check-agent-relate.vercel.app/og.png">
 <meta name="theme-color" content="#000000">
+<script>try { const saved = localStorage.getItem('check-agent-theme'); document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ff9aa4'/%3E%3Cstop offset='.45' stop-color='%23e0102b'/%3E%3Cstop offset='1' stop-color='%237a0012'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,7 +237,10 @@
     <a href="#evidence">evidence</a>
     <a data-source="source" href="https://github.com/isthatananya/check-agent">source</a>
   </div>
-  <a class="nav-cta" href="#tool">check a log <span aria-hidden="true">↗</span></a>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="switch color theme" aria-pressed="false"><span class="toggle-orb" aria-hidden="true"></span><span class="toggle-label">dark</span></button>
+    <a class="nav-cta" href="#tool">check a log <span aria-hidden="true">↗</span></a>
+  </div>
 </nav>
 
 <main>
@@ -271,97 +275,22 @@
   <div class="proof-stat proof-feature"><strong id="proof-turn">51.4%</strong><span>of failed runs on tasks with a wrong turn took it</span></div>
 </section>
 
-<section class="how" id="how" aria-labelledby="how-h">
-  <div class="section-heading"><p class="section-index">02 / how it works</p><h2 id="how-h">the path to the wrong turn.</h2><p>the warning is traceable to a run, a state, and the outcomes of other runs that got there.</p></div>
-  <div class="how-grid">
-    <article><span>01</span><h3>read the run.</h3><p>drop a claude code session or swe-agent trajectory. the log stays in your browser.</p></article>
-    <article><span>02</span><h3>map each state.</h3><p>steps that reach the same state share a node. each move carries a win rate from real outcomes.</p></article>
-    <article><span>03</span><h3>show the split.</h3><p>see where winners and losers diverged, with the count, confidence interval and cypher behind it.</p></article>
-  </div>
-</section>
-
-<section class="sect" id="tool" aria-labelledby="tool-h">
-  <p class="section-index">03 / try it</p>
-  <h2 id="tool-h">see it in a real log.</h2>
-  <p class="sub">start with a sample, or check your own claude code session or swe-agent trajectory. nothing is uploaded.</p>
-  <div class="samples" id="samples">
-    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">a run that failed</button>
-    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">one that won</button>
-    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">a claude code session with a warning</button>
-  </div>
-  <label class="drop" id="drop" for="file">
-    <p class="t">drop a .jsonl or .traj here</p>
-    <p class="h">claude code keeps sessions in ~/.claude/projects/</p>
-    <span class="pill" id="drop-go">choose a file</span>
-    <input type="file" id="file" accept=".jsonl,.json,.traj,.txt,.log">
-  </label>
-  <details class="paste">
-    <summary>or paste a log, or one command per line</summary>
-    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
-    <button class="pill" type="button" id="paste-go">check it</button>
-  </details>
-  <p class="err" id="err" role="alert" hidden></p>
-
-  <div class="result" id="result" hidden aria-live="polite">
-    <div class="verdict" id="verdict"></div>
-    <dl class="meta" id="res-head"></dl>
-    <div class="trace" id="res-trace"></div>
-    <div class="rows-head">
-      <h3 id="tl-title">step by step</h3>
-      <label><input type="checkbox" id="details"> show state keys and intervals</label>
+<section class="laptop-sect graph-world" id="world" aria-label="A rotating graph of real agent states and moves">
+  <div class="world-scene">
+    <div class="world-grid" aria-hidden="true"></div>
+    <canvas id="sphere" aria-hidden="true"></canvas>
+    <div class="world-copy">
+      <p class="section-index">02 / the graph world</p>
+      <h2>the graph remembers the paths.</h2>
+      <p>each dot is a state pattern. each line is a move an agent actually made. the red states are where past runs stopped winning.</p>
+      <p class="world-scope">atlas of 22,827 runs across 496 tasks</p>
+      <div class="world-metrics"><span><strong id="world-states">152</strong> states</span><span><strong id="world-moves">320</strong> moves</span><span><strong id="world-dead">3</strong> dead states</span></div>
     </div>
-    <ol class="rows" id="timeline"></ol>
+    <p class="world-orbit">drag to orbit <span aria-hidden="true">↔</span></p>
+    <p class="world-scroll">scroll to enter one run <span aria-hidden="true">↓</span></p>
   </div>
-</section>
-
-<section class="sect" id="run" aria-labelledby="run-h">
-  <p class="section-index">04 / a real run</p>
-  <h2 id="run-h" style="text-align:center">one rejected edit. then 16 more steps.</h2>
-  <p class="sub">held out from training. the run never resolved.</p>
-  <div class="run">
-    <div id="run-chart"></div>
-    <div class="note4">
-      <p>step <span id="red-step">4</span></p>
-      <p>its edit was rejected. <span id="red-count">0 of the 10</span> other runs that got here ever won.</p>
-      <button type="button" class="qbtn" aria-expanded="false" aria-controls="q4">show the query</button>
-      <pre class="cq" id="q4" hidden></pre>
-    </div>
-    <p class="after" id="after-txt">16 more steps, already lost</p>
-  </div>
-  <div class="run-key" aria-hidden="true">
-    <span><i style="background:var(--ink)"></i>this run, before it lost</span>
-    <span><i style="background:var(--red)"></i>point of no return</span>
-    <span><i style="border:2px solid #3a3936;width:9px;height:9px"></i>after it had lost</span>
-    <span><i style="background:#3a3936;width:7px;height:7px"></i>a winning run of the same task</span>
-  </div>
-  <p class="run-cap" id="run-cap">one step earlier, 36 runs made an edit that went through. 81% of them won.</p>
-</section>
-
-<section class="evidence" id="evidence" aria-label="Evidence">
-  <div class="section-heading"><p class="section-index">05 / measured, with limits</p><h2>the evidence behind the light.</h2><p>observed outcomes on held-out tasks. these are descriptions of runs, not a claim that the tool improves resolve rate.</p></div>
-  <div class="grid">
-    <div><p class="big blood" id="ev-1">9.7%</p><p>of all agent steps came after the run had already lost</p></div>
-    <div><p class="big" id="ev-2">2.2%</p><p>of wins lost if you stop runs at their point of no return</p></div>
-    <div><p class="big" id="ev-3">13</p><p>median more steps failed runs took after their point of no return</p></div>
-  </div>
-  <p class="foot-note">measured on 124 tasks held out while the graphs were built. a clean self-check was associated with +15.1 points against same-task runs; that comparison is observational.</p>
-</section>
-
-<template data-launch>
-<section class="evidence" aria-label="Doom loops and training">
-  <div class="section-heading"><p class="section-index">rules / held-out checks</p><h2>doom loops, measured.</h2><p>two patterns passed the rule gate against held-out and length-matched runs.</p></div>
-  <div class="grid">
-    <div><p class="big blood">-21.9</p><p>points for runs where the same error came back 3 times, vs the same task's other runs. held out, length-matched</p></div>
-    <div><p class="big blood">-13.3</p><p>points for runs with 2 rejected edits in a row. the other 3 starter rules didn't pass the gate</p></div>
-    <div><p class="big">wrong turn</p><p>an rl environment that starts episodes there, replayed from a real run and checked state by state</p></div>
-  </div>
-  <p class="foot-note">rules: rules/RESULTS.md · environment: checkagent/rl/env.py</p>
-</section>
-</template>
-
-<section class="laptop-sect" aria-label="A held-out run replayed against its task's graph, shown on a laptop">
-  <canvas id="sphere" aria-hidden="true"></canvas>
-  <div class="section-heading laptop-heading"><p class="section-index">06 / under the hood</p><h2>one graph per task.</h2><p>the atlas connects states that coding agents actually reached. the case below shows one run entering a state where the other runs lost.</p></div>
+  <div class="world-detail">
+    <div class="section-heading laptop-heading"><p class="section-index">inside one run</p><h2>one wrong turn in context.</h2><p>the case below enters a state where the other runs lost, then keeps going.</p></div>
   <p class="legend">the atlas: 152 states from 22,827 runs on 496 tasks · bigger = more runs · brighter = won more often than their task's usual rate · rings = too few runs to say · <span class="r">red = point of no return</span> · moving dots follow the 320 most-taken moves</p>
   <div class="lid">
     <div class="screen">
@@ -405,7 +334,96 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="section-heading"><p class="section-index">03 / how it works</p><h2 id="how-h">the path to the wrong turn.</h2><p>the warning is traceable to a run, a state, and the outcomes of other runs that got there.</p></div>
+  <div class="how-grid">
+    <article><span>01</span><h3>read the run.</h3><p>drop a claude code session or swe-agent trajectory. the log stays in your browser.</p></article>
+    <article><span>02</span><h3>map each state.</h3><p>steps that reach the same state share a node. each move carries a win rate from real outcomes.</p></article>
+    <article><span>03</span><h3>show the split.</h3><p>see where winners and losers diverged, with the count, confidence interval and cypher behind it.</p></article>
+  </div>
+</section>
+
+<section class="sect" id="tool" aria-labelledby="tool-h">
+  <p class="section-index">04 / try it</p>
+  <h2 id="tool-h">see it in a real log.</h2>
+  <p class="sub">start with a sample, or check your own claude code session or swe-agent trajectory. nothing is uploaded.</p>
+  <div class="samples" id="samples">
+    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">a run that failed</button>
+    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">one that won</button>
+    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">a claude code session with a warning</button>
+  </div>
+  <label class="drop" id="drop" for="file">
+    <p class="t">drop a .jsonl or .traj here</p>
+    <p class="h">claude code keeps sessions in ~/.claude/projects/</p>
+    <span class="pill" id="drop-go">choose a file</span>
+    <input type="file" id="file" accept=".jsonl,.json,.traj,.txt,.log">
+  </label>
+  <details class="paste">
+    <summary>or paste a log, or one command per line</summary>
+    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
+    <button class="pill" type="button" id="paste-go">check it</button>
+  </details>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <dl class="meta" id="res-head"></dl>
+    <div class="trace" id="res-trace"></div>
+    <div class="rows-head">
+      <h3 id="tl-title">step by step</h3>
+      <label><input type="checkbox" id="details"> show state keys and intervals</label>
+    </div>
+    <ol class="rows" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="sect" id="run" aria-labelledby="run-h">
+  <p class="section-index">05 / a real run</p>
+  <h2 id="run-h" style="text-align:center">one rejected edit. then 16 more steps.</h2>
+  <p class="sub">held out from training. the run never resolved.</p>
+  <div class="run">
+    <div id="run-chart"></div>
+    <div class="note4">
+      <p>step <span id="red-step">4</span></p>
+      <p>its edit was rejected. <span id="red-count">0 of the 10</span> other runs that got here ever won.</p>
+      <button type="button" class="qbtn" aria-expanded="false" aria-controls="q4">show the query</button>
+      <pre class="cq" id="q4" hidden></pre>
+    </div>
+    <p class="after" id="after-txt">16 more steps, already lost</p>
+  </div>
+  <div class="run-key" aria-hidden="true">
+    <span><i style="background:var(--ink)"></i>this run, before it lost</span>
+    <span><i style="background:var(--red)"></i>point of no return</span>
+    <span><i style="border:2px solid #3a3936;width:9px;height:9px"></i>after it had lost</span>
+    <span><i style="background:#3a3936;width:7px;height:7px"></i>a winning run of the same task</span>
+  </div>
+  <p class="run-cap" id="run-cap">one step earlier, 36 runs made an edit that went through. 81% of them won.</p>
+</section>
+
+<section class="evidence" id="evidence" aria-label="Evidence">
+  <div class="section-heading"><p class="section-index">06 / measured, with limits</p><h2>the evidence behind the light.</h2><p>observed outcomes on held-out tasks. these are descriptions of runs, not a claim that the tool improves resolve rate.</p></div>
+  <div class="grid">
+    <div><p class="big blood" id="ev-1">9.7%</p><p>of all agent steps came after the run had already lost</p></div>
+    <div><p class="big" id="ev-2">2.2%</p><p>of wins lost if you stop runs at their point of no return</p></div>
+    <div><p class="big" id="ev-3">13</p><p>median more steps failed runs took after their point of no return</p></div>
+  </div>
+  <p class="foot-note">measured on 124 tasks held out while the graphs were built. a clean self-check was associated with +15.1 points against same-task runs; that comparison is observational.</p>
+</section>
+
+<template data-launch>
+<section class="evidence" aria-label="Doom loops and training">
+  <div class="section-heading"><p class="section-index">rules / held-out checks</p><h2>doom loops, measured.</h2><p>two patterns passed the rule gate against held-out and length-matched runs.</p></div>
+  <div class="grid">
+    <div><p class="big blood">-21.9</p><p>points for runs where the same error came back 3 times, vs the same task's other runs. held out, length-matched</p></div>
+    <div><p class="big blood">-13.3</p><p>points for runs with 2 rejected edits in a row. the other 3 starter rules didn't pass the gate</p></div>
+    <div><p class="big">wrong turn</p><p>an rl environment that starts episodes there, replayed from a real run and checked state by state</p></div>
+  </div>
+  <p class="foot-note">rules: rules/RESULTS.md · environment: checkagent/rl/env.py</p>
+</section>
+</template>
 
 <section class="statement" aria-labelledby="if-where">
   <h2 id="if-where">evals tell you if.<br>check agent tells you where.</h2>
@@ -462,9 +480,66 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const showErr = (m) => { $("err").textContent = m; $("err").hidden = !m; };
 
+  const themeButton = $("theme-toggle");
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+    themeButton.setAttribute("aria-label", `switch to ${theme === "dark" ? "light" : "dark"} mode`);
+    themeButton.querySelector(".toggle-label").textContent = theme === "dark" ? "light" : "dark";
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0d10" : "#f4f1eb";
+    try { localStorage.setItem("check-agent-theme", theme); } catch {}
+  }
+  setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  themeButton.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+  if (!reduced && "IntersectionObserver" in window) {
+    const reveal = document.querySelectorAll(".quick-proof, .world-copy, .world-detail, .how-grid article, #tool .samples, #run .note4, .evidence .grid > div, #install .cols > div");
+    reveal.forEach((el) => el.classList.add("reveal"));
+    document.documentElement.classList.add("has-reveal");
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("in-view"); observer.unobserve(entry.target); }
+    }), { threshold: 0.08, rootMargin: "0px 0px 35px 0px" });
+    reveal.forEach((el) => observer.observe(el));
+  }
+  const heroCard = document.querySelector(".hero-demo");
+  if (!reduced && matchMedia("(hover: hover)").matches) {
+    heroCard.addEventListener("pointermove", (e) => {
+      const r = heroCard.getBoundingClientRect();
+      heroCard.style.setProperty("--tilt-x", `${((e.clientX - r.left) / r.width - 0.5) * 5}deg`);
+      heroCard.style.setProperty("--tilt-y", `${(0.5 - (e.clientY - r.top) / r.height) * 5}deg`);
+    });
+    heroCard.addEventListener("pointerleave", () => { heroCard.style.setProperty("--tilt-x", "0deg"); heroCard.style.setProperty("--tilt-y", "0deg"); });
+  }
+
   // ================= ambient motion: dot field, state sphere, silk =================
   const anim = { bgOn: true, sphereOn: true, silkOn: true };
   const bgC = $("bg"), spC = $("sphere"), skC = $("silk");
+  const world = $("world");
+  let worldProgress = 0, orbitYaw = 0, orbitPitch = 0, dragging = false, lastPointerX = 0, lastPointerY = 0;
+  function updateWorldProgress() {
+    const r = world.getBoundingClientRect();
+    worldProgress = Math.max(0, Math.min(1, (innerHeight - r.top) / Math.max(1, r.height + innerHeight)));
+    world.style.setProperty("--world-progress", worldProgress.toFixed(3));
+  }
+  let worldFrame = 0;
+  addEventListener("scroll", () => { if (!worldFrame) worldFrame = requestAnimationFrame(() => { worldFrame = 0; updateWorldProgress(); }); }, { passive: true });
+  addEventListener("resize", updateWorldProgress);
+  updateWorldProgress();
+  spC.addEventListener("pointerdown", (e) => {
+    dragging = true; lastPointerX = e.clientX; lastPointerY = e.clientY;
+    spC.setPointerCapture(e.pointerId);
+    spC.classList.add("dragging");
+  });
+  spC.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    orbitYaw += (e.clientX - lastPointerX) * 0.006;
+    orbitPitch = Math.max(-0.55, Math.min(0.55, orbitPitch + (e.clientY - lastPointerY) * 0.003));
+    lastPointerX = e.clientX; lastPointerY = e.clientY;
+    if (reduced) drawSphere(0);
+  });
+  const releaseOrbit = () => { dragging = false; spC.classList.remove("dragging"); };
+  spC.addEventListener("pointerup", releaseOrbit);
+  spC.addEventListener("pointercancel", releaseOrbit);
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.target === spC) anim.sphereOn = e.isIntersecting; if (e.target === skC) anim.silkOn = e.isIntersecting; }));
     io.observe(spC); io.observe(skC);
@@ -479,9 +554,11 @@
       const k = Math.max(0, Math.min(3, Math.floor((v + 2) / 4 * 4)));
       buckets[k].push(x + Math.sin(yy * 0.01 + t * 0.6) * 2, y + Math.cos(x * 0.01 + t * 0.5) * 2);
     }
-    const alp = [0.05, 0.07, 0.09, 0.12];
+    const dark = document.documentElement.dataset.theme === "dark";
+    const rgb = dark ? "244,242,238" : "24,23,22";
+    const alp = dark ? [0.025, 0.04, 0.055, 0.07] : [0.018, 0.028, 0.038, 0.05];
     for (let i = 0; i < 4; i++) {
-      ctx.fillStyle = `rgba(244,242,238,${alp[i]})`; ctx.beginPath();
+      ctx.fillStyle = `rgba(${rgb},${alp[i]})`; ctx.beginPath();
       const P = buckets[i];
       for (let j = 0; j < P.length; j += 2) { ctx.moveTo(P[j] + 1.8, P[j + 1]); ctx.arc(P[j], P[j + 1], 1.8, 0, 6.2832); }
       ctx.fill();
@@ -493,6 +570,9 @@
   let nodes = [], links = [], out = [];
   try {
     const sp = await (await fetch("data/sphere.json")).json();
+    $("world-states").textContent = CA.num(sp.nodes.length);
+    $("world-moves").textContent = CA.num(sp.links.length);
+    $("world-dead").textContent = CA.num(sp.nodes.filter((n) => n.dead).length);
     nodes = sp.nodes.map((n) => [n.xyz[0], n.xyz[1], n.xyz[2], n.dead,
       1.6 + 2.2 * Math.log10(Math.max(1, n.runs)), n.adv == null ? null : Math.min(1, Math.max(0, 0.5 + n.adv / 0.4))]);
     links = sp.links;
@@ -505,7 +585,7 @@
     if (spC.width !== 1500) { spC.width = 1500; spC.height = 1500; }
     const ctx = spC.getContext("2d"); ctx.clearRect(0, 0, 1500, 1500);
     if (!N) return;
-    const ay = t * 0.18, ax = 0.35 + Math.sin(t * 0.1) * 0.12, R = 1180, cx = 750, cy = 750;
+    const ay = t * 0.18 + worldProgress * 1.1 + orbitYaw, ax = 0.35 + Math.sin(t * 0.1) * 0.12 + orbitPitch, R = 1180 * (1 + worldProgress * 0.08), cx = 750, cy = 750;
     const cyA = Math.cos(ay), syA = Math.sin(ay), cxA = Math.cos(ax), sxA = Math.sin(ax);
     const P = nodes.map((p) => {
       let x = p[0] * cyA + p[2] * syA, z = -p[0] * syA + p[2] * cyA; const y = p[1] * cxA - z * sxA; z = p[1] * sxA + z * cxA;
@@ -593,6 +673,7 @@
   }
   let silk;
   function drawSilk(t) {
+    if (!skC.offsetWidth || !skC.offsetHeight) return;
     if (silk === undefined) silk = initSilk();
     if (!silk) return;
     const w = skC.offsetWidth, h = skC.offsetHeight;
