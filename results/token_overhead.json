@@ -1,0 +1,101 @@
+{
+ "what": "Input-token overhead of Check Agent on bench v2, Claude Haiku via Claude Code headless, 15 tasks x 3 seeds, runs sequential, same prompt and max turns in every arm.",
+ "definition": "mean input tokens with / without - 1 over (task, seed) pairs; input = input + cache read + cache creation tokens; 95% CI = cluster bootstrap over tasks (4,000 resamples). Each arm is compared with the 'without' runs of its own run file.",
+ "target_pct": 15.0,
+ "before": {
+  "file": "results/lift_v2_runs.jsonl",
+  "setup": "MCP server and skill; full JSON answers (CIs, alternatives, rules, Cypher); skill: check before the first edit, after errors, before finishing",
+  "pairs": 45,
+  "tasks": 15,
+  "input_tokens_without": 126395.0,
+  "input_tokens_with": 203342.5,
+  "input_overhead_pct": 60.9,
+  "input_overhead_pct_ci95": [
+   49.7,
+   74.0
+  ],
+  "output_overhead_pct": 22.0,
+  "cost_overhead_pct": 39.1,
+  "turns_without": 6.2,
+  "turns_with": 9.0,
+  "checks_per_run": 1.4,
+  "resolved_without": 45,
+  "resolved_with": 45,
+  "cost_usd_total": 0.62
+ },
+ "after_mcp_first_try": {
+  "file": "results/lift_v2_compact_runs.jsonl",
+  "setup": "MCP server and skill; 3-line answers (still wrapped in a JSON object by the str|dict return type); skill: check only after a tool error and once before finishing",
+  "pairs": 45,
+  "tasks": 15,
+  "input_tokens_without": 128893.2,
+  "input_tokens_with": 207497.1,
+  "input_overhead_pct": 61.0,
+  "input_overhead_pct_ci95": [
+   53.4,
+   69.5
+  ],
+  "output_overhead_pct": 41.1,
+  "cost_overhead_pct": 28.4,
+  "turns_without": 6.0,
+  "turns_with": 8.8,
+  "checks_per_run": 0.9,
+  "resolved_without": 45,
+  "resolved_with": 44,
+  "cost_usd_total": 0.59
+ },
+ "after_mcp": {
+  "file": "results/lift_v2_compact2_runs.jsonl",
+  "setup": "MCP server and skill; 3-line plain-text answers; skill: check only after a tool error and once before finishing",
+  "pairs": 45,
+  "tasks": 15,
+  "input_tokens_without": 128874.0,
+  "input_tokens_with": 202760.8,
+  "input_overhead_pct": 57.3,
+  "input_overhead_pct_ci95": [
+   41.2,
+   74.7
+  ],
+  "output_overhead_pct": 34.5,
+  "cost_overhead_pct": 25.7,
+  "turns_without": 5.9,
+  "turns_with": 8.6,
+  "checks_per_run": 1.0,
+  "hook_calls_total": 0,
+  "hook_calls_not_green": 0,
+  "runs_with_a_not_green_hook_call": 0,
+  "hook_note": "the hook speaks only when the light is not green or a proven rule fires, once per new state, so it spoke at most hook_calls_not_green times; stream-json does not echo hook context, so the exact count of messages is not recorded",
+  "resolved_without": 42,
+  "resolved_with": 44,
+  "cost_usd_total": 0.59
+ },
+ "after_hook": {
+  "file": "results/lift_v2_compact2_runs.jsonl",
+  "setup": "no MCP server, no skill: a PostToolUse hook adds the 3-line answer only when the light is amber or red or a proven rule fires, once per new state",
+  "pairs": 45,
+  "tasks": 15,
+  "input_tokens_without": 128874.0,
+  "input_tokens_with": 130502.2,
+  "input_overhead_pct": 1.3,
+  "input_overhead_pct_ci95": [
+   -6.8,
+   10.7
+  ],
+  "output_overhead_pct": 5.5,
+  "cost_overhead_pct": 0.5,
+  "turns_without": 5.9,
+  "turns_with": 6.5,
+  "checks_per_run": 0.0,
+  "hook_calls_total": 236,
+  "hook_calls_not_green": 29,
+  "runs_with_a_not_green_hook_call": 11,
+  "hook_note": "the hook speaks only when the light is not green or a proven rule fires, once per new state, so it spoke at most hook_calls_not_green times; stream-json does not echo hook context, so the exact count of messages is not recorded",
+  "resolved_without": 42,
+  "resolved_with": 45,
+  "cost_usd_total": 0.52
+ },
+ "met_target": {
+  "after_mcp": false,
+  "after_hook": true
+ }
+}

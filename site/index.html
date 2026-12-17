@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Agent. Your agent lost at step 5.</title>
+<meta name="description" content="Drop your coding agent's log and see the step where it lost. Built from 28,165 real agent runs merged into one graph per task. Read in your browser; nothing is uploaded.">
+<meta property="og:image" content="https://check-agent-relate.vercel.app/og.png">
+<meta name="twitter:image" content="https://check-agent-relate.vercel.app/og.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ff9aa4'/%3E%3Cstop offset='.45' stop-color='%23e0102b'/%3E%3Cstop offset='1' stop-color='%237a0012'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Doto:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000; --ink: #f4f2ee; --ink-2: #a3a19c; --ink-3: #8a8882; --ink-4: #77756f; --ink-5: #6f6d68;
+    --line: #1c1c1c; --line-2: #2c2c2c; --panel: #0a0a0a; --panel-2: #0f0f0f;
+    --red: #E0102B; --red-lit: #FF4A5C; --red-wash: #1E0A0C; --amber: #e39a1c; --green: #3fb26b;
+    --blood: linear-gradient(180deg, #ff6b78 0%, #e0102b 42%, #b0001c 70%, #6e000f 100%);
+    --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 17px/1.55 var(--sans); background: var(--bg); }
+  a { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+  a:hover { color: #fff; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+  button { font: inherit; color: inherit; }
+  pre { margin: 0; }
+  code { font-family: var(--mono); font-size: .88em; }
+  ::selection { background: var(--ink); color: #000; }
+
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .page { position: relative; z-index: 1; overflow-x: hidden; }
+
+  /* nav */
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 40px; font-size: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; letter-spacing: -.01em; }
+  .dot-red { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9aa4 0%, #e0102b 45%, #7a0012 100%); flex: none; }
+  @media (max-width: 560px) { .nav { padding: 20px; } }
+
+  /* hero */
+  .hero { position: relative; text-align: center; padding: 96px 24px 380px; overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .hero > div { position: relative; z-index: 1; }
+  .kicker { margin: 0 0 36px; font: 400 13px var(--mono); color: var(--ink-3); }
+  h1 { margin: 0 auto; max-width: 1240px; font-size: clamp(44px, 7vw, 104px); line-height: 1; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+  .blood { background: var(--blood); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .muted { color: #5c5a55; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 48px; font-size: 18px; }
+  .ctas a:first-child { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .ctas a + a { color: var(--ink-2); }
+  @media (max-width: 720px) { .hero { padding: 56px 20px 260px; } }
+
+  /* laptop */
+  .laptop-sect { position: relative; padding: 32px 24px 0; }
+  .laptop-sect > canvas { position: absolute; left: 50%; top: 350px; width: 1500px; height: 1500px; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+  .legend { position: relative; z-index: 1; margin: 0 auto 28px; max-width: 1180px; text-align: center; font: 400 13px var(--mono); color: var(--ink-3); }
+  .legend .r { color: var(--red-lit); }
+  .lid { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; border: 1px solid var(--line-2); border-bottom: none; border-radius: 44px 44px 0 0; padding: 16px 16px 0; background: var(--panel); }
+  .screen { border-radius: 30px 30px 0 0; background: #1a1a1a; height: 620px; overflow: hidden; position: relative; }
+  .menubar { display: flex; justify-content: space-between; align-items: center; padding: 0 26px; height: 40px; font-size: 14px; color: #e8e6e1; }
+  .menubar > div { display: flex; gap: 22px; align-items: center; }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 420px; max-width: calc(100% - 40px); background: #000; border-radius: 0 0 20px 20px; padding: 10px 22px 12px; display: flex; align-items: center; justify-content: space-between; gap: 18px; z-index: 2; }
+  .notch .num { font: 800 34px/1 "Doto", var(--mono); }
+  .notch .num span { color: #2a2a2a; }
+  .notch .st { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #e8e6e1; }
+  .notch .st i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .notch .won { font: 400 12px var(--mono); color: var(--ink-4); }
+  .win { position: absolute; left: 7%; right: 7%; top: 112px; bottom: 0; background: var(--panel-2); border: 1px solid var(--line-2); border-bottom: none; border-radius: 12px 12px 0 0; overflow: hidden; }
+  .win-bar { display: flex; align-items: center; height: 34px; padding: 0 14px; border-bottom: 1px solid #222; position: relative; }
+  .win-bar .lights { display: flex; gap: 7px; } .win-bar .lights i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+  .win-bar .t { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ink-2); pointer-events: none; }
+  .win-body { display: flex; height: calc(100% - 34px); }
+  .term { flex: 1 1 auto; min-width: 0; padding: 20px 24px; font: 400 13px/2 var(--mono); color: var(--ink-4); white-space: pre-wrap; overflow: hidden; }
+  .term .hi { color: #e8e6e1; } .term .e { color: var(--red-lit); }
+  .term .bad { display: block; background: var(--red-wash); color: var(--ink); margin: 0 -24px; padding: 0 24px; }
+  .term .chk { display: block; color: #e8e6e1; }
+  .side { flex: 0 0 230px; border-left: 1px solid #222; padding: 18px; font-size: 13px; }
+  .side .cap { margin: 0 0 14px; color: var(--ink-3); font: 400 11px var(--mono); }
+  .bars { display: flex; gap: 3px; align-items: flex-end; height: 70px; }
+  .bars span { flex: 1; background: #3d3d3d; min-height: 2px; }
+  .bars span.red { background: var(--red); } .bars span.lost { background: #2a2a2a; }
+  .axis { display: flex; justify-content: space-between; margin-top: 6px; font: 400 11px var(--mono); color: var(--ink-5); }
+  .side hr { border: 0; height: 1px; background: #222; margin: 16px 0; }
+  .kv { display: flex; justify-content: space-between; color: var(--ink-2); margin-top: 8px; } .kv b { font: 400 13px var(--mono); }
+  .kv.hl { color: var(--ink); }
+  @media (max-width: 860px) { .side { display: none; } .win { left: 3%; right: 3%; } .menubar .hide-s { display: none; } }
+  @media (max-width: 560px) { .screen { height: 540px; } .term { font-size: 11.5px; padding: 16px; } .term .bad { margin: 0 -16px; padding: 0 16px; } .notch { padding: 8px 14px 10px; } .notch .num { font-size: 26px; } .notch .won { display: none; } .lid { border-radius: 28px 28px 0 0; padding: 10px 10px 0; } }
+
+  /* statement + evidence */
+  .statement { position: relative; text-align: center; padding: 340px 24px 120px; }
+  h2 { margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; font-weight: 400; letter-spacing: -.03em; text-wrap: balance; }
+  .statement p { margin: 40px auto 0; max-width: 960px; font-size: clamp(19px, 2vw, 26px); line-height: 1.6; font-weight: 300; color: var(--ink-3); }
+  @media (max-width: 720px) { .statement { padding: 200px 20px 80px; } }
+  .evidence { padding: 0 40px 120px; }
+  .evidence .grid { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; text-align: center; }
+  .evidence .grid > div { flex: 1 1 300px; }
+  .big { margin: 0; font-weight: 600; font-size: clamp(72px, 8vw, 128px); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .evidence .grid p + p { margin: 16px auto 0; max-width: 300px; font-size: 18px; line-height: 1.5; color: var(--ink-3); }
+  .foot-note { margin: 48px 0 0; text-align: center; font: 400 13px var(--mono); color: var(--ink-5); }
+  @media (max-width: 560px) { .evidence { padding: 0 20px 80px; } }
+
+  /* sections */
+  .sect { border-top: 1px solid var(--line); padding: 120px 40px; }
+  .sect .sub { margin: 20px 0 0; text-align: center; font-size: 20px; font-weight: 300; color: var(--ink-3); }
+  @media (max-width: 560px) { .sect { padding: 80px 20px; } }
+
+  /* one real run */
+  .run { max-width: 1100px; margin: 56px auto 0; position: relative; }
+  .run svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .run .note4 { position: absolute; left: 21.5%; top: 30%; }
+  .run .note4 p:first-child { margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -.03em; }
+  .run .note4 p + p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 320px; }
+  .run .after { position: absolute; left: 60%; top: 82%; transform: translateX(-50%); margin: 0; font: 400 14px var(--mono); color: var(--ink-5); white-space: nowrap; }
+  .run-cap { margin: 56px auto 0; max-width: 680px; text-align: center; font-size: 20px; line-height: 1.6; font-weight: 300; color: var(--ink-2); }
+  .run-key { margin: 22px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; font: 400 12.5px var(--mono); color: var(--ink-5); }
+  .run-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .run-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  @media (max-width: 720px) { .run .note4 { position: static; margin-top: 24px; text-align: center; } .run .note4 p + p { margin-left: auto; margin-right: auto; } .run .after { display: none; } }
+
+  /* the tool */
+  #tool { text-align: center; scroll-margin-top: 12px; }
+  .drop { display: block; max-width: 760px; margin: 48px auto 0; border: 1px dashed #3a3936; border-radius: 20px; padding: 56px 32px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+  .drop:hover, .drop.over { border-color: var(--ink-3); background: rgba(244, 242, 238, .03); }
+  .drop.over { border-color: var(--red); }
+  .drop .t { margin: 0; font-size: 24px; }
+  .drop .h { margin: 10px 0 28px; font: 400 13px var(--mono); color: var(--ink-5); }
+  .pill { display: inline-block; background: var(--ink); color: #000; font-size: 17px; font-weight: 500; padding: 14px 26px; border-radius: 999px; border: 0; cursor: pointer; }
+  .pill:hover { background: #fff; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .drop:focus-within { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .samples { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 28px; font-size: 17px; }
+  .samples button { background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+  .samples button:hover { color: #fff; }
+  .paste { max-width: 760px; margin: 22px auto 0; text-align: left; }
+  .paste summary { cursor: pointer; color: var(--ink-3); font-size: 15px; text-align: center; list-style: none; }
+  .paste summary::-webkit-details-marker { display: none; }
+  .paste summary:hover { color: var(--ink); }
+  .paste textarea { display: block; width: 100%; min-height: 130px; margin-top: 14px; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 14px; color: var(--ink); font: 13px/1.6 var(--mono); resize: vertical; }
+  .paste textarea::placeholder { color: var(--ink-5); }
+  .paste .pill { margin-top: 12px; font-size: 15px; padding: 11px 20px; }
+  .err { color: var(--red-lit); margin-top: 18px; font-weight: 500; }
+
+  /* result */
+  .result { max-width: 1100px; margin: 72px auto 0; text-align: left; scroll-margin-top: 16px; }
+  .result[hidden] { display: none; }
+  .verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
+  .verdict .lamp { width: 18px; height: 18px; border-radius: 50%; margin-top: 10px; }
+  .verdict p { margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3; letter-spacing: -.02em; font-weight: 500; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 22px 0 0; padding: 14px 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .meta div { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+  .meta dt { font: 400 12px var(--mono); color: var(--ink-5); }
+  .meta dd { margin: 0; font: 400 13px var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+  .meta .out-red { color: var(--red-lit); } .meta .out-green { color: var(--green); }
+  .trace { margin-top: 8px; }
+  .trace svg { display: block; width: 100%; }
+  .t-base { stroke: #3a3936; stroke-width: 1; stroke-dasharray: 4 5; }
+  .t-band { fill: rgba(244, 242, 238, .06); }
+  .t-ink { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; opacity: .55; }
+  .t-ghost { fill: none; stroke: #5c5a55; stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .t-txt { font: 400 11px var(--mono); fill: var(--ink-5); }
+  .t-dead { fill: rgba(224, 16, 43, .07); }
+  .t-redline { stroke: var(--red); stroke-width: 1; }
+  .t-deadtxt { font: 500 12.5px var(--sans); fill: var(--red-lit); }
+  .dot { stroke: #000; stroke-width: 1.5; }
+  .dot.low { fill: #000 !important; stroke-width: 1.5; }
+  .t-ink.printing { stroke-dasharray: 1; stroke-dashoffset: 1; animation: print 1.4s cubic-bezier(.16, 1, .3, 1) forwards; }
+  .dots.printing { opacity: 0; animation: ink .5s 1s ease-out forwards; }
+  @keyframes print { to { stroke-dashoffset: 0; } }
+  @keyframes ink { to { opacity: 1; } }
+  .rows-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 44px 0 0; }
+  .rows-head h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+  .rows-head label { font-size: 15px; color: var(--ink-3); display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .rows-head input { accent-color: var(--red); width: 16px; height: 16px; }
+  .rows { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line-2); }
+  .row { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr) 150px 80px; gap: 0 14px; align-items: baseline; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .row.hd { font: 400 11.5px var(--mono); color: var(--ink-5); padding: 8px 2px; border-bottom: 1px solid var(--line-2); }
+  .row .i, .row .won, .row .vs { font: 400 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-3); }
+  .row .i, .row .vs { text-align: right; }
+  .mk { width: 9px; height: 9px; border-radius: 50%; align-self: center; }
+  .mk.green { background: var(--green); } .mk.amber { background: var(--amber); } .mk.red { background: var(--red); } .mk.unknown { background: #3a3936; }
+  .row .what { font-size: 16px; overflow-wrap: anywhere; }
+  .row .what .e { color: var(--red-lit); }
+  .row .what .s { color: var(--ink-5); font-size: 14px; }
+  .row.past .what { color: var(--ink-5); }
+  .row.check .what { color: var(--ink-3); font-size: 14px; }
+  .row.turn { background: var(--red-wash); }
+  .row.turn.amberturn { background: rgba(227, 154, 28, .08); }
+  .note { padding: 16px 2px 18px 72px; border-bottom: 1px solid var(--line-2); font-size: 16px; color: var(--ink-2); }
+  .note b { color: var(--ink); font-weight: 500; }
+  .moves { margin-top: 10px; display: grid; gap: 2px; max-width: 640px; }
+  .moves div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--line-2); padding: 4px 0; }
+  .moves .tele { font: 400 13px var(--mono); white-space: nowrap; }
+  .pos { color: var(--green); } .neg { color: var(--amber); }
+  .note .then { margin-top: 10px; font-size: 15px; }
+  .note .dim { color: var(--ink-5); font-size: 14px; margin-top: 4px; }
+  .qbtn { background: none; border: 0; padding: 0; margin: 6px 0 0 10px; font: 400 11.5px/1.6 var(--mono); color: var(--ink-5); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .qbtn:hover, .qbtn:focus-visible { color: var(--ink-2); }
+  .cq { margin: 8px 0 0; padding: 12px 14px; max-height: 320px; overflow: auto; background: rgba(255,255,255,.03); border: 1px solid #1f1f1f; border-radius: 6px; font: 400 11.5px/1.55 var(--mono); color: var(--ink-3); white-space: pre; text-align: left; }
+  .stmt-q { margin: 36px auto 0; max-width: 640px; padding: 0; background: none; font: 400 12px/1.6 var(--mono); color: var(--ink-5); white-space: pre-wrap; text-align: left; }
+  .det { display: none; font: 400 11.5px/1.6 var(--mono); color: var(--ink-5); }
+  .rows.details .det { display: block; }
+  .fold { padding: 8px 2px 8px 72px; border-bottom: 1px solid var(--line); color: var(--ink-5); font: 400 12px var(--mono); }
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 28px 12px minmax(0, 1fr) 62px; }
+    .row .won { display: none; }
+    .note, .fold { padding-left: 44px; }
+  }
+
+  /* install */
+  .cols { max-width: 1100px; margin: 64px auto 0; display: flex; flex-wrap: wrap; gap: 40px; }
+  .cols > div { flex: 1 1 220px; min-width: 0; }
+  .cols .lbl { margin: 0 0 12px; font-size: 15px; color: var(--ink-3); }
+  .cols pre { font: 400 13px/1.7 var(--mono); border-top: 1px solid #262626; padding-top: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cols .more { margin: 12px 0 0; font-size: 14px; color: var(--ink-5); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 40px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--ink-3); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
+  footer a { color: var(--ink-2); }
+  @media (max-width: 560px) { footer { padding: 28px 20px 40px; } }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+
+<nav class="nav" aria-label="Site">
+  <a href="#tool">check a log</a>
+  <span class="brand"><span class="dot-red" aria-hidden="true"></span>check agent</span>
+  <a data-source="source" href="https://github.com/isthatananya/check-agent">source</a>
+</nav>
+
+<main>
+<section class="hero" aria-labelledby="hook">
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <div>
+    <p class="kicker">28,165 coding-agent runs · 620 tasks · one graph each</p>
+    <h1 id="hook">Your agent lost at <span class="blood">step 5</span>.<br><span class="muted">It kept going for 13 more.</span></h1>
+    <div class="ctas">
+      <a href="#tool">check your agent's log</a>
+      <a href="#run">watch one fail</a>
+    </div>
+  </div>
+</section>
+
+<section class="laptop-sect" aria-label="A held-out run replayed against its task's graph, shown on a laptop">
+  <canvas id="sphere" aria-hidden="true"></canvas>
+  <p class="legend">the atlas: 152 states from 22,827 runs on 496 tasks · bigger = more runs · brighter = won more often than their task's usual rate · rings = too few runs to say · <span class="r">red = point of no return</span> · moving dots follow the 320 most-taken moves</p>
+  <div class="lid">
+    <div class="screen">
+      <div class="menubar">
+        <div><span style="font-weight:500">Terminal</span><span class="hide-s">Shell</span><span class="hide-s">Edit</span></div>
+        <div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8e6e1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h0"></path></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8e6e1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+          <span class="hide-s">held-out run</span>
+        </div>
+      </div>
+      <div class="notch">
+        <span class="num" aria-label="step 4"><span>0</span>4</span>
+        <span class="st"><i></i>past the point of no return</span>
+        <span class="won" id="notch-won">0/10 won</span>
+      </div>
+      <div class="win">
+        <div class="win-bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="t">swe-agent · llama 3.1 70b · pip-install-privates</span></div>
+        <div class="win-body">
+<pre class="term">&gt; <span class="hi">issue: environment variable GITHUB_TOKEN is ignored</span>
+
+● List files
+● List files
+● Read install.py
+<span class="bad">● Edit install.py   <span class="e">rejected · E999 SyntaxError</span></span><span class="chk">● check agent · this task's graph
+  <span class="e">red</span> · <span id="term-red">0 of 10</span> other runs from this state won
+  winners, one step earlier: an edit that went through (<span id="term-win">81% of 36</span>)</span>● Edit install.py
+● Create test_install.py
+● Edit test_install.py
+● Run test_install.py   <span class="e">error</span></pre>
+          <div class="side">
+            <p class="cap">this run, step by step</p>
+            <div class="bars" id="bars" aria-hidden="true"></div>
+            <div class="axis"><span>1</span><span>4</span><span>10</span></div>
+            <hr>
+            <div class="kv"><span>task base rate</span><b id="kv-base">67%</b></div>
+            <div class="kv"><span>runs in graph</span><b id="kv-runs">46</b></div>
+            <div class="kv hl"><span>wrong turn</span><b id="kv-wt">step 3</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement" aria-labelledby="if-where">
+  <h2 id="if-where">evals tell you if.<br>check agent tells you where.</h2>
+  <p>an agent doesn't fail at the end. it fails early, then keeps going. we merged 28,165 real coding-agent runs into one graph per task, so every state knows how many runs passed through it and how many won. no model makes the call. it's a count, against that task's own odds.</p>
+  <pre class="stmt-q" id="stmt-q" aria-label="The Cypher query behind the red step of the run below"></pre>
+</section>
+
+<section class="evidence" id="evidence" aria-label="Evidence">
+  <div class="grid">
+    <div><p class="big blood" id="ev-1">9.7%</p><p>of all agent steps came after the run had already lost</p></div>
+    <div><p class="big" id="ev-2">2.2%</p><p>of wins lost if you stop runs at their point of no return</p></div>
+    <div><p class="big">+15.1</p><p>points for runs whose tests or script came back clean after the last edit, vs the same task's other runs</p></div>
+  </div>
+  <p class="foot-note">measured on 124 tasks held out while the graphs were built</p>
+</section>
+
+<template data-launch>
+<section class="evidence" aria-label="Doom loops and training">
+  <div class="grid">
+    <div><p class="big blood">-21.9</p><p>points for runs where the same error came back 3 times, vs the same task's other runs. held out, length-matched</p></div>
+    <div><p class="big blood">-13.3</p><p>points for runs with 2 rejected edits in a row. the other 3 starter rules didn't pass the gate</p></div>
+    <div><p class="big">wrong turn</p><p>an rl environment that starts episodes there, replayed from a real run and checked state by state</p></div>
+  </div>
+  <p class="foot-note">rules: rules/RESULTS.md · environment: checkagent/rl/env.py</p>
+</section>
+</template>
+
+<section class="sect" id="run" aria-labelledby="run-h">
+  <h2 id="run-h" style="text-align:center">one real run.</h2>
+  <p class="sub">held out from training. it never resolved.</p>
+  <div class="run">
+    <div id="run-chart"></div>
+    <div class="note4">
+      <p>step <span id="red-step">4</span></p>
+      <p>its edit was rejected. <span id="red-count">0 of the 10</span> other runs that got here ever won.</p>
+      <button type="button" class="qbtn" aria-expanded="false" aria-controls="q4">show the query</button>
+      <pre class="cq" id="q4" hidden></pre>
+    </div>
+    <p class="after" id="after-txt">16 more steps, already lost</p>
+  </div>
+  <div class="run-key" aria-hidden="true">
+    <span><i style="background:var(--ink)"></i>this run, before it lost</span>
+    <span><i style="background:var(--red)"></i>point of no return</span>
+    <span><i style="border:2px solid #3a3936;width:9px;height:9px"></i>after it had lost</span>
+    <span><i style="background:#3a3936;width:7px;height:7px"></i>a winning run of the same task</span>
+  </div>
+  <p class="run-cap" id="run-cap">one step earlier, 36 runs made an edit that went through. 81% of them won.</p>
+</section>
+
+<section class="sect" id="tool" aria-labelledby="tool-h">
+  <h2 id="tool-h">check your agent's log.</h2>
+  <p class="sub">a claude code session or a swe-agent trajectory. read in your browser, never uploaded.</p>
+  <label class="drop" id="drop" for="file">
+    <p class="t">drop a .jsonl or .traj here</p>
+    <p class="h">claude code keeps sessions in ~/.claude/projects/</p>
+    <span class="pill" id="drop-go">choose a file</span>
+    <input type="file" id="file" accept=".jsonl,.json,.traj,.txt,.log">
+  </label>
+  <div class="samples" id="samples">
+    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">a run that failed</button>
+    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">one that won</button>
+    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">a claude code session that solved it</button>
+  </div>
+  <details class="paste">
+    <summary>or paste a log, or one command per line</summary>
+    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
+    <button class="pill" type="button" id="paste-go">check it</button>
+  </details>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <dl class="meta" id="res-head"></dl>
+    <div class="trace" id="res-trace"></div>
+    <div class="rows-head">
+      <h3 id="tl-title">step by step</h3>
+      <label><input type="checkbox" id="details"> show state keys and intervals</label>
+    </div>
+    <ol class="rows" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="sect" id="install" aria-labelledby="install-h">
+  <h2 id="install-h" style="text-align:center">put it in your agent.</h2>
+  <div class="cols">
+    <div>
+      <p class="lbl">in claude code</p>
+      <pre>python -m checkagent install claude-code</pre>
+      <p class="more">a hook that stays quiet while the light is green and speaks up when it isn't.<span data-launch> about 1% more input tokens.</span> add <code>--mcp</code> for three tools the agent can call.</p>
+    </div>
+    <div>
+      <p class="lbl">from the command line</p>
+      <pre>python -m checkagent check --actions "search view edit!"</pre>
+      <p class="more">or <code>--log</code> any claude code or swe-agent log.</p>
+    </div>
+    <div>
+      <p class="lbl">in your eval pipeline</p>
+      <pre>python -m checkagent report runs/ --fail-on "red>0"</pre>
+      <p class="more">lights and wasted steps for a batch of runs<span data-launch>, plus doom-loop rule hits</span>.</p>
+    </div>
+    <template data-launch>
+    <div>
+      <p class="lbl">in your rl trainer</p>
+      <pre>env.reset(task, start="wrong_turn")</pre>
+      <p class="more">tests pass plus shaping from the graphs, per step. see docs/rl.md.</p>
+    </div>
+    </template>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>graphs stored in neo4j's embedded graph db · data: nebius/swe-agent-trajectories</span>
+  <nav aria-label="More">
+    <a href="explore.html">explore all tasks</a>
+    <a data-source="source and full results" href="https://github.com/isthatananya/check-agent">source and full results</a>
+  </nav>
+</footer>
+</div>
+
+<script src="config.js"></script>
+<script src="cluster.js"></script>
+<script src="parse.js"></script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const showErr = (m) => { $("err").textContent = m; $("err").hidden = !m; };
+
+  // ================= ambient motion: dot field, state sphere, silk =================
+  const anim = { bgOn: true, sphereOn: true, silkOn: true };
+  const bgC = $("bg"), spC = $("sphere"), skC = $("silk");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.target === spC) anim.sphereOn = e.isIntersecting; if (e.target === skC) anim.silkOn = e.isIntersecting; }));
+    io.observe(spC); io.observe(skC);
+  }
+  function drawBg(t) {
+    const w = innerWidth, h = innerHeight;
+    if (bgC.width !== w || bgC.height !== h) { bgC.width = w; bgC.height = h; }
+    const ctx = bgC.getContext("2d"); ctx.clearRect(0, 0, w, h);
+    const g = 30, buckets = [[], [], [], []], sy = scrollY * 0.15;
+    for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) {
+      const yy = y + sy, v = Math.sin(x * 0.004 + t * 0.4) + Math.sin(yy * 0.003 - t * 0.3);
+      const k = Math.max(0, Math.min(3, Math.floor((v + 2) / 4 * 4)));
+      buckets[k].push(x + Math.sin(yy * 0.01 + t * 0.6) * 2, y + Math.cos(x * 0.01 + t * 0.5) * 2);
+    }
+    const alp = [0.05, 0.07, 0.09, 0.12];
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = `rgba(244,242,238,${alp[i]})`; ctx.beginPath();
+      const P = buckets[i];
+      for (let j = 0; j < P.length; j += 2) { ctx.moveTo(P[j] + 1.8, P[j + 1]); ctx.arc(P[j], P[j + 1], 1.8, 0, 6.2832); }
+      ctx.fill();
+    }
+  }
+  // sphere: the atlas's states (site/data/sphere.json, from scripts/export_viewer.py).
+  // size = runs, brightness = win rate vs the task's base rate, red = point of no return,
+  // rings = too few runs to estimate. Walkers follow real moves, weighted by how many runs made them.
+  let nodes = [], links = [], out = [];
+  try {
+    const sp = await (await fetch("data/sphere.json")).json();
+    nodes = sp.nodes.map((n) => [n.xyz[0], n.xyz[1], n.xyz[2], n.dead,
+      1.6 + 2.2 * Math.log10(Math.max(1, n.runs)), n.adv == null ? null : Math.min(1, Math.max(0, 0.5 + n.adv / 0.4))]);
+    links = sp.links;
+    out = nodes.map(() => []); links.forEach(([a, b, w]) => out[a].push([b, w]));
+  } catch (e) { /* no sphere data: the canvas stays empty */ }
+  const N = nodes.length;
+  const pickNext = (a) => { const o = out[a]; if (!o.length) return -1; let t = Math.random() * o.reduce((s, x) => s + x[1], 0); for (const [b, w] of o) { t -= w; if (t <= 0) return b; } return o[o.length - 1][0]; };
+  const walkers = [];
+  function drawSphere(t) {
+    if (spC.width !== 1500) { spC.width = 1500; spC.height = 1500; }
+    const ctx = spC.getContext("2d"); ctx.clearRect(0, 0, 1500, 1500);
+    if (!N) return;
+    const ay = t * 0.18, ax = 0.35 + Math.sin(t * 0.1) * 0.12, R = 1180, cx = 750, cy = 750;
+    const cyA = Math.cos(ay), syA = Math.sin(ay), cxA = Math.cos(ax), sxA = Math.sin(ax);
+    const P = nodes.map((p) => {
+      let x = p[0] * cyA + p[2] * syA, z = -p[0] * syA + p[2] * cyA; const y = p[1] * cxA - z * sxA; z = p[1] * sxA + z * cxA;
+      const s = 1 / (1.9 - z * 0.6);
+      return [cx + x * R * s, cy + y * R * s, z, p[3]];
+    });
+    ctx.lineWidth = 1;
+    for (const [a, b] of links) {
+      const A = P[a], B = P[b], dz = (A[2] + B[2]) / 2;
+      ctx.strokeStyle = `rgba(244,242,238,${(0.04 + 0.12 * (dz + 1) / 2).toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+    }
+    P.forEach((q, k) => {
+      const src = nodes[k], depth = (q[2] + 1) / 2, size = src[4] * (0.55 + 0.45 * depth) * 1.1, rr = Math.max(size, 5);
+      if (q[3]) {
+        ctx.fillStyle = `rgba(224,16,43,${(0.45 + 0.55 * depth).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = `rgba(255,170,180,${(0.5 * depth + 0.2).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0] - rr * 0.35, q[1] - rr * 0.35, rr * 0.35, 0, 6.2832); ctx.fill();
+      } else if (src[5] == null) {
+        ctx.strokeStyle = `rgba(244,242,238,${(0.12 + 0.25 * depth).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1;
+      } else {
+        ctx.fillStyle = `rgba(244,242,238,${((0.1 + 0.85 * src[5]) * (0.35 + 0.65 * depth)).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, 6.2832); ctx.fill();
+      }
+    });
+    while (walkers.length < 5) { const st = Math.floor(Math.random() * N); const nx = pickNext(st); if (!nodes[st][3] && nx >= 0) walkers.push({ a: st, b: nx, f: 0, dead: 0, trail: [st] }); else if (Math.random() < 0.02) break; }
+    for (let wi = walkers.length - 1; wi >= 0; wi--) {
+      const wk = walkers[wi];
+      if (wk.dead) {
+        wk.dead -= 1; const D = P[wk.a];
+        ctx.strokeStyle = `rgba(224,16,43,${(wk.dead / 25).toFixed(3)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(D[0], D[1], 8 + (25 - wk.dead), 0, 6.2832); ctx.stroke();
+        if (wk.dead <= 0) walkers.splice(wi, 1);
+        continue;
+      }
+      wk.f += 0.08;
+      if (wk.f >= 1) {
+        wk.f = 0; wk.a = wk.b; wk.trail.push(wk.a); if (wk.trail.length > 6) wk.trail.shift();
+        if (nodes[wk.a][3]) { wk.dead = 25; continue; }
+        wk.b = pickNext(wk.a);
+        if (wk.b < 0 || (wk.trail.length >= 6 && Math.random() < 0.08)) { walkers.splice(wi, 1); continue; }
+      }
+      ctx.lineWidth = 1.5;
+      for (let ti = 1; ti < wk.trail.length; ti++) { const T0 = P[wk.trail[ti - 1]], T1 = P[wk.trail[ti]]; ctx.strokeStyle = `rgba(244,242,238,${(0.1 * ti).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(T0[0], T0[1]); ctx.lineTo(T1[0], T1[1]); ctx.stroke(); }
+      const A2 = P[wk.a], B2 = P[wk.b], hx = A2[0] + (B2[0] - A2[0]) * wk.f, hy = A2[1] + (B2[1] - A2[1]) * wk.f;
+      ctx.strokeStyle = "rgba(244,242,238,0.7)"; ctx.beginPath(); ctx.moveTo(A2[0], A2[1]); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hx, hy, 3.5, 0, 6.2832); ctx.fill();
+    }
+  }
+  function initSilk() {
+    const gl = skC.getContext("webgl", { premultipliedAlpha: false, antialias: false }); if (!gl) return null;
+    const vs = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
+    const fs = [
+      "precision highp float; uniform vec2 r; uniform float t;",
+      "float H(vec2 u){",
+      "  float y0 = 0.2 + 0.16 * sin(u.x * 1.4 + t * 0.25) + 0.05 * sin(u.x * 3.7 - t * 0.4);",
+      "  float d = u.y - y0;",
+      "  float q = d * 42.0 + 2.6 * sin(u.x * 1.6 + t * 0.33) + 1.4 * sin(u.x * 3.3 - t * 0.47) + 0.6 * sin(u.x * 7.0 + t * 0.6);",
+      "  return sin(q) * 0.5 + sin(q * 2.2 + u.x * 2.1 + t * 0.2) * 0.18 + sin(q * 0.55 - u.x * 1.2 + t * 0.15) * 0.45;",
+      "}",
+      "void main(){",
+      "  vec2 u = (gl_FragCoord.xy - 0.5 * r) / r.y;",
+      "  float e = 0.0015; float h = H(u);",
+      "  vec3 n = normalize(vec3(-(H(u + vec2(e, 0.0)) - h) / e * 0.018, -(H(u + vec2(0.0, e)) - h) / e * 0.018, 1.0));",
+      "  vec3 l = normalize(vec3(-0.45, 0.65, 0.6));",
+      "  float diff = max(dot(n, l), 0.0);",
+      "  float spec = pow(max(dot(reflect(-l, n), vec3(0.0, 0.0, 1.0)), 0.0), 28.0);",
+      "  float y0 = 0.2 + 0.16 * sin(u.x * 1.4 + t * 0.25) + 0.05 * sin(u.x * 3.7 - t * 0.4);",
+      "  float w = 0.27 + 0.08 * sin(u.x * 1.9 + t * 0.2);",
+      "  float dd = u.y - y0; float wd = dd < 0.0 ? w * 2.6 : w;",
+      "  float m = smoothstep(wd, wd * 0.12, abs(dd));",
+      "  vec3 col = vec3(0.48, 0.51, 0.46) * pow(diff, 1.6) + vec3(0.86, 0.89, 0.84) * spec * 1.1;",
+      "  col *= 0.55 + 0.45 * smoothstep(-0.9, 0.9, h);",
+      "  col *= 0.6;",
+      "  vec2 sc = gl_FragCoord.xy / r;",
+      "  col *= m * smoothstep(0.0, 0.16, sc.y) * smoothstep(1.0, 0.82, sc.y);",
+      "  float al = clamp(max(col.r, max(col.g, col.b)) * 3.0, 0.0, 1.0);",
+      "  gl_FragColor = vec4(col / max(al, 0.001), al);",
+      "}"].join("\n");
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    return { gl, r: gl.getUniformLocation(pr, "r"), t: gl.getUniformLocation(pr, "t") };
+  }
+  let silk;
+  function drawSilk(t) {
+    if (silk === undefined) silk = initSilk();
+    if (!silk) return;
+    const w = skC.offsetWidth, h = skC.offsetHeight;
+    if (skC.width !== w || skC.height !== h) { skC.width = w; skC.height = h; }
+    silk.gl.viewport(0, 0, w, h); silk.gl.uniform2f(silk.r, w, h); silk.gl.uniform1f(silk.t, t); silk.gl.drawArrays(silk.gl.TRIANGLES, 0, 3);
+  }
+  const t0 = performance.now(); let last = -1e9, first = true;
+  function loop(now) {
+    if (now - last > 40 && !document.hidden) {
+      last = now; const t = (now - t0) / 1000;
+      drawBg(t);
+      if (anim.sphereOn || first) drawSphere(t);
+      if (anim.silkOn || first) drawSilk(t);
+      first = false;
+    }
+    if (!reduced) requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  addEventListener("resize", () => { if (reduced) { drawBg(0); drawSilk(0); } });
+  if (reduced) addEventListener("scroll", () => drawBg(0), { passive: true });
+
+  // ================= data =================
+  let S, ATL, R;
+  try { [S, ATL, R] = await Promise.all([CA.load("data/summary.json"), CA.load("data/atlas.json"), CA.load("data/replay.json")]); }
+  catch (e) { showErr(e.message); return; }
+  CA.checkSelfTest(ATL);
+  const pct0 = (v) => `${Math.round(v * 100)}%`;
+  // the exact Cypher behind a number, parameters filled in
+  const cyLit = (v) => JSON.stringify(v);
+  const fillQ = (q, p) => q.split("\n").map((ln) => ln.trimStart().startsWith("//") ? ln : ln.replace(/\$([A-Za-z_]\w*)/g, (m, k) => (k in p ? cyLit(p[k]) : m))).join("\n");
+  const Q = S.cypher;
+  const stateQuery = (task, key, run) => `// store: data/tasks/${task}.rl\n` + fillQ(run ? Q.state_loo : Q.state_loo.replace(/\nWHERE r\.id <> \$run/, ""), { key, run });
+  const atlasQuery = (actions) => `// store: data/atlas.rl\n` + fillQ(Q.check_me, { actions });
+  function toggleQ(btn, pre, text) {
+    const open = pre.hidden;
+    if (open && !pre.textContent) pre.textContent = text();
+    pre.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "hide the query" : "show the query";
+  }
+
+  // laptop + headline numbers, from the exported graphs
+  const redI = R.first_red_step, red = R.steps[redI], wt = R.wrong_turn;
+  $("notch-won").textContent = `${red.k}/${red.n} won`;
+  $("term-red").textContent = `${red.k} of ${red.n}`;
+  $("term-win").textContent = `${pct0(wt.winners_rate)} of ${wt.winners_n}`;
+  $("kv-base").textContent = pct0(R.base_rate_excl_this_run);
+  $("kv-runs").textContent = R.n_runs;
+  $("kv-wt").textContent = `step ${R.wrong_turn_step}`;
+  $("bars").innerHTML = R.steps.slice(1, 11).map((s, j) => {
+    const i = j + 1, h = s.rate == null ? 2 : Math.max(2, Math.round(s.rate * 100));
+    return `<span class="${i === redI ? "red" : i > redI ? "lost" : ""}" style="height:${h}%"></span>`;
+  }).join("");
+  const H = S.headlines, es = S.early_stop.within_task;
+  $("ev-1").textContent = `${Number(H.pct_steps_after_point_of_no_return.value).toFixed(1)}%`;
+  $("ev-2").textContent = `${Number(es[1].wins_lost_pct).toFixed(1)}%`;
+
+  const redQ = () => stateQuery(R.task, red.state, R.run);
+  $("stmt-q").textContent = redQ() + `\n// returns runs: ${red.n}, won: ${red.k}`;
+  document.querySelector(".note4 .qbtn").addEventListener("click", (e) => toggleQ(e.currentTarget, $("q4"), redQ));
+
+  // ================= one real run =================
+  $("red-step").textContent = redI;
+  $("red-count").textContent = `${red.k} of the ${red.n}`;
+  $("after-txt").textContent = `${R.steps_after_red} more steps, already lost`;
+  $("run-cap").textContent = `one step earlier, ${wt.winners_n} runs made an edit that went through. ${pct0(wt.winners_rate)} of them won.`;
+  (function drawRun() {
+    const base = R.base_rate_excl_this_run, n = R.steps.length;
+    const xs = (i) => i * (1000 / 20), yr = (r) => 240 - r * (180 / base);
+    let s = `<svg viewBox="-20 0 1140 300" role="img" aria-label="Each dot is one step of this run, placed at the share of the task's other runs from that state that won. Near the ${pct0(base)} base rate for ${redI - 1} steps, ${red.k} of ${red.n} at step ${redI} when its edit was rejected, then ${R.steps_after_red} more steps after it had already lost. Small grey dots are a winning run of the same task.">`;
+    s += `<line x1="0" y1="${yr(base)}" x2="1100" y2="${yr(base)}" stroke="#1f1f1f"/><line x1="0" y1="240" x2="1100" y2="240" stroke="#1f1f1f"/>`;
+    s += `<line x1="${xs(redI)}" y1="${yr(base)}" x2="${xs(redI)}" y2="240" stroke="#2a2a2a" stroke-dasharray="2 5"/>`;
+    R.ghost.lights.forEach((g, i) => { if (g.rate != null) s += `<circle cx="${xs(i)}" cy="${yr(g.rate)}" r="4" fill="#3a3936"><title>winner, step ${i}: ${pct0(g.rate)} of ${g.n}</title></circle>`; });
+    s += `<defs><radialGradient id="blood" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ff9aa4"/><stop offset="45%" stop-color="#e0102b"/><stop offset="100%" stop-color="#6e000f"/></radialGradient></defs>`;
+    R.steps.forEach((st, i) => {
+      if (st.rate == null) return;
+      const tip = `<title>step ${i}: ${st.k} of ${st.n} won</title>`;
+      if (i < redI) s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="8" fill="#f4f2ee">${tip}</circle>`;
+      else if (i === redI) s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="12" fill="url(#blood)">${tip}</circle>`;
+      else s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="6" fill="none" stroke="#3a3936" stroke-width="2">${tip}</circle>`;
+    });
+    s += `<text x="0" y="${yr(base) - 20}" fill="#77756f" font-size="15" font-family="Geist Mono, monospace">${pct0(base)} task base rate</text>`;
+    s += `<text x="1100" y="232" text-anchor="end" fill="#6f6d68" font-size="14" font-family="Geist Mono, monospace">0%</text>`;
+    s += `<g fill="#6f6d68" font-size="14" font-family="Geist Mono, monospace">${[0, 5, 10, 15, 20].filter((k) => k < n).map((k) => `<text x="${xs(k)}" y="292" text-anchor="middle">${k}</text>`).join("")}</g></svg>`;
+    $("run-chart").innerHTML = s;
+  })();
+
+  // ================= the tool =================
+  function wilson(k, n) {
+    if (!n) return [null, null];
+    const z = 1.96, p = k / n, d = 1 + z * z / n, c = p + z * z / (2 * n), r = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
+    return [(c - r) / d, (c + r) / d];
+  }
+  const LIGHT = { green: "#3fb26b", amber: "#e39a1c", red: "#E0102B", unknown: "#3a3936" };
+  function drawStrip(box, pts, o = {}) {
+    const W = Math.max(300, box.clientWidth), narrow = W < 640;
+    const Hh = narrow ? 200 : 236, mL = 10, mR = narrow ? 14 : 22, mT = 30, mB = 30;
+    const vals = pts.flatMap((p) => [p.adv, p.lo, p.hi]).filter((v) => v != null);
+    const lo = Math.min(-0.25, ...vals) - 0.04, hi = Math.max(0.25, ...vals) + 0.04;
+    const n = pts.length, step = (W - mL - mR) / Math.max(1, n - 1);
+    const X = (i) => mL + i * step, Y = (v) => mT + (hi - v) / (hi - lo) * (Hh - mT - mB);
+    const off = o.firstStep ?? 0;
+    let s = `<svg viewBox="0 0 ${W} ${Hh}" height="${Hh}" role="img" aria-label="${esc(o.label || "Odds per step")}">`;
+    if (o.red >= 0) {
+      const x0 = X(o.red) - step / 2;
+      s += `<rect class="t-dead" x="${x0}" y="0" width="${W - x0}" height="${Hh}"/><line class="t-redline" x1="${X(o.red)}" x2="${X(o.red)}" y1="0" y2="${Hh}"/>`;
+      const rightRoom = W - X(o.red) > 240;
+      s += `<text class="t-deadtxt" x="${rightRoom ? X(o.red) + 8 : X(o.red) - 8}" y="17" text-anchor="${rightRoom ? "start" : "end"}">point of no return, step ${o.red + off}</text>`;
+    }
+    s += `<line class="t-base" x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/><text class="t-txt" x="${mL}" y="${Y(0) - 6}">task base rate${o.base != null ? " " + CA.pct(o.base) : ""}</text>`;
+    let band = [];
+    const flush = () => { if (band.length > 1) s += `<path class="t-band" d="M${band.map((i) => `${X(i)},${Y(pts[i].hi)}`).join("L")}L${band.slice().reverse().map((i) => `${X(i)},${Y(pts[i].lo)}`).join("L")}Z"/>`; band = []; };
+    pts.forEach((p, i) => { if (p.lo != null && p.hi != null) band.push(i); else flush(); });
+    flush();
+    const known = pts.map((p, i) => p.adv == null ? null : [X(i), Y(p.adv)]).filter(Boolean);
+    if (known.length) s += `<path class="t-ink${o.animate && !reduced ? " printing" : ""}" pathLength="1" d="M${known.map((q) => q.join(",")).join("L")}"/>`;
+    s += `<g class="dots${o.animate && !reduced ? " printing" : ""}">`;
+    pts.forEach((p, i) => {
+      const y = p.adv == null ? Y(0) : Y(p.adv), c = LIGHT[p.light] || LIGHT.unknown;
+      s += `<circle class="dot${p.low ? " low" : ""}" cx="${X(i)}" cy="${y}" r="${narrow ? 3.4 : 4.2}" style="fill:${c};${p.low ? "stroke:" + c : ""}"><title>step ${i + off}: ${p.light}${p.adv == null ? "" : ", " + CA.pts(p.adv)}</title></circle>`;
+    });
+    s += `</g>`;
+    const every = n <= 30 && !narrow ? 1 : n <= 60 ? 5 : 10;
+    for (let i = 0; i < n; i++) if ((i + off) % every === 0 || i === n - 1) s += `<text class="t-txt" x="${X(i)}" y="${Hh - 9}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${i + off}</text>`;
+    box.innerHTML = s + `</svg>`;
+  }
+  const head = (pairs) => pairs.filter(([, v]) => v != null && v !== "").map(([k, v, c]) => `<div><dt>${k}</dt><dd${c ? ` class="${c}"` : ""}>${v}</dd></div>`).join("");
+
+  const drop = $("drop");
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); $("drop-go").textContent = "release to check"; }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); $("drop-go").textContent = "choose a file"; }));
+  drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+  $("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) readFile(f); e.target.value = ""; });
+  function readFile(f) {
+    if (f.size > 60e6) return showErr("That file is over 60 MB. Try a single session file.");
+    const r = new FileReader();
+    r.onload = () => analyse(r.result, f.name);
+    r.onerror = () => showErr("Could not read that file. Try choosing it again.");
+    r.readAsText(f);
+  }
+  $("paste-go").addEventListener("click", () => analyse($("pasted").value, "pasted log"));
+  $("samples").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    try { const t = await (await fetch(b.dataset.s)).text(); analyse(t, b.dataset.n); }
+    catch { showErr("Could not load that sample. Check your connection and try again."); }
+  });
+
+  const VERB = { search: "searched", view: "read a file", create: "created a file", edit: "edited source", edit_test: "edited a test or scratch file",
+    run_repro: "ran a script", run_tests: "ran the tests", submit: "finished", other: "did something else" };
+  function moveText(m) {
+    const err = String(m.b).endsWith("X1");
+    let t = VERB[m.action] || m.action;
+    if (m.action === "run_tests" || m.action === "run_repro") t += err ? ", and it failed" : ", and it passed";
+    else if (err) t += m.action === "edit" ? ", and the edit was rejected" : ", and it errored";
+    return t[0].toUpperCase() + t.slice(1);
+  }
+  const won = (m) => m.k != null ? `${Math.round(100 * m.k / m.n)}% won, n=${CA.num(m.n)}` : `n=${CA.num(m.n)}`;
+  const errWordFor = (a) => ({ edit: "rejected", edit_test: "rejected", run_tests: "tests failed", run_repro: "errored", create: "failed", submit: "after an error" }[a] || "errored");
+
+  // A log from one of our 620 tasks is lit by that task's own graph, with this run left out when we can identify it.
+  async function taskGraph(id) {
+    if (!id) return null;
+    try { const res = await fetch(`data/task/${id}.json`); return res.ok ? await res.json() : null; } catch { return null; }
+  }
+  function taskCheck(G, keys, runId) {
+    const idx = Object.fromEntries(G.nodes.map((n, i) => [n.key, i]));
+    const runs = G.runs.filter((x) => x.id !== runId);
+    const left = runs.length < G.runs.length;
+    const base = runs.filter((x) => x.resolved).length / runs.length;
+    let last = "green";
+    return keys.map((key) => {
+      const ni = idx[key];
+      let n = 0, k = 0; const nxt = {};
+      if (ni != null) for (const x of runs) {
+        if (x.path.indexOf(ni) < 0) continue;
+        n++; if (x.resolved) k++;
+        for (let j = 0; j < x.path.length - 1; j++) if (x.path[j] === ni) {
+          const b = G.nodes[x.path[j + 1]].key, m = (nxt[b] = nxt[b] || { action: b.split("|")[1], b, n: 0, k: 0, ids: new Set() });
+          if (!m.ids.has(x.id)) { m.ids.add(x.id); m.n++; if (x.resolved) m.k++; }
+        }
+      }
+      const rate = n ? k / n : null;
+      if (n >= 5) last = n >= 10 && rate < 0.05 ? "red" : rate < base ? "amber" : "green";
+      const best = Object.values(nxt).filter((m) => m.n >= 3).map((m) => ({ ...m, adv: m.k / m.n - base })).sort((a, b) => b.adv - a.adv);
+      return { state: key, light: last, task: true, n, k, rate, base, adv: rate == null ? null : rate - base, best, leftOut: left };
+    });
+  }
+
+  let lastPts = null, lastOpts = null, qCtx = null;
+  $("timeline").addEventListener("click", (e) => {
+    const b = e.target.closest(".qbtn"); if (!b || !qCtx) return;
+    const i = +b.dataset.q, x = qCtx.rows[i];
+    toggleQ(b, b.nextElementSibling, () => qCtx.task ? stateQuery(qCtx.task, x.state, qCtx.run) : atlasQuery(qCtx.toks.slice(0, i + 1)));
+  });
+  async function analyse(text, name) {
+    showErr("");
+    let r;
+    try { r = CAParse.parse(text, name); } catch (e) { return showErr(e.message); }
+    if (!r.steps.length) return showErr("No agent steps found in that log. Try a Claude Code .jsonl, a SWE-agent .traj, or one command per line.");
+    const toks = CAParse.tokens(r.steps);
+    const G = await taskGraph(r.meta && r.meta.instance_id);
+    const tc = G ? taskCheck(G, toks.map((_, i) => CA.walk(toks.slice(0, i + 1))), r.meta.run_id) : null;
+    const rows = [];
+    let dead = false;
+    toks.forEach((_, i) => {
+      const v = tc ? { ...tc[i], fromState: false, milestoneAdv: null } : CA.check(ATL, toks.slice(0, i + 1));
+      if (v.light === "red") dead = true;   // once past a dead state, the light stays red
+      const light = dead ? "red" : r.steps[i].error && v.light === "green" ? "amber" : v.light;
+      rows.push({ ...v, light, ownLight: light, adv: tc ? v.adv : v.fromState ? v.p.adv : v.milestoneAdv, step: r.steps[i] });
+    });
+    const source = tc ? `this task's own graph, ${G.runs.length} runs${tc[0].leftOut ? ", this run left out" : ""}` : "cross-task atlas, 22,827 runs on 496 tasks";
+    const firstRed = rows.findIndex((x) => x.light === "red");
+    const firstAmber = rows.findIndex((x) => x.light === "amber" || x.light === "red");
+    const turn = firstRed >= 0 ? firstRed : firstAmber;
+    const final = rows[rows.length - 1];
+    const recovered = firstRed < 0 && firstAmber >= 0 && final.light === "green";
+    const below = rows.filter((x) => x.light === "amber" || x.light === "red").length;
+    const lbl = (i) => `step ${i + 1} (${esc(r.steps[i].label)}${r.steps[i].error ? ", " + errWordFor(r.steps[i].action) : ""})`;
+
+    let line, light;
+    if (firstRed >= 0) { light = "red"; line = `Passed the point of no return at ${lbl(firstRed)}, then kept going for ${rows.length - 1 - firstRed} more steps.`; }
+    else if (firstAmber >= 0 && !recovered) { light = "amber"; line = `Fell below the odds at ${lbl(firstAmber)} and ended there.`; }
+    else if (recovered) { light = "green"; line = `Dipped below the odds at ${lbl(firstAmber)}, then got back on track.`; }
+    else { light = "green"; line = "On track the whole way: every step was at or above the odds for runs like it."; }
+    const outcome = r.meta && r.meta.resolved != null ? (r.meta.resolved ? ["did resolve", "out-green"] : ["did not resolve", "out-red"]) : [null];
+    $("verdict").innerHTML = `<span class="lamp" style="background:${LIGHT[light]}" role="img" aria-label="${light} light"></span><p>${line}</p>`;
+    $("res-head").innerHTML = head([
+      ["log", esc(name)], ["format", esc(r.format)], ["steps", rows.length], ["below the odds", below],
+      ["self-checks", r.checks || null], ["lit from", esc(source)], ["outcome", outcome[0], outcome[1]],
+    ]);
+    lastPts = rows.map((x) => {
+      let l = null, h = null;
+      if (x.task && x.n) { const [a, b] = wilson(x.k, x.n); l = a - x.base; h = b - x.base; }
+      else if (!x.task && x.fromState && x.p) { l = x.p.lo; h = x.p.hi; }
+      return { adv: x.adv, lo: l, hi: h, light: x.light, low: x.task ? x.n < 5 : !x.fromState };
+    });
+    lastOpts = { red: firstRed, firstStep: 1, base: tc ? tc[0].base : null, label: `Odds per step for ${name}` };
+    $("result").hidden = false;
+    drawStrip($("res-trace"), lastPts, { ...lastOpts, animate: true });
+
+    const keep = new Set();
+    rows.forEach((x, i) => { if (i < 3 || i >= rows.length - 3 || x.light !== "green" || Math.abs(i - turn) <= 2 || r.steps[i].error) keep.add(i); });
+    let html = `<li class="row hd" aria-hidden="true"><span class="i">step</span><span></span><span>what happened</span><span class="won">runs here won</span><span class="vs">vs base</span></li>`, skipped = 0;
+    const inlineChecks = (at) => (r.checkRows || []).filter((c) => c.at === at).map((c) => `<li class="row check"><span class="i"></span><span></span><div class="what">${esc(c.label)}</div><span></span><span></span></li>`).join("");
+    html += inlineChecks(-1);
+    rows.forEach((x, i) => {
+      if (rows.length > 40 && !keep.has(i)) { skipped++; return; }
+      if (skipped) { html += `<li class="fold">${skipped} more steps on track</li>`; skipped = 0; }
+      const s = x.step, isTurn = i === turn;
+      const errTxt = s.error ? ` <span class="e">${errWordFor(s.action)}</span>` : "";
+      const sub = [s.result, x.light === "red" && i > firstRed ? "past the point of no return" : null].filter(Boolean).join(". ");
+      const wonTxt = x.task ? (x.n ? `${CA.pct(x.rate)} of ${x.n}` : "not seen") : x.fromState ? `${CA.pct(x.p.rate)} of ${CA.num(x.p.n)}` : x.milestoneAdv != null ? "rare state" : "not seen";
+      const det = x.task ? `<span class="det">${x.state}   ${x.k} of ${x.n} other runs here won${x.rate == null ? "" : ` (${CA.pct(x.rate)})`}, task base rate ${CA.pct(x.base)}${x.n < 5 ? "; under 5 runs, light carried over" : ""}</span>` : `<span class="det">${x.state}${x.fromState ? `   ${CA.num(x.p.n)} runs, ${x.p.tasks} tasks, 95% CI ${CA.pts(x.p.lo)} to ${CA.pts(x.p.hi)}` : x.milestoneAdv != null ? "   rare state: estimate from runs at the same milestones" : "   not in the atlas"}</span>`;
+      html += `<li class="row ${x.light}${isTurn ? " turn" + (x.light === "red" ? "" : " amberturn") : ""}${x.light === "red" && i > firstRed ? " past" : ""}">
+        <span class="i">${i + 1}</span><span class="mk ${x.light}" title="${x.light}"></span>
+        <div class="what">${esc(s.label)}${errTxt}${sub ? `<div class="s">${esc(sub)}</div>` : ""}${det}<button type="button" class="qbtn" data-q="${i}" aria-expanded="false">show the query</button><pre class="cq" hidden></pre></div>
+        <span class="won">${wonTxt}</span><span class="vs" title="vs the task's base rate">${x.adv == null ? "" : CA.pts(x.adv)}</span></li>`;
+      if (isTurn) {
+        const moves = x.best.slice(0, 3), nxt = r.steps[i + 1];
+        const headTxt = x.task ? (x.ownLight === "red" ? `${x.k} of the ${x.n} other runs that reached this state ever won.` : `${x.k} of the ${x.n} other runs that reached this state won (${CA.pct(x.rate)}), against ${CA.pct(x.base)} for the task.`)
+          : x.ownLight === "red" ? "Under 5% of the runs that reached this state ever won." : `Runs in this state did ${CA.pts(x.adv)} against their own task's base rate.`;
+        const prev = i > 0 && x.ownLight === "red" && rows[i - 1].best && rows[i - 1].best.length && rows[i - 1].best[0].adv > 0 ? rows[i - 1].best[0] : null;
+        html += `<li class="note"><b>${headTxt}</b>
+          ${moves.length ? `<div class="moves">${moves.map((m) => `<div><span>${moveText(m)}</span><span class="tele ${m.adv >= 0 ? "pos" : "neg"}">${won(m)}</span></div>`).join("")}</div><div class="dim">What runs that got here did next, best first.</div>` : ""}
+          ${prev ? `<div class="then">One step earlier, at step ${i}, the best move was: ${moveText(prev)} <span class="tele pos">${won(prev)}</span></div>` : ""}
+          ${nxt ? `<div class="then">This run did next: ${esc(nxt.label)}${nxt.error ? ", " + errWordFor(nxt.action) : ""}.</div>` : ""}</li>`;
+      }
+      html += inlineChecks(i);
+    });
+    if (skipped) html += `<li class="fold">${skipped} more steps on track</li>`;
+    $("timeline").innerHTML = html;
+    qCtx = { toks, task: G ? r.meta.instance_id : null, run: tc && tc[0].leftOut ? r.meta.run_id : null, rows };
+    $("tl-title").textContent = `step by step: ${rows.length} steps`;
+    $("result").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }
+  $("details").addEventListener("change", (e) => $("timeline").classList.toggle("details", e.target.checked));
+  let rz;
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (lastPts) drawStrip($("res-trace"), lastPts, lastOpts); }, 120); });
+})();
+</script>
+</body>
+</html>

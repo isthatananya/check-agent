@@ -1,0 +1,355 @@
+{
+ "gate": {
+  "split": "held-out (124 tasks)",
+  "min_runs": 50,
+  "min_tasks": 10,
+  "pass_if": "95% cluster-bootstrap CIs of the within-task effect and of the length-matched effect both entirely below 0",
+  "bootstrap": 2000,
+  "seed": 7
+ },
+ "data": "data/paths.parquet",
+ "rules": [
+  {
+   "id": "CA001",
+   "name": "edit-reject spiral",
+   "summary": "2 or more consecutive edits that were rejected or errored",
+   "fix_hint": "Stop editing. Re-read the exact lines you are changing (with line numbers), then make one small edit.",
+   "status": "passed",
+   "why": "held-out CI below 0, also against length-matched runs",
+   "train": {
+    "runs": 22827,
+    "tasks": 496,
+    "hit_runs": 4364,
+    "hit_tasks": 470,
+    "hit_rate": 0.1912,
+    "resolve_rate_hit": 0.2841,
+    "resolve_rate_no_hit": 0.4512,
+    "effect": -0.114,
+    "ci95": [
+     -0.1384,
+     -0.0898
+    ],
+    "tasks_compared": 470,
+    "length_matched": {
+     "effect": -0.0822,
+     "ci95": [
+      -0.1098,
+      -0.0563
+     ],
+     "hit_runs_matched": 4342
+    },
+    "steps_after_first_hit": 78572,
+    "pct_steps_after_first_hit": 16.66,
+    "pct_failed_run_steps_after_first_hit": 19.38,
+    "median_steps_hit_runs": 25.0,
+    "median_steps_other_runs": 12.0
+   },
+   "test": {
+    "runs": 5338,
+    "tasks": 124,
+    "hit_runs": 1032,
+    "hit_tasks": 116,
+    "hit_rate": 0.1933,
+    "resolve_rate_hit": 0.2607,
+    "resolve_rate_no_hit": 0.4566,
+    "effect": -0.1326,
+    "ci95": [
+     -0.1958,
+     -0.0677
+    ],
+    "tasks_compared": 116,
+    "length_matched": {
+     "effect": -0.1117,
+     "ci95": [
+      -0.175,
+      -0.047
+     ],
+     "hit_runs_matched": 1021
+    },
+    "steps_after_first_hit": 17634,
+    "pct_steps_after_first_hit": 16.63,
+    "pct_failed_run_steps_after_first_hit": 19.6,
+    "median_steps_hit_runs": 23.0,
+    "median_steps_other_runs": 12.0
+   }
+  },
+  {
+   "id": "CA002",
+   "name": "read loop",
+   "summary": "the same file opened 3 or more separate times with no edit in between",
+   "fix_hint": "You have read this file enough. Write down what you expect to change, then edit or run something.",
+   "status": "unproven",
+   "why": "held-out CI includes 0",
+   "train": {
+    "runs": 22827,
+    "tasks": 496,
+    "hit_runs": 1639,
+    "hit_tasks": 316,
+    "hit_rate": 0.0718,
+    "resolve_rate_hit": 0.2752,
+    "resolve_rate_no_hit": 0.4304,
+    "effect": -0.0253,
+    "ci95": [
+     -0.0618,
+     0.0119
+    ],
+    "tasks_compared": 316,
+    "length_matched": {
+     "effect": 0.0231,
+     "ci95": [
+      -0.0096,
+      0.0569
+     ],
+     "hit_runs_matched": 1630
+    },
+    "steps_after_first_hit": 27680,
+    "pct_steps_after_first_hit": 5.87,
+    "pct_failed_run_steps_after_first_hit": 7.09,
+    "median_steps_hit_runs": 27.0,
+    "median_steps_other_runs": 13.0
+   },
+   "test": {
+    "runs": 5338,
+    "tasks": 124,
+    "hit_runs": 445,
+    "hit_tasks": 84,
+    "hit_rate": 0.0834,
+    "resolve_rate_hit": 0.2876,
+    "resolve_rate_no_hit": 0.4306,
+    "effect": -0.0543,
+    "ci95": [
+     -0.1334,
+     0.0158
+    ],
+    "tasks_compared": 84,
+    "length_matched": {
+     "effect": -0.0059,
+     "ci95": [
+      -0.0788,
+      0.0661
+     ],
+     "hit_runs_matched": 445
+    },
+    "steps_after_first_hit": 6507,
+    "pct_steps_after_first_hit": 6.14,
+    "pct_failed_run_steps_after_first_hit": 6.98,
+    "median_steps_hit_runs": 24.0,
+    "median_steps_other_runs": 13.0
+   }
+  },
+  {
+   "id": "CA003",
+   "name": "error echo",
+   "summary": "the same error signature 3 or more times",
+   "fix_hint": "This error has come back 3 times. Change approach: read the traceback's last frame and fix that, or revert.",
+   "status": "passed",
+   "why": "held-out CI below 0, also against length-matched runs",
+   "train": {
+    "runs": 22827,
+    "tasks": 496,
+    "hit_runs": 5905,
+    "hit_tasks": 478,
+    "hit_rate": 0.2587,
+    "resolve_rate_hit": 0.2666,
+    "resolve_rate_no_hit": 0.4726,
+    "effect": -0.1806,
+    "ci95": [
+     -0.2053,
+     -0.155
+    ],
+    "tasks_compared": 478,
+    "length_matched": {
+     "effect": -0.1357,
+     "ci95": [
+      -0.1613,
+      -0.1107
+     ],
+     "hit_runs_matched": 5733
+    },
+    "steps_after_first_hit": 132672,
+    "pct_steps_after_first_hit": 28.14,
+    "pct_failed_run_steps_after_first_hit": 33.12,
+    "median_steps_hit_runs": 31.0,
+    "median_steps_other_runs": 12.0
+   },
+   "test": {
+    "runs": 5338,
+    "tasks": 124,
+    "hit_runs": 1349,
+    "hit_tasks": 120,
+    "hit_rate": 0.2527,
+    "resolve_rate_hit": 0.2276,
+    "resolve_rate_no_hit": 0.4833,
+    "effect": -0.219,
+    "ci95": [
+     -0.2619,
+     -0.1749
+    ],
+    "tasks_compared": 120,
+    "length_matched": {
+     "effect": -0.1998,
+     "ci95": [
+      -0.2453,
+      -0.1514
+     ],
+     "hit_runs_matched": 1305
+    },
+    "steps_after_first_hit": 29030,
+    "pct_steps_after_first_hit": 27.37,
+    "pct_failed_run_steps_after_first_hit": 33.6,
+    "median_steps_hit_runs": 31.0,
+    "median_steps_other_runs": 12.0
+   }
+  },
+  {
+   "id": "CA004",
+   "name": "search spiral",
+   "summary": "6 or more consecutive search or view steps with no edit",
+   "fix_hint": "Six looks without acting. Pick the most likely file, reproduce the bug or make an edit.",
+   "status": "unproven",
+   "why": "held-out CI includes 0",
+   "train": {
+    "runs": 22827,
+    "tasks": 496,
+    "hit_runs": 6632,
+    "hit_tasks": 467,
+    "hit_rate": 0.2905,
+    "resolve_rate_hit": 0.3402,
+    "resolve_rate_no_hit": 0.4517,
+    "effect": -0.0082,
+    "ci95": [
+     -0.033,
+     0.016
+    ],
+    "tasks_compared": 467,
+    "length_matched": {
+     "effect": -0.002,
+     "ci95": [
+      -0.0249,
+      0.0206
+     ],
+     "hit_runs_matched": 6621
+    },
+    "steps_after_first_hit": 120860,
+    "pct_steps_after_first_hit": 25.63,
+    "pct_failed_run_steps_after_first_hit": 28.9,
+    "median_steps_hit_runs": 20.0,
+    "median_steps_other_runs": 12.0
+   },
+   "test": {
+    "runs": 5338,
+    "tasks": 124,
+    "hit_runs": 1548,
+    "hit_tasks": 117,
+    "hit_rate": 0.29,
+    "resolve_rate_hit": 0.3643,
+    "resolve_rate_no_hit": 0.4409,
+    "effect": -0.0229,
+    "ci95": [
+     -0.0666,
+     0.0205
+    ],
+    "tasks_compared": 117,
+    "length_matched": {
+     "effect": -0.0087,
+     "ci95": [
+      -0.0505,
+      0.0364
+     ],
+     "hit_runs_matched": 1545
+    },
+    "steps_after_first_hit": 26052,
+    "pct_steps_after_first_hit": 24.56,
+    "pct_failed_run_steps_after_first_hit": 26.87,
+    "median_steps_hit_runs": 19.0,
+    "median_steps_other_runs": 12.0
+   }
+  },
+  {
+   "id": "CA005",
+   "name": "unverified submit",
+   "summary": "submit with no clean test or script run after the last edit",
+   "fix_hint": "Run the tests (or your repro script) on the final code before you finish.",
+   "status": "unproven",
+   "why": "decision-matched held-out CI includes 0: -3.4 [-9.8, +3.3]",
+   "train": {
+    "runs": 22827,
+    "tasks": 496,
+    "hit_runs": 6849,
+    "hit_tasks": 438,
+    "hit_rate": 0.3,
+    "resolve_rate_hit": 0.4401,
+    "resolve_rate_no_hit": 0.4104,
+    "effect": 0.0719,
+    "ci95": [
+     0.0477,
+     0.0959
+    ],
+    "tasks_compared": 438,
+    "length_matched": {
+     "effect": 0.0861,
+     "ci95": [
+      0.0625,
+      0.1095
+     ],
+     "hit_runs_matched": 6821
+    },
+    "decision_matched": {
+     "effect": -0.0385,
+     "ci95": [
+      -0.0653,
+      -0.0107
+     ],
+     "risky_runs": 6587,
+     "safe_runs": 7725,
+     "strata": 583,
+     "tasks": 432
+    },
+    "steps_after_first_hit": 174,
+    "pct_steps_after_first_hit": 0.04,
+    "pct_failed_run_steps_after_first_hit": 0.05,
+    "median_steps_hit_runs": 10.0,
+    "median_steps_other_runs": 16.0
+   },
+   "test": {
+    "runs": 5338,
+    "tasks": 124,
+    "hit_runs": 1753,
+    "hit_tasks": 105,
+    "hit_rate": 0.3284,
+    "resolve_rate_hit": 0.4204,
+    "resolve_rate_no_hit": 0.4179,
+    "effect": 0.081,
+    "ci95": [
+     0.034,
+     0.1305
+    ],
+    "tasks_compared": 105,
+    "length_matched": {
+     "effect": 0.087,
+     "ci95": [
+      0.0344,
+      0.1365
+     ],
+     "hit_runs_matched": 1748
+    },
+    "decision_matched": {
+     "effect": -0.0342,
+     "ci95": [
+      -0.0975,
+      0.0326
+     ],
+     "risky_runs": 1709,
+     "safe_runs": 1555,
+     "strata": 144,
+     "tasks": 104
+    },
+    "steps_after_first_hit": 2,
+    "pct_steps_after_first_hit": 0.0,
+    "pct_failed_run_steps_after_first_hit": 0.0,
+    "median_steps_hit_runs": 9.0,
+    "median_steps_other_runs": 16.0
+   }
+  }
+ ]
+}

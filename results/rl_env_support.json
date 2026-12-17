@@ -1,0 +1,1206 @@
+{
+"summary": {
+"tasks_with_wrong_turn": 133,
+"with_image": 112,
+"candidates": 101
+},
+"tasks": [
+{
+"task": "pydantic__pydantic-1630",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 45,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "oasis-open__cti-python-stix2-10",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 35,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.oasis-open_1776_cti-python-stix2-10",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "oauthlib__oauthlib-771",
+"wrong_turn": "R0E1T0P0|edit|X1",
+"runs_reaching": 48,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.oauthlib_1776_oauthlib-771",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "datalad__datalad-next-577",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "spdx__tools-python-467",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.spdx_1776_tools-python-467",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "allrod5__parameters-validation-9",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 32,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.allrod5_1776_parameters-validation-9",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydicom__pydicom-1192",
+"wrong_turn": "R0E0T0P0|search|X0",
+"runs_reaching": 15,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.pydicom_1776_pydicom-1192",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "wfondrie__mokapot-65",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 43,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.wfondrie_1776_mokapot-65",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "numpy__numpydoc-283",
+"wrong_turn": "R1E1T0P1|run_repro|X0",
+"runs_reaching": 70,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.numpy_1776_numpydoc-283",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "datadriventests__ddt-98",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "pydantic__pydantic-1175",
+"wrong_turn": "R1E1T0P0|run_repro|X1",
+"runs_reaching": 28,
+"raw_prefix_matches": true,
+"replay_steps": 10,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "zalando-stups__senza-372",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 82,
+"raw_prefix_matches": true,
+"replay_steps": 13,
+"image": "swerebench/sweb.eval.x86_64.zalando-stups_1776_senza-372",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2294",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-2294",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "ByteInternet__pip-install-privates-20",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 44,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.byteinternet_1776_pip-install-privates-20",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "agronholm__anyio-666",
+"wrong_turn": "R1E1T0P0|run_repro|X1",
+"runs_reaching": 17,
+"raw_prefix_matches": true,
+"replay_steps": 11,
+"image": "swerebench/sweb.eval.x86_64.agronholm_1776_anyio-666",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "allrod5__parameters-validation-6",
+"wrong_turn": "R0E0T0P0|run_repro|X0",
+"runs_reaching": 14,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.allrod5_1776_parameters-validation-6",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "doccano__doccano-1558",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 26,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.doccano_1776_doccano-1558",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "iterative__dvc-4613",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 46,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.iterative_1776_dvc-4613",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "y0-causal-inference__y0-51",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 37,
+"raw_prefix_matches": true,
+"replay_steps": 14,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "mirumee__prices-26",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 50,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.mirumee_1776_prices-26",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "allrod5__parameters-validation-3",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 70,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.allrod5_1776_parameters-validation-3",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "astropy__ccdproc-757",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 35,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.astropy_1776_ccdproc-757",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "marshmallow-code__apispec-382",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 44,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.marshmallow-code_1776_apispec-382",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pycasbin__sqlalchemy-adapter-34",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 31,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.pycasbin_1776_sqlalchemy-adapter-34",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-4191",
+"wrong_turn": "R1E0T0P0|view|X1",
+"runs_reaching": 18,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-4191",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "geomet__geomet-101",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 85,
+"raw_prefix_matches": true,
+"replay_steps": 14,
+"image": "swerebench/sweb.eval.x86_64.geomet_1776_geomet-101",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "sloria__sphinx-issues-131",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 23,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.sloria_1776_sphinx-issues-131",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "ShawHahnLab__igseq-57",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.shawhahnlab_1776_igseq-57",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2169",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 34,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "pylint-dev__astroid-1614",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 27,
+"raw_prefix_matches": true,
+"replay_steps": 11,
+"image": "swerebench/sweb.eval.x86_64.pylint-dev_1776_astroid-1614",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "python-visualization__folium-1633",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 43,
+"raw_prefix_matches": true,
+"replay_steps": 10,
+"image": "swerebench/sweb.eval.x86_64.python-visualization_1776_folium-1633",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "dapr__python-sdk-272",
+"wrong_turn": "start",
+"runs_reaching": 93,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.dapr_1776_python-sdk-272",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "scverse__scanpy-2859",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 32,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "sayanarijit__expandvars-41",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 39,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.sayanarijit_1776_expandvars-41",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "geopandas__geopandas-1336",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 33,
+"raw_prefix_matches": true,
+"replay_steps": 12,
+"image": "swerebench/sweb.eval.x86_64.geopandas_1776_geopandas-1336",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "adamchainz__time-machine-433",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 67,
+"raw_prefix_matches": true,
+"replay_steps": 11,
+"image": "swerebench/sweb.eval.x86_64.adamchainz_1776_time-machine-433",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "miurahr__aqtinstall-633",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 34,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.miurahr_1776_aqtinstall-633",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "nipype__pydra-261",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 27,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.nipype_1776_pydra-261",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "astropy__specutils-976",
+"wrong_turn": "R0E1T0P0|run_repro|X1",
+"runs_reaching": 38,
+"raw_prefix_matches": true,
+"replay_steps": 12,
+"image": "swerebench/sweb.eval.x86_64.astropy_1776_specutils-976",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "asottile__babi-328",
+"wrong_turn": "start",
+"runs_reaching": 29,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.asottile_1776_babi-328",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "MicroPyramid__forex-python-27",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 64,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.micropyramid_1776_forex-python-27",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "Azure__msrest-for-python-167",
+"wrong_turn": "R0E1T0P0|edit_test|X0",
+"runs_reaching": 38,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.azure_1776_msrest-for-python-167",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "DCC-Lab__RayTracing-180",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 33,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "kymatio__kymatio-982",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 27,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.kymatio_1776_kymatio-982",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "sqlfluff__sqlfluff-4834",
+"wrong_turn": "R0E1T0P0|view|X0",
+"runs_reaching": 34,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.sqlfluff_1776_sqlfluff-4834",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2523",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 37,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-2523",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "canonical__operator-860",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 89,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.canonical_1776_operator-860",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "jd__tenacity-164",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 35,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.jd_1776_tenacity-164",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pylint-dev__astroid-1903",
+"wrong_turn": "R0E0T0P0|edit_test|X0",
+"runs_reaching": 54,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.pylint-dev_1776_astroid-1903",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-4225",
+"wrong_turn": "R1E1T0P0|view|X0",
+"runs_reaching": 27,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-4225",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "nipy__nipype-3325",
+"wrong_turn": "start",
+"runs_reaching": 90,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.nipy_1776_nipype-3325",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "cunla__fakeredis-py-238",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 43,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.cunla_1776_fakeredis-py-238",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "joke2k__django-environ-174",
+"wrong_turn": "R0E1T0P0|run_repro|X1",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.joke2k_1776_django-environ-174",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2392",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 59,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-2392",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "cuthbertLab__music21-958",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 23,
+"raw_prefix_matches": true,
+"replay_steps": 21,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "kytos__python-openflow-225",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.kytos_1776_python-openflow-225",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "astropy__pyvo-357",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 52,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.astropy_1776_pyvo-357",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "python-metar__python-metar-152",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "oasis-open__cti-python-stix2-127",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 19,
+"raw_prefix_matches": true,
+"replay_steps": 20,
+"image": "swerebench/sweb.eval.x86_64.oasis-open_1776_cti-python-stix2-127",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "3YOURMIND__django-migration-linter-258",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 30,
+"raw_prefix_matches": true,
+"replay_steps": 10,
+"image": "swerebench/sweb.eval.x86_64.3yourmind_1776_django-migration-linter-258",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "simonsobs__ocs-332",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 31,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.simonsobs_1776_ocs-332",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pypa__hatch-422",
+"wrong_turn": "R0E0T0P0|other|X0",
+"runs_reaching": 64,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.pypa_1776_hatch-422",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "cdent__gabbi-186",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.cdent_1776_gabbi-186",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "PyCQA__flake8-bugbear-209",
+"wrong_turn": "R0E0T0P0|edit_test|X0",
+"runs_reaching": 42,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.pycqa_1776_flake8-bugbear-209",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "lidatong__dataclasses-json-394",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 35,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.lidatong_1776_dataclasses-json-394",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "antirotor__speedcopy-6",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 62,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.antirotor_1776_speedcopy-6",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "deardurham__ciprs-reader-38",
+"wrong_turn": "R0E1T0P0|edit_test|X0",
+"runs_reaching": 82,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.deardurham_1776_ciprs-reader-38",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2056",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-2056",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "iterative__dvc-6683",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 46,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.iterative_1776_dvc-6683",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2479",
+"wrong_turn": "R1E1T0P0|run_repro|X1",
+"runs_reaching": 33,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-2479",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-4493",
+"wrong_turn": "R0E0T0P0|search|X0",
+"runs_reaching": 26,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-4493",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "modernatx__seqlike-76",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 36,
+"raw_prefix_matches": true,
+"replay_steps": 15,
+"image": "swerebench/sweb.eval.x86_64.modernatx_1776_seqlike-76",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "witchard__grole-21",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.witchard_1776_grole-21",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "adamchainz__time-machine-298",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 47,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.adamchainz_1776_time-machine-298",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "adamjstewart__fiscalyear-9",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 44,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.adamjstewart_1776_fiscalyear-9",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "certbot__certbot-5687",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 36,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.certbot_1776_certbot-5687",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "panosz__alpha_shapes-2",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 34,
+"raw_prefix_matches": true,
+"replay_steps": 11,
+"image": "swerebench/sweb.eval.x86_64.panosz_1776_alpha_shapes-2",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-2167",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 30,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "vitalik__django-ninja-434",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 34,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.vitalik_1776_django-ninja-434",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "stephantul__reach-23",
+"wrong_turn": "start",
+"runs_reaching": 35,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.stephantul_1776_reach-23",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "pypa__setuptools_scm-287",
+"wrong_turn": "R0E0T0P0|search|X0",
+"runs_reaching": 31,
+"raw_prefix_matches": true,
+"replay_steps": 1,
+"image": "swerebench/sweb.eval.x86_64.pypa_1776_setuptools_scm-287",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "cuthbertLab__music21-314",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 39,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.cuthbertlab_1776_music21-314",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "spdx__tools-python-778",
+"wrong_turn": "start",
+"runs_reaching": 43,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.spdx_1776_tools-python-778",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "package-url__packageurl-python-29",
+"wrong_turn": "R1E1T0P0|run_repro|X1",
+"runs_reaching": 60,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.package-url_1776_packageurl-python-29",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "ifosch__accloudtant-88",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 42,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.ifosch_1776_accloudtant-88",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "wright-group__WrightTools-1075",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 46,
+"raw_prefix_matches": true,
+"replay_steps": 12,
+"image": "swerebench/sweb.eval.x86_64.wright-group_1776_wrighttools-1075",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "bids-standard__pybids-492",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 66,
+"raw_prefix_matches": true,
+"replay_steps": 9,
+"image": "swerebench/sweb.eval.x86_64.bids-standard_1776_pybids-492",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "omni-us__jsonargparse-468",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 55,
+"raw_prefix_matches": true,
+"replay_steps": 10,
+"image": "swerebench/sweb.eval.x86_64.omni-us_1776_jsonargparse-468",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "DCC-Lab__RayTracing-192",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "pydantic__pydantic-2006",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 38,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-2006",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "mathLab__EZyRB-213",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 33,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "hylang__hy-2454",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 36,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.hylang_1776_hy-2454",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "encode__starlette-1106",
+"wrong_turn": "start",
+"runs_reaching": 71,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.encode_1776_starlette-1106",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "networkx__networkx-7024",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 83,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.networkx_1776_networkx-7024",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "googleapis__python-api-core-17",
+"wrong_turn": "R0E1T0P0|edit_test|X0",
+"runs_reaching": 23,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.googleapis_1776_python-api-core-17",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pypa__setuptools_scm-573",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 83,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": "swerebench/sweb.eval.x86_64.pypa_1776_setuptools_scm-573",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "zopefoundation__DocumentTemplate-55",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 85,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.zopefoundation_1776_documenttemplate-55",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pvlib__pvlib-python-1349",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 44,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.pvlib_1776_pvlib-python-1349",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-4012",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 14,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-4012",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-6586",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 50,
+"raw_prefix_matches": true,
+"replay_steps": 18,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-6586",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "blairconrad__dicognito-158",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 39,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.blairconrad_1776_dicognito-158",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "peopledoc__vault-cli-111",
+"wrong_turn": "start",
+"runs_reaching": 67,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.peopledoc_1776_vault-cli-111",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "sdispater__pendulum-726",
+"wrong_turn": "R0E1T0P1|run_repro|X0",
+"runs_reaching": 66,
+"raw_prefix_matches": true,
+"replay_steps": 17,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "pydantic__pydantic-4884",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 45,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "dlce-eva__python-nexus-27",
+"wrong_turn": "R1E0T0P0|search|X0",
+"runs_reaching": 65,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.dlce-eva_1776_python-nexus-27",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "duo-labs__parliament-37",
+"wrong_turn": "start",
+"runs_reaching": 42,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.duo-labs_1776_parliament-37",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "e2nIEE__pandapipes-501",
+"wrong_turn": "R0E0T0P0|search|X0",
+"runs_reaching": 41,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.e2niee_1776_pandapipes-501",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "googleapis__python-datastore-115",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 63,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.googleapis_1776_python-datastore-115",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-1755",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 45,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-1755",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "auth0__auth0-python-195",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 79,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "stan-dev__pystan-257",
+"wrong_turn": "R0E1T0P0|view|X0",
+"runs_reaching": 37,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.stan-dev_1776_pystan-257",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pyvista__pyvista-4315",
+"wrong_turn": "R0E0T0P0|edit_test|X0",
+"runs_reaching": 44,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.pyvista_1776_pyvista-4315",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "ilevkivskyi__com2ann-21",
+"wrong_turn": "start",
+"runs_reaching": 42,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.ilevkivskyi_1776_com2ann-21",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "dirty-cat__dirty_cat-378",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 67,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "inducer__pymbolic-58",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 51,
+"raw_prefix_matches": true,
+"replay_steps": 8,
+"image": "swerebench/sweb.eval.x86_64.inducer_1776_pymbolic-58",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "Unidata__MetPy-3188",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 66,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.unidata_1776_metpy-3188",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-3551",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 40,
+"raw_prefix_matches": true,
+"replay_steps": 7,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-3551",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "corteva__rioxarray-388",
+"wrong_turn": "R0E0T0P0|edit_test|X0",
+"runs_reaching": 44,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "tempoCollaboration__OQuPy-74",
+"wrong_turn": "R1E0T0P0|view|X0",
+"runs_reaching": 56,
+"raw_prefix_matches": true,
+"replay_steps": 6,
+"image": "swerebench/sweb.eval.x86_64.tempocollaboration_1776_oqupy-74",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "barrust__pyspellchecker-101",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 47,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.barrust_1776_pyspellchecker-101",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "pydantic__pydantic-4067",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 61,
+"raw_prefix_matches": true,
+"replay_steps": 15,
+"image": "swerebench/sweb.eval.x86_64.pydantic_1776_pydantic-4067",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "fsspec__filesystem_spec-1452",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 35,
+"raw_prefix_matches": true,
+"replay_steps": 5,
+"image": "swerebench/sweb.eval.x86_64.fsspec_1776_filesystem_spec-1452",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "awisu2__imagenatepy-3",
+"wrong_turn": "R0E0T0P0|create|X0",
+"runs_reaching": 37,
+"raw_prefix_matches": true,
+"replay_steps": 1,
+"image": "swerebench/sweb.eval.x86_64.awisu2_1776_imagenatepy-3",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "zulip__zulip-terminal-1350",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 93,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "ebmdatalab__datalab-pandas-29",
+"wrong_turn": "start",
+"runs_reaching": 94,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.ebmdatalab_1776_datalab-pandas-29",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "pydantic__pydantic-4354",
+"wrong_turn": "R1E0T0P0|run_repro|X1",
+"runs_reaching": 62,
+"raw_prefix_matches": true,
+"replay_steps": 3,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "sciunto-org__python-bibtexparser-442",
+"wrong_turn": "R0E0T0P0|view|X0",
+"runs_reaching": 74,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": "swerebench/sweb.eval.x86_64.sciunto-org_1776_python-bibtexparser-442",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "KyleJamesWalker__yamlsettings-36",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 67,
+"raw_prefix_matches": true,
+"replay_steps": 10,
+"image": "swerebench/sweb.eval.x86_64.kylejameswalker_1776_yamlsettings-36",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "streamlink__streamlink-1696",
+"wrong_turn": "start",
+"runs_reaching": 91,
+"raw_prefix_matches": false,
+"replay_steps": 0,
+"image": "swerebench/sweb.eval.x86_64.streamlink_1776_streamlink-1696",
+"status": "unsupported: recorded prefix does not reach the wrong turn"
+},
+{
+"task": "DCC-Lab__RayTracing-202",
+"wrong_turn": "R1E0T0P0|search|X0",
+"runs_reaching": 55,
+"raw_prefix_matches": true,
+"replay_steps": 4,
+"image": null,
+"status": "unsupported: no image"
+},
+{
+"task": "adamboche__python-marshmallow-union-33",
+"wrong_turn": "R0E1T0P0|edit|X0",
+"runs_reaching": 69,
+"raw_prefix_matches": true,
+"replay_steps": 2,
+"image": "swerebench/sweb.eval.x86_64.adamboche_1776_python-marshmallow-union-33",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "brightway-lca__brightway2-analyzer-19",
+"wrong_turn": "R0E1T0P0|edit_test|X0",
+"runs_reaching": 60,
+"raw_prefix_matches": true,
+"replay_steps": 15,
+"image": "swerebench/sweb.eval.x86_64.brightway-lca_1776_brightway2-analyzer-19",
+"status": "candidate (replay not yet verified in a sandbox)"
+},
+{
+"task": "disqus__python-phabricator-64",
+"wrong_turn": "R1E1T0P0|edit|X0",
+"runs_reaching": 50,
+"raw_prefix_matches": true,
+"replay_steps": 21,
+"image": "swerebench/sweb.eval.x86_64.disqus_1776_python-phabricator-64",
+"status": "candidate (replay not yet verified in a sandbox)"
+}
+]
+}

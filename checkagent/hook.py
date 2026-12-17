@@ -1,0 +1,98 @@
+"""Claude Code hook mode: the light without tool calls.
+
+    python -m checkagent hook        (registered as a PostToolUse hook by `install claude-code --hook`)
+
+Claude Code runs this after every tool call and passes the event on stdin (transcript_path,
+tool_name, tool_input, tool_response, ...). We rebuild the session's steps with the Claude Code
+adapter, add the call that just finished, and run the same check as check_me (query 09 plus the
+rulebook). Nothing is printed while the light is green. When it turns amber or red, or a proven
+rule fires, we add the 3-line compact answer to the agent's context, once per new state, so the
+agent pays no tool call and no extra turn. No model makes the call.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+from .adapters.claude_code import parse_events
+from .tools import check_steps, compact_check
+
+SEEN = Path(tempfile.gettempdir()) / "checkagent-hook"
+
+
+def _event_lines(ev: dict) -> list[dict]:
+    """The just-finished call as a tool_use / tool_result pair (it may not be in the transcript yet)."""
+    tid = ev.get("tool_use_id") or "hook-current"
+    resp = ev.get("tool_response")
+    if isinstance(resp, dict):
+        text = "\n".join(str(resp.get(k) or "") for k in ("stdout", "stderr", "error", "content", "output")) or json.dumps(resp)[:4000]
+    else:
+        text = str(resp or "")
+    is_err = isinstance(resp, dict) and bool(resp.get("is_error"))
+    return [{"type": "assistant", "cwd": ev.get("cwd"), "message": {"content": [
+                {"type": "tool_use", "id": tid, "name": ev.get("tool_name", ""), "input": ev.get("tool_input") or {}}]}},
+            {"type": "user", "message": {"content": [
+                {"type": "tool_result", "tool_use_id": tid, "content": text, "is_error": is_err}]}}]
+
+
+def verdict(ev: dict) -> dict | None:
+    lines: list = []
+    tp = ev.get("transcript_path")
+    if tp and Path(tp).is_file():
+        with open(tp, encoding="utf-8") as f:
+            lines = [l for l in f if l.strip()]
+    tid = ev.get("tool_use_id")
+    if not tid or not any(tid in l for l in lines):
+        lines += _event_lines(ev)
+    steps, _ = parse_events(lines, end_with_submit=False)
+    if not steps:
+        return None
+    return check_steps(steps, "hook")
+
+
+def _watchdog(seconds: float = 20.0) -> None:
+    """A hook must never hold up the agent: exit quietly if the check takes too long."""
+    import threading
+    t = threading.Timer(seconds, lambda: os._exit(0))
+    t.daemon = True
+    t.start()
+
+
+def main(argv=None, watchdog: bool = False) -> int:
+    if watchdog:
+        _watchdog()
+    try:
+        ev = json.load(sys.stdin)
+    except ValueError:
+        return 0
+    try:
+        v = verdict(ev)
+    except Exception:  # a hook must never break the agent's session
+        return 0
+    if os.environ.get("CHECKAGENT_HOOK_LOG"):   # bench bookkeeping: one line per hook call
+        with open(os.environ["CHECKAGENT_HOOK_LOG"], "a", encoding="utf-8") as f:
+            f.write(json.dumps({"tool": ev.get("tool_name"), "light": v and v["light"], "state": v and v["state"]}) + "\n")
+    if not v:
+        return 0
+    rule = next((h for h in v["rules_hit"] if h["status"] == "passed" and h["active"]), None)
+    if v["light"] == "green" and not rule:
+        return 0
+    sid = hashlib.sha1(str(ev.get("session_id") or ev.get("transcript_path") or "").encode()).hexdigest()[:16]
+    mark = f"{v['light']}|{v['state']}|{rule['id'] if rule else ''}"
+    SEEN.mkdir(exist_ok=True)
+    f = SEEN / sid
+    if f.exists() and f.read_text(encoding="utf-8") == mark:
+        return 0
+    f.write_text(mark, encoding="utf-8")
+    out = {"hookSpecificOutput": {"hookEventName": "PostToolUse",
+                                  "additionalContext": "check agent:\n" + compact_check(v)}}
+    print(json.dumps(out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

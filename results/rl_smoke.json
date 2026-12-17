@@ -1,0 +1,499 @@
+{
+ "what": "GRPO smoke test: proves policy -> CheckAgentEnv.step -> shaped reward -> tests -> gradient step runs end to end. Not a training result; no claim of learning.",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "tasks": [
+  "retry_backoff",
+  "misedit_formats",
+  "ttl_cache"
+ ],
+ "start": "beginning",
+ "group_size": 4,
+ "max_turns": 4,
+ "iterations": 3,
+ "lr": 1e-06,
+ "gpu": "L4",
+ "estimator": "per-turn group-relative advantage on reward-to-go (shaping plus final tests-pass outcome)",
+ "reward": "per step LAMBDA * (gamma * Phi(s') - Phi(s)), Phi(terminal) = 0; plus tests pass (0/1) on the last step",
+ "gpu_seconds": 217.6,
+ "wall_seconds": 310.3,
+ "cost_usd_estimate": 0.05,
+ "cost_note": "GPU time x 0.8 USD/h list price; check the Modal dashboard for the billed amount",
+ "log": [
+  {
+   "iteration": 1,
+   "episodes": [
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 2,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 1,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 2,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 3,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|view|X0",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X1",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|search|X1",
+      "R0E1T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": -0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": -0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|other|X0",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1"
+     ]
+    }
+   ],
+   "turn_samples": 40,
+   "updated_on": 32,
+   "loss": 0.102797,
+   "mean_return": 0.0,
+   "tests_pass_rate": 0.0,
+   "seconds": 63.4
+  },
+  {
+   "iteration": 2,
+   "episodes": [
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|search|X0",
+      "R0E1T0P0|edit|X1"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|other|X0",
+      "R0E0T0P0|other|X0",
+      "R0E0T0P0|other|X0",
+      "R0E0T0P0|other|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 4,
+     "return": -0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": -0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X0",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 2,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R1E0T0P0|run_repro|X1",
+      "R1E0T0P0|other|X0",
+      "R1E0T0P0|run_repro|X1",
+      "R1E0T0P0|run_repro|X1"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 1,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|view|X0",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|edit|X1"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": -0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": -0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|other|X0",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|create|X0"
+     ]
+    }
+   ],
+   "turn_samples": 43,
+   "updated_on": 39,
+   "loss": -0.047487,
+   "mean_return": 0.0,
+   "tests_pass_rate": 0.0,
+   "seconds": 70.0
+  },
+  {
+   "iteration": 3,
+   "episodes": [
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|other|X0",
+      "R0E0T0P0|other|X1",
+      "R1E0T0P0|run_repro|X1"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X1",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|search|X1",
+      "R0E1T0P0|search|X0"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X0"
+     ]
+    },
+    {
+     "task": "retry_backoff",
+     "turns": 4,
+     "return": -0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": -0.0,
+     "states": [
+      "R0E0T0P0|search|X1",
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|search|X0",
+      "R0E1T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E1T0P0|edit|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X1",
+      "R0E1T0P0|other|X1"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 1,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 1,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "misedit_formats",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|view|X0",
+      "R0E0T0P0|view|X0",
+      "R0E0T0P0|view|X0",
+      "R0E0T0P0|view|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 1,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 1,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|submit|X0"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": -0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": -0.0,
+     "states": [
+      "R0E0T0P0|search|X0",
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|search|X1"
+     ]
+    },
+    {
+     "task": "ttl_cache",
+     "turns": 4,
+     "return": 0.0,
+     "tests_pass": 0.0,
+     "shaping_sum": 0.0,
+     "states": [
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|other|X1",
+      "R0E0T0P0|search|X1",
+      "R0E0T0P0|other|X1"
+     ]
+    }
+   ],
+   "turn_samples": 36,
+   "updated_on": 30,
+   "loss": 0.274509,
+   "mean_return": 0.0,
+   "tests_pass_rate": 0.0,
+   "seconds": 74.1
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+# Runs the tests, and the rulebook evidence gate, on pull requests.
+# Read-only: no deploys, no releases, no publishing, no secrets.
+name: tests and rule gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["rules/**", "checkagent/**", "tests/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  rule-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: changed
+        with:
+          filters: |
+            rules:
+              - 'rules/**'
+              - 'checkagent/rules.py'
+              - 'checkagent/adapters/base.py'
+      - uses: actions/setup-python@v5
+        if: steps.changed.outputs.rules == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.changed.outputs.rules == 'true'
+        run: python -m pip install -r requirements.txt
+      - name: rules eval (train 496 tasks, held-out 124)
+        if: steps.changed.outputs.rules == 'true'
+        run: |
+          python -m checkagent rules eval
+          cat rules/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      - name: rule results are committed and current
+        if: steps.changed.outputs.rules == 'true'
+        run: git diff --exit-code -- rules/RESULTS.md results/rules.json

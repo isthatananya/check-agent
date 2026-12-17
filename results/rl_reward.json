@@ -1,0 +1,173 @@
+{
+ "potential": "adv * n / (n + 20)",
+ "gamma": 1.0,
+ "split": "124 held-out tasks",
+ "k": {
+  "1": {
+   "atlas": {
+    "runs": 5334,
+    "tasks": 124,
+    "auroc_pooled": 0.5268,
+    "auroc_pooled_ci95": [
+     0.4791,
+     0.5736
+    ],
+    "auroc_within_task": 0.5141,
+    "auroc_within_task_ci95": [
+     0.5018,
+     0.5267
+    ],
+    "tasks_within": 124
+   },
+   "task_cf": {
+    "runs": 5334,
+    "tasks": 124,
+    "auroc_pooled": 0.5043,
+    "auroc_pooled_ci95": [
+     0.459,
+     0.5462
+    ],
+    "auroc_within_task": 0.5125,
+    "auroc_within_task_ci95": [
+     0.4977,
+     0.5273
+    ],
+    "tasks_within": 124
+   },
+   "outcome_alone": "AUROC 0.5: the outcome reward is 0 at every step before the end"
+  },
+  "3": {
+   "atlas": {
+    "runs": 5311,
+    "tasks": 124,
+    "auroc_pooled": 0.5515,
+    "auroc_pooled_ci95": [
+     0.5058,
+     0.5999
+    ],
+    "auroc_within_task": 0.5227,
+    "auroc_within_task_ci95": [
+     0.5039,
+     0.5404
+    ],
+    "tasks_within": 124
+   },
+   "task_cf": {
+    "runs": 5311,
+    "tasks": 124,
+    "auroc_pooled": 0.535,
+    "auroc_pooled_ci95": [
+     0.491,
+     0.5765
+    ],
+    "auroc_within_task": 0.5383,
+    "auroc_within_task_ci95": [
+     0.5204,
+     0.5565
+    ],
+    "tasks_within": 124
+   },
+   "outcome_alone": "AUROC 0.5: the outcome reward is 0 at every step before the end"
+  },
+  "5": {
+   "atlas": {
+    "runs": 5107,
+    "tasks": 124,
+    "auroc_pooled": 0.6013,
+    "auroc_pooled_ci95": [
+     0.5619,
+     0.6398
+    ],
+    "auroc_within_task": 0.5523,
+    "auroc_within_task_ci95": [
+     0.5271,
+     0.5797
+    ],
+    "tasks_within": 124
+   },
+   "task_cf": {
+    "runs": 5107,
+    "tasks": 124,
+    "auroc_pooled": 0.5633,
+    "auroc_pooled_ci95": [
+     0.5257,
+     0.6001
+    ],
+    "auroc_within_task": 0.5534,
+    "auroc_within_task_ci95": [
+     0.5244,
+     0.5816
+    ],
+    "tasks_within": 124
+   },
+   "outcome_alone": "AUROC 0.5: the outcome reward is 0 at every step before the end"
+  },
+  "10": {
+   "atlas": {
+    "runs": 3630,
+    "tasks": 124,
+    "auroc_pooled": 0.6237,
+    "auroc_pooled_ci95": [
+     0.5874,
+     0.6602
+    ],
+    "auroc_within_task": 0.5917,
+    "auroc_within_task_ci95": [
+     0.5597,
+     0.6222
+    ],
+    "tasks_within": 123
+   },
+   "task_cf": {
+    "runs": 3630,
+    "tasks": 124,
+    "auroc_pooled": 0.6116,
+    "auroc_pooled_ci95": [
+     0.5724,
+     0.6506
+    ],
+    "auroc_within_task": 0.5878,
+    "auroc_within_task_ci95": [
+     0.5464,
+     0.6301
+    ],
+    "tasks_within": 119
+   },
+   "outcome_alone": "AUROC 0.5: the outcome reward is 0 at every step before the end"
+  },
+  "20": {
+   "atlas": {
+    "runs": 1495,
+    "tasks": 121,
+    "auroc_pooled": 0.6441,
+    "auroc_pooled_ci95": [
+     0.6008,
+     0.6863
+    ],
+    "auroc_within_task": 0.629,
+    "auroc_within_task_ci95": [
+     0.5763,
+     0.6808
+    ],
+    "tasks_within": 87
+   },
+   "task_cf": {
+    "runs": 1495,
+    "tasks": 121,
+    "auroc_pooled": 0.6301,
+    "auroc_pooled_ci95": [
+     0.5883,
+     0.6709
+    ],
+    "auroc_within_task": 0.6051,
+    "auroc_within_task_ci95": [
+     0.5367,
+     0.6698
+    ],
+    "tasks_within": 76
+   },
+   "outcome_alone": "AUROC 0.5: the outcome reward is 0 at every step before the end"
+  }
+ },
+ "note": "Sum of shaping terms through step k equals Phi(s_k) - Phi(s_0), so this is the early-warning signal delivered as a dense reward. It measures signal only: no RL training was run, so no claim about training gains."
+}

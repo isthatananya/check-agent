@@ -1,0 +1,194 @@
+{
+ "n_runs": 90,
+ "tasks": [
+  "config_cascade",
+  "cron_next",
+  "flaky_bucket",
+  "import_cycle",
+  "interpolate",
+  "ledger_replay",
+  "misedit_formats",
+  "monthly_rrule",
+  "plugin_tags",
+  "resolver",
+  "retry_backoff",
+  "semver_range",
+  "stale_totals",
+  "table_width",
+  "ttl_cache"
+ ],
+ "model": [
+  "haiku"
+ ],
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "max_turns": 40,
+ "conditions": {
+  "without": {
+   "runs": 45,
+   "resolved": 45,
+   "resolve_rate": 1.0,
+   "resolve_rate_ci95": [
+    1.0,
+    1.0
+   ],
+   "steps": {
+    "mean": 5.8,
+    "ci95": [
+     5.267,
+     6.267
+    ]
+   },
+   "input_tokens": {
+    "mean": 126395.0,
+    "ci95": [
+     116250.511,
+     136784.089
+    ]
+   },
+   "output_tokens": {
+    "mean": 2356.9,
+    "ci95": [
+     2004.778,
+     2735.511
+    ]
+   },
+   "seconds": {
+    "mean": 16.2,
+    "ci95": [
+     14.449,
+     18.26
+    ]
+   },
+   "checks": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0,
+    "ci95": [
+     0.005,
+     0.006
+    ]
+   },
+   "timed_out": 0,
+   "per_task_resolved": {
+    "config_cascade": 3,
+    "cron_next": 3,
+    "flaky_bucket": 3,
+    "import_cycle": 3,
+    "interpolate": 3,
+    "ledger_replay": 3,
+    "misedit_formats": 3,
+    "monthly_rrule": 3,
+    "plugin_tags": 3,
+    "resolver": 3,
+    "retry_backoff": 3,
+    "semver_range": 3,
+    "stale_totals": 3,
+    "table_width": 3,
+    "ttl_cache": 3
+   },
+   "runs_hitting_rule": {
+    "CA004": 2,
+    "CA005": 16
+   }
+  },
+  "with": {
+   "runs": 45,
+   "resolved": 45,
+   "resolve_rate": 1.0,
+   "resolve_rate_ci95": [
+    1.0,
+    1.0
+   ],
+   "steps": {
+    "mean": 6.4,
+    "ci95": [
+     5.844,
+     7.0
+    ]
+   },
+   "input_tokens": {
+    "mean": 203342.5,
+    "ci95": [
+     193265.178,
+     213978.422
+    ]
+   },
+   "output_tokens": {
+    "mean": 2875.6,
+    "ci95": [
+     2505.2,
+     3277.267
+    ]
+   },
+   "seconds": {
+    "mean": 22.4,
+    "ci95": [
+     20.758,
+     24.171
+    ]
+   },
+   "checks": {
+    "mean": 1.4,
+    "ci95": [
+     1.311,
+     1.578
+    ]
+   },
+   "cost_usd": {
+    "mean": 0.0,
+    "ci95": [
+     0.008,
+     0.008
+    ]
+   },
+   "timed_out": 0,
+   "per_task_resolved": {
+    "config_cascade": 3,
+    "cron_next": 3,
+    "flaky_bucket": 3,
+    "import_cycle": 3,
+    "interpolate": 3,
+    "ledger_replay": 3,
+    "misedit_formats": 3,
+    "monthly_rrule": 3,
+    "plugin_tags": 3,
+    "resolver": 3,
+    "retry_backoff": 3,
+    "semver_range": 3,
+    "stale_totals": 3,
+    "table_width": 3,
+    "ttl_cache": 3
+   },
+   "runs_hitting_rule": {
+    "CA004": 4,
+    "CA005": 15
+   }
+  }
+ },
+ "pairs": 45,
+ "lift_pts": 0.0,
+ "lift_pts_ci95": [
+  0.0,
+  0.0
+ ],
+ "steps_diff_with_minus_without": {
+  "mean": 0.6,
+  "ci95": [
+   0.089,
+   1.222
+  ]
+ },
+ "note": "Paired by (task, seed); lift CI is a cluster bootstrap over tasks. Hidden grading tests, visible tests restored before grading. Runs sequential. Small n: read the CI, not the point estimate."
+}

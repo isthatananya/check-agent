@@ -1,0 +1,115 @@
+"""One step schema for every agent.
+
+An adapter turns an agent's log into a list of `Step`s. Everything downstream
+(the state grammar, the atlas check, the rulebook, the report, the RL reward)
+reads only `Step`s, so supporting a new agent means writing one adapter.
+
+    action     one of checkagent.grammar.ACTIONS
+    target     what the step acted on, repo-relative (a file, a script, a search
+               pattern); never an absolute path
+    error      the step's output showed an error (traceback, failing tests,
+               rejected edit, tool error)
+    raw        a short excerpt of the command or tool call, for display only
+    tokens     tokens the agent spent on this step, if the log records them
+    error_sig  a short stable hash of the error line (same error -> same sig),
+               used by rules such as CA003 error echo; None when no error
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+from ..grammar import ACTIONS, walk_actions
+
+
+@dataclass
+class Step:
+    action: str
+    target: str = ""
+    error: bool = False
+    raw: str = ""
+    tokens: int | None = None
+    error_sig: str | None = None
+
+    def __post_init__(self):
+        if self.action not in ACTIONS:
+            raise ValueError(f"unknown action {self.action!r}")
+
+    @property
+    def token(self) -> str:
+        """Compact form used by the grammar: action, plus "!" if it errored."""
+        return self.action + ("!" if self.error else "")
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+class Adapter:
+    """Interface: say whether a file is yours, and parse it into Steps."""
+    name = "base"
+
+    def detect(self, path: Path) -> bool:          # pragma: no cover - interface
+        raise NotImplementedError
+
+    def parse(self, path: Path) -> list[Step]:     # pragma: no cover - interface
+        raise NotImplementedError
+
+
+def tokens(steps: list[Step]) -> list[str]:
+    return [s.token for s in steps]
+
+
+def state_keys(steps: list[Step]) -> list[str]:
+    return walk_actions(tokens(steps))
+
+
+_ERR_LINE = re.compile(r"^\s*(?:E\s+)?([\w.]*(?:Error|Exception|Failure|Warning)\b.*)$", re.M)
+_ANY_ERR = re.compile(r"^.*(?:error|failed|not found|no such file|rejected|traceback).*$", re.M | re.I)
+
+
+def error_signature(text: str) -> str | None:
+    """Stable short hash of the most specific error line in an output.
+
+    The last `SomethingError: ...` line wins (the exception a traceback ends
+    with); otherwise the first line mentioning an error. Numbers, paths and
+    quoted values are blanked so the same failure maps to the same signature.
+    """
+    if not text:
+        return None
+    m = _ERR_LINE.findall(text)
+    line = m[-1] if m else None
+    if line is None:
+        m2 = _ANY_ERR.search(text)
+        line = m2.group(0) if m2 else None
+    if line is None:
+        return None
+    s = line.strip().lower()
+    s = re.sub(r"(?:[a-z]:)?[\\/][\w.\\/-]+", "<path>", s)
+    s = re.sub(r"'[^']*'|\"[^\"]*\"", "<v>", s)
+    s = re.sub(r"\d+", "#", s)
+    s = re.sub(r"\s+", " ", s)[:160]
+    return hashlib.sha1(s.encode()).hexdigest()[:10]
+
+
+def relative_target(path: str, root: str | None = None) -> str:
+    """Repo-relative form of a path; never absolute.
+
+    With a known root (Claude Code's cwd), strip it. SWE-agent paths look like
+    /<repo>/pkg/mod.py: drop the leading /<repo>/. Anything else absolute keeps
+    only its last two parts.
+    """
+    p = str(path or "").strip().strip("'\"").replace("\\", "/")
+    if not p:
+        return ""
+    if root:
+        r = str(root).replace("\\", "/").rstrip("/") + "/"
+        if p.lower().startswith(r.lower()):
+            return p[len(r):]
+    if re.match(r"^[A-Za-z]:/", p) or p.startswith("~"):
+        return "/".join(p.split("/")[-2:])
+    if p.startswith("/"):
+        parts = [x for x in p.split("/") if x]
+        return "/".join(parts[1:]) if len(parts) > 1 else (parts[0] if parts else "")
+    return p

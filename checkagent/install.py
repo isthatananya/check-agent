@@ -1,0 +1,97 @@
+"""python -m checkagent install claude-code [--mcp] [--scope user|project|local] [--dry-run]
+
+Default: a PostToolUse hook in <config>/settings.json (python -m checkagent hook). It is silent while
+the light is green and adds 3 lines to the agent's context when the light turns amber or red or a
+proven rule fires. No tool calls and no extra turns: on bench v2 it added about 1% input tokens,
+against about 60% for the MCP route (results/token_overhead.json).
+
+--mcp (opt-in): the three tools instead, so the agent can ask on demand.
+  1. claude mcp add checkagent --scope user -e PYTHONPATH=<repo> -- <python> -m checkagent mcp
+  2. copies skill/check-agent/ to <config>/skills/check-agent/
+
+Raw Cypher alternative (no Python tools):
+  claude mcp add checkagent -- relate serve --mcp stdio --database <repo>/data/atlas.rl --read-only
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skill" / "check-agent"
+
+
+def config_dir() -> Path:
+    base = os.environ.get("CLAUDE_CONFIG_DIR")
+    return Path(base) if base else Path.home() / ".claude"
+
+
+def mcp_add_cmd(claude: str, scope: str) -> list[str]:
+    return [claude, "mcp", "add", "checkagent", "--scope", scope, "-e", f"PYTHONPATH={ROOT}",
+            "--", sys.executable, "-m", "checkagent", "mcp"]
+
+
+def hook_command() -> str:
+    py = Path(sys.executable).as_posix()
+    return f'PYTHONPATH="{ROOT.as_posix()}" "{py}" -m checkagent hook'
+
+
+def add_hook(settings: Path, dry_run: bool = False) -> dict:
+    """Merge one PostToolUse hook into a Claude Code settings.json, keeping everything else; idempotent."""
+    cfg = json.loads(settings.read_text(encoding="utf-8")) if settings.exists() else {}
+    post = cfg.setdefault("hooks", {}).setdefault("PostToolUse", [])
+    cmd = hook_command()
+    post[:] = [h for h in post if not any("checkagent hook" in x.get("command", "") for x in h.get("hooks", []))]
+    post.append({"matcher": "*", "hooks": [{"type": "command", "command": cmd, "timeout": 30}]})
+    if not dry_run:
+        settings.parent.mkdir(parents=True, exist_ok=True)
+        settings.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    return cfg
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="checkagent install")
+    ap.add_argument("target", choices=["claude-code"])
+    ap.add_argument("--scope", default="user", choices=["user", "project", "local"])
+    ap.add_argument("--mcp", action="store_true", help="opt in to the MCP server and skill instead of the hook")
+    ap.add_argument("--hook", action="store_true", help=argparse.SUPPRESS)  # the default; kept for old docs
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.mcp:
+        settings = config_dir() / "settings.json"
+        print(f"add PostToolUse hook to {settings}: {hook_command()}")
+        add_hook(settings, a.dry_run)
+        if not a.dry_run:
+            print("done. Claude Code will add 3 lines to the agent's context when the light turns amber or red.")
+        return 0
+    claude = shutil.which("claude")
+    if not claude:
+        print("claude CLI not found on PATH. Install Claude Code first: https://docs.claude.com/claude-code")
+        return 1
+    cmd = mcp_add_cmd(claude, a.scope)
+    dest = config_dir() / "skills" / "check-agent"
+    print("register MCP server:", " ".join(f'"{c}"' if " " in c else c for c in cmd))
+    print(f"copy skill: {SKILL} -> {dest}")
+    if a.dry_run:
+        return 0
+    existing = subprocess.run([claude, "mcp", "get", "checkagent"], capture_output=True, text=True)
+    if existing.returncode == 0:
+        print("a 'checkagent' MCP server is already registered; replacing it")
+        subprocess.run([claude, "mcp", "remove", "checkagent", "--scope", a.scope], capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    print(r.stdout.strip() or r.stderr.strip())
+    if r.returncode != 0:
+        return r.returncode
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(SKILL, dest, dirs_exist_ok=True)
+    print("done. In Claude Code, the tools are mcp__checkagent__check_me, wrong_turn and explain.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
