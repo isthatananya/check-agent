@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check Agent. Your agent lost at step 5.</title>
-<meta name="description" content="Drop your coding agent's log and see the step where it lost. Built from 28,165 real agent runs merged into one graph per task. Read in your browser; nothing is uploaded.">
+<title>check agent | find the wrong turn</title>
+<meta name="description" content="find where a coding-agent run went wrong. check agent compares each step with real outcomes from 28,165 runs on 620 tasks. read logs in your browser; nothing is uploaded.">
 <meta property="og:image" content="https://check-agent-relate.vercel.app/og.png">
 <meta name="twitter:image" content="https://check-agent-relate.vercel.app/og.png">
 <meta name="theme-color" content="#000000">
@@ -223,32 +223,145 @@
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
+<link rel="stylesheet" href="revamp.css">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="page">
 
 <nav class="nav" aria-label="Site">
-  <a href="#tool">check a log</a>
-  <span class="brand"><span class="dot-red" aria-hidden="true"></span>check agent</span>
-  <a data-source="source" href="https://github.com/isthatananya/check-agent">source</a>
+  <a class="brand" href="#top"><span class="dot-red" aria-hidden="true"></span>check agent<span class="brand-v">/ v1</span></a>
+  <div class="nav-links">
+    <a href="#how">how it works</a>
+    <a href="#evidence">evidence</a>
+    <a data-source="source" href="https://github.com/isthatananya/check-agent">source</a>
+  </div>
+  <a class="nav-cta" href="#tool">check a log <span aria-hidden="true">↗</span></a>
 </nav>
 
 <main>
-<section class="hero" aria-labelledby="hook">
+<section class="hero" id="top" aria-labelledby="hook">
   <canvas id="silk" aria-hidden="true"></canvas>
-  <div>
-    <p class="kicker">28,165 coding-agent runs · 620 tasks · one graph each</p>
-    <h1 id="hook">Your agent lost at <span class="blood">step 5</span>.<br><span class="muted">It kept going for 13 more.</span></h1>
-    <div class="ctas">
-      <a href="#tool">check your agent's log</a>
-      <a href="#run">watch one fail</a>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="eyebrow-line" aria-hidden="true"></span> a check-engine light for coding agents</p>
+      <h1 id="hook">find the step where your agent started <em>losing.</em></h1>
+      <p class="hero-lead">evals tell you a run failed. check agent compares its steps with real agent outcomes to show where the odds changed. no model makes the call.</p>
+      <div class="ctas">
+        <a class="cta-primary" id="hero-sample" href="#tool">try a real failed run <span aria-hidden="true">↗</span></a>
+        <a class="cta-secondary" href="#tool">check your own log</a>
+      </div>
+      <p class="hero-aside">claude code and swe-agent logs · read in your browser · never uploaded</p>
+    </div>
+    <div class="hero-demo" aria-label="A held-out run reaches a losing state at step four">
+      <div class="demo-top"><span><i aria-hidden="true"></i> case study / held-out run</span><span>04 / 20</span></div>
+      <div class="demo-task">swe-agent <span>/</span> pip-install-privates</div>
+      <div class="demo-trail" aria-label="The first four steps"><span>01 <b>search</b></span><span>02 <b>read</b></span><span>03 <b>edit</b></span><span class="at-red">04 <b>rejected</b></span></div>
+      <div class="demo-signal"><span class="signal-label"><i aria-hidden="true"></i> point of no return</span><strong><span id="hero-red-k">0</span><small> / </small><span id="hero-red-n">10</span></strong><p>other runs from this state won</p></div>
+      <div class="demo-compare"><span>one step earlier</span><p><b id="hero-win">81% of 36</b> runs that made an edit that went through won.</p></div>
+      <div class="demo-bottom"><span>the agent kept going</span><strong><span id="hero-after">16</span> more steps</strong></div>
     </div>
   </div>
 </section>
 
+<section class="quick-proof" aria-label="The dataset and wrong-turn result">
+  <div class="proof-intro"><span class="section-index">01 / the signal</span><p>one graph per task.<br>paths carry outcome counts.</p></div>
+  <div class="proof-stat"><strong id="proof-runs">28,165</strong><span>real swe-agent runs</span></div>
+  <div class="proof-stat"><strong id="proof-tasks">620</strong><span>tasks</span></div>
+  <div class="proof-stat proof-feature"><strong id="proof-turn">51.4%</strong><span>of failed runs on tasks with a wrong turn took it</span></div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="section-heading"><p class="section-index">02 / how it works</p><h2 id="how-h">the path to the wrong turn.</h2><p>the warning is traceable to a run, a state, and the outcomes of other runs that got there.</p></div>
+  <div class="how-grid">
+    <article><span>01</span><h3>read the run.</h3><p>drop a claude code session or swe-agent trajectory. the log stays in your browser.</p></article>
+    <article><span>02</span><h3>map each state.</h3><p>steps that reach the same state share a node. each move carries a win rate from real outcomes.</p></article>
+    <article><span>03</span><h3>show the split.</h3><p>see where winners and losers diverged, with the count, confidence interval and cypher behind it.</p></article>
+  </div>
+</section>
+
+<section class="sect" id="tool" aria-labelledby="tool-h">
+  <p class="section-index">03 / try it</p>
+  <h2 id="tool-h">see it in a real log.</h2>
+  <p class="sub">start with a sample, or check your own claude code session or swe-agent trajectory. nothing is uploaded.</p>
+  <div class="samples" id="samples">
+    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">a run that failed</button>
+    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">one that won</button>
+    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">a claude code session with a warning</button>
+  </div>
+  <label class="drop" id="drop" for="file">
+    <p class="t">drop a .jsonl or .traj here</p>
+    <p class="h">claude code keeps sessions in ~/.claude/projects/</p>
+    <span class="pill" id="drop-go">choose a file</span>
+    <input type="file" id="file" accept=".jsonl,.json,.traj,.txt,.log">
+  </label>
+  <details class="paste">
+    <summary>or paste a log, or one command per line</summary>
+    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
+    <button class="pill" type="button" id="paste-go">check it</button>
+  </details>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <dl class="meta" id="res-head"></dl>
+    <div class="trace" id="res-trace"></div>
+    <div class="rows-head">
+      <h3 id="tl-title">step by step</h3>
+      <label><input type="checkbox" id="details"> show state keys and intervals</label>
+    </div>
+    <ol class="rows" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="sect" id="run" aria-labelledby="run-h">
+  <p class="section-index">04 / a real run</p>
+  <h2 id="run-h" style="text-align:center">one rejected edit. then 16 more steps.</h2>
+  <p class="sub">held out from training. the run never resolved.</p>
+  <div class="run">
+    <div id="run-chart"></div>
+    <div class="note4">
+      <p>step <span id="red-step">4</span></p>
+      <p>its edit was rejected. <span id="red-count">0 of the 10</span> other runs that got here ever won.</p>
+      <button type="button" class="qbtn" aria-expanded="false" aria-controls="q4">show the query</button>
+      <pre class="cq" id="q4" hidden></pre>
+    </div>
+    <p class="after" id="after-txt">16 more steps, already lost</p>
+  </div>
+  <div class="run-key" aria-hidden="true">
+    <span><i style="background:var(--ink)"></i>this run, before it lost</span>
+    <span><i style="background:var(--red)"></i>point of no return</span>
+    <span><i style="border:2px solid #3a3936;width:9px;height:9px"></i>after it had lost</span>
+    <span><i style="background:#3a3936;width:7px;height:7px"></i>a winning run of the same task</span>
+  </div>
+  <p class="run-cap" id="run-cap">one step earlier, 36 runs made an edit that went through. 81% of them won.</p>
+</section>
+
+<section class="evidence" id="evidence" aria-label="Evidence">
+  <div class="section-heading"><p class="section-index">05 / measured, with limits</p><h2>the evidence behind the light.</h2><p>observed outcomes on held-out tasks. these are descriptions of runs, not a claim that the tool improves resolve rate.</p></div>
+  <div class="grid">
+    <div><p class="big blood" id="ev-1">9.7%</p><p>of all agent steps came after the run had already lost</p></div>
+    <div><p class="big" id="ev-2">2.2%</p><p>of wins lost if you stop runs at their point of no return</p></div>
+    <div><p class="big" id="ev-3">13</p><p>median more steps failed runs took after their point of no return</p></div>
+  </div>
+  <p class="foot-note">measured on 124 tasks held out while the graphs were built. a clean self-check was associated with +15.1 points against same-task runs; that comparison is observational.</p>
+</section>
+
+<template data-launch>
+<section class="evidence" aria-label="Doom loops and training">
+  <div class="section-heading"><p class="section-index">rules / held-out checks</p><h2>doom loops, measured.</h2><p>two patterns passed the rule gate against held-out and length-matched runs.</p></div>
+  <div class="grid">
+    <div><p class="big blood">-21.9</p><p>points for runs where the same error came back 3 times, vs the same task's other runs. held out, length-matched</p></div>
+    <div><p class="big blood">-13.3</p><p>points for runs with 2 rejected edits in a row. the other 3 starter rules didn't pass the gate</p></div>
+    <div><p class="big">wrong turn</p><p>an rl environment that starts episodes there, replayed from a real run and checked state by state</p></div>
+  </div>
+  <p class="foot-note">rules: rules/RESULTS.md · environment: checkagent/rl/env.py</p>
+</section>
+</template>
+
 <section class="laptop-sect" aria-label="A held-out run replayed against its task's graph, shown on a laptop">
   <canvas id="sphere" aria-hidden="true"></canvas>
+  <div class="section-heading laptop-heading"><p class="section-index">06 / under the hood</p><h2>one graph per task.</h2><p>the atlas connects states that coding agents actually reached. the case below shows one run entering a state where the other runs lost.</p></div>
   <p class="legend">the atlas: 152 states from 22,827 runs on 496 tasks · bigger = more runs · brighter = won more often than their task's usual rate · rings = too few runs to say · <span class="r">red = point of no return</span> · moving dots follow the 320 most-taken moves</p>
   <div class="lid">
     <div class="screen">
@@ -300,82 +413,8 @@
   <pre class="stmt-q" id="stmt-q" aria-label="The Cypher query behind the red step of the run below"></pre>
 </section>
 
-<section class="evidence" id="evidence" aria-label="Evidence">
-  <div class="grid">
-    <div><p class="big blood" id="ev-1">9.7%</p><p>of all agent steps came after the run had already lost</p></div>
-    <div><p class="big" id="ev-2">2.2%</p><p>of wins lost if you stop runs at their point of no return</p></div>
-    <div><p class="big">+15.1</p><p>points for runs whose tests or script came back clean after the last edit, vs the same task's other runs</p></div>
-  </div>
-  <p class="foot-note">measured on 124 tasks held out while the graphs were built</p>
-</section>
-
-<template data-launch>
-<section class="evidence" aria-label="Doom loops and training">
-  <div class="grid">
-    <div><p class="big blood">-21.9</p><p>points for runs where the same error came back 3 times, vs the same task's other runs. held out, length-matched</p></div>
-    <div><p class="big blood">-13.3</p><p>points for runs with 2 rejected edits in a row. the other 3 starter rules didn't pass the gate</p></div>
-    <div><p class="big">wrong turn</p><p>an rl environment that starts episodes there, replayed from a real run and checked state by state</p></div>
-  </div>
-  <p class="foot-note">rules: rules/RESULTS.md · environment: checkagent/rl/env.py</p>
-</section>
-</template>
-
-<section class="sect" id="run" aria-labelledby="run-h">
-  <h2 id="run-h" style="text-align:center">one real run.</h2>
-  <p class="sub">held out from training. it never resolved.</p>
-  <div class="run">
-    <div id="run-chart"></div>
-    <div class="note4">
-      <p>step <span id="red-step">4</span></p>
-      <p>its edit was rejected. <span id="red-count">0 of the 10</span> other runs that got here ever won.</p>
-      <button type="button" class="qbtn" aria-expanded="false" aria-controls="q4">show the query</button>
-      <pre class="cq" id="q4" hidden></pre>
-    </div>
-    <p class="after" id="after-txt">16 more steps, already lost</p>
-  </div>
-  <div class="run-key" aria-hidden="true">
-    <span><i style="background:var(--ink)"></i>this run, before it lost</span>
-    <span><i style="background:var(--red)"></i>point of no return</span>
-    <span><i style="border:2px solid #3a3936;width:9px;height:9px"></i>after it had lost</span>
-    <span><i style="background:#3a3936;width:7px;height:7px"></i>a winning run of the same task</span>
-  </div>
-  <p class="run-cap" id="run-cap">one step earlier, 36 runs made an edit that went through. 81% of them won.</p>
-</section>
-
-<section class="sect" id="tool" aria-labelledby="tool-h">
-  <h2 id="tool-h">check your agent's log.</h2>
-  <p class="sub">a claude code session or a swe-agent trajectory. read in your browser, never uploaded.</p>
-  <label class="drop" id="drop" for="file">
-    <p class="t">drop a .jsonl or .traj here</p>
-    <p class="h">claude code keeps sessions in ~/.claude/projects/</p>
-    <span class="pill" id="drop-go">choose a file</span>
-    <input type="file" id="file" accept=".jsonl,.json,.traj,.txt,.log">
-  </label>
-  <div class="samples" id="samples">
-    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">a run that failed</button>
-    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">one that won</button>
-    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">a claude code session that solved it</button>
-  </div>
-  <details class="paste">
-    <summary>or paste a log, or one command per line</summary>
-    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
-    <button class="pill" type="button" id="paste-go">check it</button>
-  </details>
-  <p class="err" id="err" role="alert" hidden></p>
-
-  <div class="result" id="result" hidden aria-live="polite">
-    <div class="verdict" id="verdict"></div>
-    <dl class="meta" id="res-head"></dl>
-    <div class="trace" id="res-trace"></div>
-    <div class="rows-head">
-      <h3 id="tl-title">step by step</h3>
-      <label><input type="checkbox" id="details"> show state keys and intervals</label>
-    </div>
-    <ol class="rows" id="timeline"></ol>
-  </div>
-</section>
-
 <section class="sect" id="install" aria-labelledby="install-h">
+  <p class="section-index">07 / use it live</p>
   <h2 id="install-h" style="text-align:center">put it in your agent.</h2>
   <div class="cols">
     <div>
@@ -595,6 +634,13 @@
 
   // laptop + headline numbers, from the exported graphs
   const redI = R.first_red_step, red = R.steps[redI], wt = R.wrong_turn;
+  $("hero-red-k").textContent = red.k;
+  $("hero-red-n").textContent = red.n;
+  $("hero-win").textContent = `${pct0(wt.winners_rate)} of ${wt.winners_n}`;
+  $("hero-after").textContent = R.steps_after_red;
+  $("proof-runs").textContent = CA.num(S.counters.runs);
+  $("proof-tasks").textContent = CA.num(S.counters.tasks);
+  $("proof-turn").textContent = `${Number(S.headlines.wrong_turn_failed_runs.pct_took_bad_branch).toFixed(1)}%`;
   $("notch-won").textContent = `${red.k}/${red.n} won`;
   $("term-red").textContent = `${red.k} of ${red.n}`;
   $("term-win").textContent = `${pct0(wt.winners_rate)} of ${wt.winners_n}`;
@@ -608,6 +654,7 @@
   const H = S.headlines, es = S.early_stop.within_task;
   $("ev-1").textContent = `${Number(H.pct_steps_after_point_of_no_return.value).toFixed(1)}%`;
   $("ev-2").textContent = `${Number(es[1].wins_lost_pct).toFixed(1)}%`;
+  $("ev-3").textContent = String(Number(H.median_steps_wasted_after_no_return.value));
 
   const redQ = () => stateQuery(R.task, red.state, R.run);
   $("stmt-q").textContent = redQ() + `\n// returns runs: ${red.n}, won: ${red.k}`;
@@ -698,6 +745,10 @@
     try { const t = await (await fetch(b.dataset.s)).text(); analyse(t, b.dataset.n); }
     catch { showErr("Could not load that sample. Check your connection and try again."); }
   });
+  $("hero-sample").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("samples").querySelector("button").click();
+  });
 
   const VERB = { search: "searched", view: "read a file", create: "created a file", edit: "edited source", edit_test: "edited a test or scratch file",
     run_repro: "ran a script", run_tests: "ran the tests", submit: "finished", other: "did something else" };
@@ -772,12 +823,12 @@
     const lbl = (i) => `step ${i + 1} (${esc(r.steps[i].label)}${r.steps[i].error ? ", " + errWordFor(r.steps[i].action) : ""})`;
 
     let line, light;
-    if (firstRed >= 0) { light = "red"; line = `Passed the point of no return at ${lbl(firstRed)}, then kept going for ${rows.length - 1 - firstRed} more steps.`; }
-    else if (firstAmber >= 0 && !recovered) { light = "amber"; line = `Fell below the odds at ${lbl(firstAmber)} and ended there.`; }
-    else if (recovered) { light = "green"; line = `Dipped below the odds at ${lbl(firstAmber)}, then got back on track.`; }
-    else { light = "green"; line = "On track the whole way: every step was at or above the odds for runs like it."; }
+    if (firstRed >= 0) { light = "red"; line = `point of no return at ${lbl(firstRed)}. the agent continued for ${rows.length - 1 - firstRed} more steps.`; }
+    else if (firstAmber >= 0 && !recovered) { light = "amber"; line = `amber at ${lbl(firstAmber)}. this run finished in an amber state.`; }
+    else if (recovered) { light = "green"; line = `amber at ${lbl(firstAmber)}, then back on track.`; }
+    else { light = "green"; line = "green throughout this run: every step stayed at or above the odds for runs like it."; }
     const outcome = r.meta && r.meta.resolved != null ? (r.meta.resolved ? ["did resolve", "out-green"] : ["did not resolve", "out-red"]) : [null];
-    $("verdict").innerHTML = `<span class="lamp" style="background:${LIGHT[light]}" role="img" aria-label="${light} light"></span><p>${line}</p>`;
+    $("verdict").innerHTML = `<span class="lamp" style="background:${LIGHT[light]}" role="img" aria-label="${light} light"></span><p>${line}</p><span class="outcome-badge ${outcome[1] || ""}">recorded outcome: ${outcome[0] || "not in log"}</span>`;
     $("res-head").innerHTML = head([
       ["log", esc(name)], ["format", esc(r.format)], ["steps", rows.length], ["below the odds", below],
       ["self-checks", r.checks || null], ["lit from", esc(source)], ["outcome", outcome[0], outcome[1]],
@@ -807,7 +858,7 @@
       const det = x.task ? `<span class="det">${x.state}   ${x.k} of ${x.n} other runs here won${x.rate == null ? "" : ` (${CA.pct(x.rate)})`}, task base rate ${CA.pct(x.base)}${x.n < 5 ? "; under 5 runs, light carried over" : ""}</span>` : `<span class="det">${x.state}${x.fromState ? `   ${CA.num(x.p.n)} runs, ${x.p.tasks} tasks, 95% CI ${CA.pts(x.p.lo)} to ${CA.pts(x.p.hi)}` : x.milestoneAdv != null ? "   rare state: estimate from runs at the same milestones" : "   not in the atlas"}</span>`;
       html += `<li class="row ${x.light}${isTurn ? " turn" + (x.light === "red" ? "" : " amberturn") : ""}${x.light === "red" && i > firstRed ? " past" : ""}">
         <span class="i">${i + 1}</span><span class="mk ${x.light}" title="${x.light}"></span>
-        <div class="what">${esc(s.label)}${errTxt}${sub ? `<div class="s">${esc(sub)}</div>` : ""}${det}<button type="button" class="qbtn" data-q="${i}" aria-expanded="false">show the query</button><pre class="cq" hidden></pre></div>
+        <div class="what">${esc(s.label)}${errTxt}${sub ? `<div class="s">${esc(sub)}</div>` : ""}<span class="mobile-won">${wonTxt}</span>${det}<button type="button" class="qbtn" data-q="${i}" aria-expanded="false">show the query</button><pre class="cq" hidden></pre></div>
         <span class="won">${wonTxt}</span><span class="vs" title="vs the task's base rate">${x.adv == null ? "" : CA.pts(x.adv)}</span></li>`;
       if (isTurn) {
         const moves = x.best.slice(0, 3), nxt = r.steps[i + 1];

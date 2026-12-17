@@ -121,3 +121,7 @@ Checked the tracked paths on `v1.1` and `launch-copy` for environment, auth toke
 - `docs/hero.jpg`, `docs/og.png` and two result cards are present. The cards and OG image were checked at 50% scale.
 - Record about 20 seconds of the hook firing on a real task for post 3. The thread in LAUNCH.md remains unposted by request.
 - An optional Vercel project rename is documented above.
+
+## UI revamp preview
+
+The local `ui-revamp` branch contains a working landing-page redesign for review. It puts a held-out wrong-turn case beside the opening copy, moves real samples ahead of upload, makes the longer graph story optional on small screens, and separates a checker warning from the recorded outcome. The public `main` and production site are unchanged. The project environment passed 55 tests, the inline browser script passed Node's syntax check, and the three sample flows were checked in the local preview. The latest copy-only edit also passed the syntax check.
