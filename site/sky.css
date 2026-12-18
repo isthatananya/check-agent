@@ -1,0 +1,60 @@
+html[data-theme] .portfolio-sky{background:
+ url(night-stars.svg) center 35% / max(100%,990px) auto repeat-y,
+ radial-gradient(ellipse 39% 64% at 83% 27%,#291742b9 0%,#120e218a 44%,transparent 87%),
+ radial-gradient(ellipse 46% 55% at 8% 95%,#1b1841be,transparent 83%),
+ radial-gradient(ellipse at 76% 93%,#20112b75,transparent 64%),
+ #040405}
+#star-motion{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+html[data-theme] .story-case.portfolio-hero::before{background:linear-gradient(100deg,#03030472 5%,transparent 66%)}
+.pf-chapter,#project,.page main #how.story-fork{background:transparent!important}
+.page main :is(#evidence,#install,.statement,.evidence){background:transparent!important}
+html[data-theme] #tool::after{background:linear-gradient(90deg,#0505079e 9%,#06050838 45%,transparent 75%)}
+.sky-pause{font:500 .77rem var(--ft-code);background:#0b0a13b0;color:#e5dfff;border:1px solid #7d7198;border-radius:5px;padding:8px 9px;white-space:nowrap;cursor:pointer}
+.sky-pause:hover{background:#241735}.sky-pause:focus-visible{outline:2px solid #dcc8ff;outline-offset:3px}
+html.sky-paused #tool::before{animation-play-state:paused!important}
+.pf-signal{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:31px 0 24px;padding:12px 0 0;isolation:isolate}
+.pf-signal-line{height:1px;position:absolute;top:17px;left:16.67%;right:16.67%;background:#5f527e}
+.pf-signal-line i{display:block;width:11px;height:4px;background:#e3bcff;border-radius:2px;position:absolute;left:0;top:-1.5px;box-shadow:0 0 15px #bc8aff;opacity:0;transform:translate(-50%,-1px);transition:left .5s,opacity .22s}
+.pf-signal[data-stage="1"] .pf-signal-line i{left:50%}.pf-signal[data-stage="2"] .pf-signal-line i{left:100%}
+#build.sky-seen .pf-signal-line i{opacity:1}
+.pf-signal-node{display:grid;justify-items:center;gap:6px;text-align:center;padding:0 4px}
+.pf-signal-node>i{width:11px;height:11px;rotate:45deg;background:#342447;border:1px solid #a99dc4;z-index:1;margin-bottom:3px;transition:background .25s,box-shadow .25s}
+.pf-signal[data-stage="0"] .pf-signal-node:nth-child(2)>i,.pf-signal[data-stage="1"] .pf-signal-node:nth-child(3)>i,.pf-signal[data-stage="2"] .pf-signal-node:nth-child(4)>i{background:#dfc8ff;box-shadow:0 0 16px #b382ffd0}
+.pf-signal-node b{color:#f4eeff;font-size:.92rem}.pf-signal-node span{color:#c1b5d8;font:.76rem/1.4 var(--ft-code)}
+.pf-workbench{background:#0a0911ce;border-color:#6e608b;box-shadow:0 16px 60px #08050d9c}
+.pf-stage-panels article:not([hidden]){animation:signal-in .3s cubic-bezier(.2,.74,.3,1) both}
+@keyframes signal-in{from{opacity:.45;transform:translateX(7px)}to{opacity:1;transform:none}}
+#evidence.pf-results .section-heading{max-width:850px;margin-inline:auto}
+#evidence.pf-results .grid>div{background:#090710d5!important}
+#evidence .grid .big{margin-bottom:11px}
+#evidence .grid .big~p{font-size:.94rem;color:#d6cde6}
+.sky-meter{height:4px;background:#332649;border-radius:4px;margin:4px 0 12px;position:relative}
+.sky-meter i{display:block;height:100%;width:var(--v);border-radius:4px;background:#d9b1ff;box-shadow:0 0 9px #bd8dfebb;transform-origin:left}
+.pf-results.sky-seen .sky-meter i{animation:sky-meter .85s .13s cubic-bezier(.15,.75,.3,1) both}
+@keyframes sky-meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sky-steps{display:flex;gap:4px;flex-wrap:nowrap;margin:4px 0 12px;height:5px}
+.sky-steps i{min-width:3px;max-width:14px;flex:1;border-radius:1px;background:#bf9df7}
+.pf-results.sky-seen .sky-steps i{animation:step-lamp .38s calc(var(--i) * 49ms) both}
+@keyframes step-lamp{from{opacity:.22;transform:scaleY(.4)}to{opacity:1;transform:scaleY(1)}}
+.sky-result-notes{margin:13px auto 0;color:var(--pf-ink);width:min(100%,1100px);font-size:.95rem}
+.sky-result-notes summary{cursor:pointer;text-underline-offset:3px;text-decoration:underline}
+.sky-result-notes p{max-width:65ch;color:var(--pf-muted);line-height:1.54;margin:7px 0 0}
+#limits .pf-notes{border-top:0;position:relative;padding-left:20px}
+#limits .pf-notes::before{content:"";position:absolute;left:4px;top:15px;bottom:15px;width:1px;background:linear-gradient(#d5b2ff,#60407850);transform-origin:top}
+#limits.sky-seen .pf-notes::before{animation:notes-line .9s ease-out both}
+@keyframes notes-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#limits .pf-notes>div{position:relative}
+#limits .pf-notes>div::before{content:"";position:absolute;left:-19px;top:18px;width:7px;height:7px;border-radius:50%;background:#d6adff;box-shadow:0 0 10px #bf7bff9e}
+#limits.sky-seen .pf-notes>div{animation:signal-in .46s ease-out both}
+#limits.sky-seen .pf-notes>div:nth-child(2){animation-delay:.13s}
+#limits.sky-seen .pf-notes>div:nth-child(3){animation-delay:.26s}
+#project{position:relative;isolation:isolate}
+.sky-project-cloud{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 66% at 71% 57%,#3714567b,#15102634 68%,transparent 97%);opacity:.72}
+#project.sky-seen .sky-project-cloud{animation:final-drift 1.2s ease-out both}
+@keyframes final-drift{from{opacity:.2;transform:translateY(10px)}to{opacity:.72;transform:translateY(0)}}
+@media(max-width:760px){
+ .nav .theme-toggle{display:none}.sky-pause{font-size:.68rem;padding:6px}
+ .pf-signal{margin:21px 0 20px}.pf-signal-node span{font-size:.66rem}
+ html[data-theme] .portfolio-sky{background-size:990px auto,auto,auto,auto,auto}
+}
+@media(prefers-reduced-motion:reduce){.pf-stage-panels article,.pf-signal-line i,.sky-meter i,.sky-steps i,#limits .pf-notes *,#limits .pf-notes::before,.sky-project-cloud{animation:none!important;transition:none!important}}

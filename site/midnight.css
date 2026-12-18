@@ -1,0 +1,48 @@
+/* Midnight. Black is the surface; indigo and amethyst carry depth and state. */
+html[data-theme]{
+ --pf-sky:#040405;--pf-nav:#050508f5;--pf-ink:#f6f5ff;--pf-muted:#c3c0df;--pf-dim:#aaa6c7;--pf-stroke:#655e87;--pf-rule:#544b775d;--pf-coral:#d8a2ff;--pf-blue:#b9baff;--pf-panel:#0d0c16f0;
+ --cx-bg:var(--pf-sky);--cx-nav:var(--pf-nav);--cx-ink:var(--pf-ink);--cx-sub:var(--pf-muted);--cx-muted:var(--pf-dim);--cx-panel:#0b0a12f0;--cx-raised:#141120;--cx-edge:var(--pf-stroke);--cx-hair:var(--pf-rule);--cx-lime:#d7d3ff;--cx-warn:var(--pf-coral);--cx-violet:var(--pf-blue);
+ --bg:var(--pf-sky);--ink:var(--pf-ink);--ink-2:var(--pf-muted);--ink-3:var(--pf-dim);--ink-4:var(--pf-dim);--ink-5:var(--pf-dim);--panel:#0b0a12;--panel-2:#151221;--line:#302a43;--line-2:#5b527c;--red:#d8a2ff;--red-lit:#dcadff;--red-wash:#2a163a;--green:#a5aaff;--amber:#af91db
+}
+html[data-theme=light]{
+ --pf-ink:#fff;--pf-muted:#eeecff;--pf-dim:#d6d0ed;--pf-stroke:#a298c4;--pf-rule:#9286b677;--pf-coral:#e9bfff;--pf-blue:#d3d2ff
+}
+.portfolio-sky{background:
+ url(portfolio-stars.svg) center top / max(100%,940px) auto,
+ radial-gradient(ellipse 45% 57% at 77% 38%,#211839ad 0%,#100e20a0 47%,transparent 86%),
+ radial-gradient(ellipse at 0% 95%,#0f1024 0%,transparent 53%),
+ var(--pf-sky);background-repeat:repeat-y,no-repeat,no-repeat,no-repeat}
+html[data-theme] .story-case.portfolio-hero{--rx-bg:#08080d;--rx-edge:#655982;--rx-ink:var(--pf-ink);--rx-sub:var(--pf-muted);--rx-muted:var(--pf-dim);--rx-lime:#c9c5ff;--rx-orange:#dba8ff;background:transparent}
+html[data-theme] .story-case.portfolio-hero::before{background:radial-gradient(ellipse 40% 44% at 76% 24%,#21183d47,transparent 94%),linear-gradient(100deg,#030304af 6%,transparent 62%)}
+.portfolio-hero .case-graph::before{background:radial-gradient(ellipse at 50% 51%,#261b4c32,transparent 74%)}
+.portfolio-hero .case-graph-key,.portfolio-hero .atlas-meta{background:#0b0a15ca;color:var(--pf-muted)}
+.portfolio-hero .case-graph-key i,.branch-details dt span,#branch-key i{background:#aeafff}
+.portfolio-hero .case-graph-key span+span i,.branch-details div+div dt span{background:#dba8ff}
+.pg-project,.portfolio-hero .rx-timeline{background:#0c0b15f0}
+.portfolio-hero .cinema-bar::after{background:#a1a3ff}
+.portfolio-hero .cinema-narration{border-color:var(--pf-blue)}
+.portfolio-hero .chapter-head p:last-child{color:var(--pf-muted)}
+.portfolio-hero .chapter-evidence,.portfolio-hero .rx-timeline{border-color:var(--pf-stroke)}
+.portfolio-hero #cinema-toggle,.portfolio-hero #chapter-compare[aria-pressed=true],.pf-actions .pf-primary{background:#d7d3ff;color:#141021;border-color:#d7d3ff}
+.portfolio-hero #cinema-toggle.is-playing,.portfolio-hero #chapter-compare,.story-case .rx-timeline button{background:#151221;color:var(--pf-ink);border-color:var(--pf-stroke)}
+.portfolio-hero .rx-timeline #rx-play{background:#d7d3ff;color:#141021;border-color:#d7d3ff}
+.portfolio-hero .rx-timeline #rx-jump{background:#231831;color:#f1d8ff;border-color:#8f70a5}
+.portfolio-hero #rx-line{stroke:#b2abf1}
+.portfolio-hero #cinema-labels span{background:#11101ded;color:var(--pf-ink);border-color:#b9baff}
+.portfolio-hero #cinema-labels #cinema-loss,.portfolio-hero #cinema-scene[data-shot=warning] #cinema-pin{color:#efd5ff;border-color:#dc9eff}
+.portfolio-hero .cinema-matte{background:radial-gradient(ellipse at 48% 51%,#9d65ef37,transparent 65%)}
+.page main #how.story-fork{background:linear-gradient(110deg,#09080e66,#170e2350 72%,#0a091549);border-color:var(--pf-rule)}
+#how .fork-data .fork-win::before{background:linear-gradient(90deg,#7478db52,#7769c125)}
+html[data-theme] #tool{background:transparent!important}
+html[data-theme] #tool::after{background:linear-gradient(90deg,#050507cc 11%,#06050866 45%,transparent 76%)}
+html[data-theme] #tool::before{filter:none;opacity:.93}
+html[data-theme] #tool .result{background:#0f0c1bec!important;color:var(--pf-ink)}
+html[data-theme] #tool .samples button:first-child{background:#130e20!important;border-color:#987cb4!important}
+html[data-theme] #tool .pill{background:#d7d3ff!important;color:#141021!important}
+.pf-chapter,#project{background:linear-gradient(120deg,#09080e20,#1510223d 70%,#110b1d22)}
+.pf-workbench,.pf-stage-panels pre{background:#090810d6}
+.pf-stage-list button:is([aria-selected=true],:hover){background:#242039b3}
+html[data-theme] .page main #install .cols>div,html[data-theme] .page main #evidence .grid>div{background:#100d19dc}
+html[data-theme] .nav :is(.theme-toggle,.nav-cta){border-color:var(--pf-stroke)}
+html[data-theme] .nav .toggle-orb{background:#b9baff;border-color:#b9baff;box-shadow:0 0 8px #938aff70}
+@media(max-width:760px){.portfolio-sky{background-size:940px auto,auto,auto,auto}}

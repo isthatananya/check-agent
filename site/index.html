@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>check agent | find the wrong turn</title>
+<title>Check Agent · Coding agent run explorer</title>
 <meta name="description" content="find where a coding-agent run went wrong. check agent compares each step with real outcomes from 28,165 runs on 620 tasks. read logs in your browser; nothing is uploaded.">
 <meta property="og:image" content="https://check-agent-relate.vercel.app/og.png">
 <meta name="twitter:image" content="https://check-agent-relate.vercel.app/og.png">
 <meta name="theme-color" content="#000000">
-<script>try { const saved = localStorage.getItem('check-agent-theme'); document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ff9aa4'/%3E%3Cstop offset='.45' stop-color='%23e0102b'/%3E%3Cstop offset='1' stop-color='%237a0012'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>try { const saved = localStorage.getItem('check-agent-theme'); document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : 'dark'; } catch {}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cdefs%3E%3CradialGradient%20id='g'%20cx='35%25'%20cy='30%25'%20r='75%25'%3E%3Cstop%20offset='0'%20stop-color='%23d7bcff'/%3E%3Cstop%20offset='.45'%20stop-color='%23854bea'/%3E%3Cstop%20offset='1'%20stop-color='%23300966'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx='12'%20cy='12'%20r='10'%20fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Doto:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Doto:wght@800&amp;display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #000; --ink: #f4f2ee; --ink-2: #a3a19c; --ink-3: #8a8882; --ink-4: #77756f; --ink-5: #6f6d68;
+    --bg: #000000; --ink: #eeeff4; --ink-2: #a0a0a0; --ink-3: #868686; --ink-4: #737373; --ink-5: #6c6c6c;
     --line: #1c1c1c; --line-2: #2c2c2c; --panel: #0a0a0a; --panel-2: #0f0f0f;
-    --red: #E0102B; --red-lit: #FF4A5C; --red-wash: #1E0A0C; --amber: #e39a1c; --green: #3fb26b;
-    --blood: linear-gradient(180deg, #ff6b78 0%, #e0102b 42%, #b0001c 70%, #6e000f 100%);
+    --red: #9a1bd5; --red-lit: #be5fea; --red-wash: #170c1c; --amber: #242ddb; --green: #4449ad;
+    --blood: linear-gradient(180deg, #ca7cee 0%, #9a1bd5 42%, #6e1d93 70%, #45125c 100%);
     --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
   body { margin: 0; font: 400 17px/1.55 var(--sans); background: var(--bg); }
   a { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
-  a:hover { color: #fff; }
+  a:hover { color: #ffffff; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
   button { font: inherit; color: inherit; }
   pre { margin: 0; }
   code { font-family: var(--mono); font-size: .88em; }
-  ::selection { background: var(--ink); color: #000; }
+  ::selection { background: var(--ink); color: #000000; }
 
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   .page { position: relative; z-index: 1; overflow-x: hidden; }
@@ -38,7 +38,7 @@
   /* nav */
   .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 40px; font-size: 16px; }
   .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; letter-spacing: -.01em; }
-  .dot-red { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9aa4 0%, #e0102b 45%, #7a0012 100%); flex: none; }
+  .dot-red { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #dba5f4 0%, #9a1bd5 45%, #4c1466 100%); flex: none; }
   @media (max-width: 560px) { .nav { padding: 20px; } }
 
   /* hero */
@@ -48,7 +48,7 @@
   .kicker { margin: 0 0 36px; font: 400 13px var(--mono); color: var(--ink-3); }
   h1 { margin: 0 auto; max-width: 1240px; font-size: clamp(44px, 7vw, 104px); line-height: 1; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
   .blood { background: var(--blood); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .muted { color: #5c5a55; }
+  .muted { color: #585858; }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 48px; font-size: 18px; }
   .ctas a:first-child { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .ctas a + a { color: var(--ink-2); }
@@ -61,30 +61,30 @@
   .legend .r { color: var(--red-lit); }
   .lid { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; border: 1px solid var(--line-2); border-bottom: none; border-radius: 44px 44px 0 0; padding: 16px 16px 0; background: var(--panel); }
   .screen { border-radius: 30px 30px 0 0; background: #1a1a1a; height: 620px; overflow: hidden; position: relative; }
-  .menubar { display: flex; justify-content: space-between; align-items: center; padding: 0 26px; height: 40px; font-size: 14px; color: #e8e6e1; }
+  .menubar { display: flex; justify-content: space-between; align-items: center; padding: 0 26px; height: 40px; font-size: 14px; color: #e1e2e8; }
   .menubar > div { display: flex; gap: 22px; align-items: center; }
-  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 420px; max-width: calc(100% - 40px); background: #000; border-radius: 0 0 20px 20px; padding: 10px 22px 12px; display: flex; align-items: center; justify-content: space-between; gap: 18px; z-index: 2; }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 420px; max-width: calc(100% - 40px); background: #000000; border-radius: 0 0 20px 20px; padding: 10px 22px 12px; display: flex; align-items: center; justify-content: space-between; gap: 18px; z-index: 2; }
   .notch .num { font: 800 34px/1 "Doto", var(--mono); }
   .notch .num span { color: #2a2a2a; }
-  .notch .st { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #e8e6e1; }
+  .notch .st { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #e1e2e8; }
   .notch .st i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
   .notch .won { font: 400 12px var(--mono); color: var(--ink-4); }
   .win { position: absolute; left: 7%; right: 7%; top: 112px; bottom: 0; background: var(--panel-2); border: 1px solid var(--line-2); border-bottom: none; border-radius: 12px 12px 0 0; overflow: hidden; }
-  .win-bar { display: flex; align-items: center; height: 34px; padding: 0 14px; border-bottom: 1px solid #222; position: relative; }
+  .win-bar { display: flex; align-items: center; height: 34px; padding: 0 14px; border-bottom: 1px solid #222222; position: relative; }
   .win-bar .lights { display: flex; gap: 7px; } .win-bar .lights i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
   .win-bar .t { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--ink-2); pointer-events: none; }
   .win-body { display: flex; height: calc(100% - 34px); }
   .term { flex: 1 1 auto; min-width: 0; padding: 20px 24px; font: 400 13px/2 var(--mono); color: var(--ink-4); white-space: pre-wrap; overflow: hidden; }
-  .term .hi { color: #e8e6e1; } .term .e { color: var(--red-lit); }
+  .term .hi { color: #e1e2e8; } .term .e { color: var(--red-lit); }
   .term .bad { display: block; background: var(--red-wash); color: var(--ink); margin: 0 -24px; padding: 0 24px; }
-  .term .chk { display: block; color: #e8e6e1; }
-  .side { flex: 0 0 230px; border-left: 1px solid #222; padding: 18px; font-size: 13px; }
+  .term .chk { display: block; color: #e1e2e8; }
+  .side { flex: 0 0 230px; border-left: 1px solid #222222; padding: 18px; font-size: 13px; }
   .side .cap { margin: 0 0 14px; color: var(--ink-3); font: 400 11px var(--mono); }
   .bars { display: flex; gap: 3px; align-items: flex-end; height: 70px; }
   .bars span { flex: 1; background: #3d3d3d; min-height: 2px; }
   .bars span.red { background: var(--red); } .bars span.lost { background: #2a2a2a; }
   .axis { display: flex; justify-content: space-between; margin-top: 6px; font: 400 11px var(--mono); color: var(--ink-5); }
-  .side hr { border: 0; height: 1px; background: #222; margin: 16px 0; }
+  .side hr { border: 0; height: 1px; background: #222222; margin: 16px 0; }
   .kv { display: flex; justify-content: space-between; color: var(--ink-2); margin-top: 8px; } .kv b { font: 400 13px var(--mono); }
   .kv.hl { color: var(--ink); }
   @media (max-width: 860px) { .side { display: none; } .win { left: 3%; right: 3%; } .menubar .hide-s { display: none; } }
@@ -123,18 +123,18 @@
 
   /* the tool */
   #tool { text-align: center; scroll-margin-top: 12px; }
-  .drop { display: block; max-width: 760px; margin: 48px auto 0; border: 1px dashed #3a3936; border-radius: 20px; padding: 56px 32px; cursor: pointer; transition: border-color .15s, background-color .15s; }
-  .drop:hover, .drop.over { border-color: var(--ink-3); background: rgba(244, 242, 238, .03); }
+  .drop { display: block; max-width: 760px; margin: 48px auto 0; border: 1px dashed #383838; border-radius: 20px; padding: 56px 32px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+  .drop:hover, .drop.over { border-color: var(--ink-3); background: rgba(238,239,244, .03); }
   .drop.over { border-color: var(--red); }
   .drop .t { margin: 0; font-size: 24px; }
   .drop .h { margin: 10px 0 28px; font: 400 13px var(--mono); color: var(--ink-5); }
-  .pill { display: inline-block; background: var(--ink); color: #000; font-size: 17px; font-weight: 500; padding: 14px 26px; border-radius: 999px; border: 0; cursor: pointer; }
-  .pill:hover { background: #fff; }
+  .pill { display: inline-block; background: var(--ink); color: #000000; font-size: 17px; font-weight: 500; padding: 14px 26px; border-radius: 999px; border: 0; cursor: pointer; }
+  .pill:hover { background: #ffffff; }
   .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .drop:focus-within { outline: 2px solid var(--ink); outline-offset: 4px; }
   .samples { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 28px; font-size: 17px; }
   .samples button { background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
-  .samples button:hover { color: #fff; }
+  .samples button:hover { color: #ffffff; }
   .paste { max-width: 760px; margin: 22px auto 0; text-align: left; }
   .paste summary { cursor: pointer; color: var(--ink-3); font-size: 15px; text-align: center; list-style: none; }
   .paste summary::-webkit-details-marker { display: none; }
@@ -157,16 +157,16 @@
   .meta .out-red { color: var(--red-lit); } .meta .out-green { color: var(--green); }
   .trace { margin-top: 8px; }
   .trace svg { display: block; width: 100%; }
-  .t-base { stroke: #3a3936; stroke-width: 1; stroke-dasharray: 4 5; }
-  .t-band { fill: rgba(244, 242, 238, .06); }
+  .t-base { stroke: #383838; stroke-width: 1; stroke-dasharray: 4 5; }
+  .t-band { fill: rgba(238,239,244, .06); }
   .t-ink { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; opacity: .55; }
-  .t-ghost { fill: none; stroke: #5c5a55; stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .t-ghost { fill: none; stroke: #585858; stroke-width: 1.4; stroke-dasharray: 3 4; }
   .t-txt { font: 400 11px var(--mono); fill: var(--ink-5); }
-  .t-dead { fill: rgba(224, 16, 43, .07); }
+  .t-dead { fill: rgba(154,27,213, .07); }
   .t-redline { stroke: var(--red); stroke-width: 1; }
   .t-deadtxt { font: 500 12.5px var(--sans); fill: var(--red-lit); }
-  .dot { stroke: #000; stroke-width: 1.5; }
-  .dot.low { fill: #000 !important; stroke-width: 1.5; }
+  .dot { stroke: #000000; stroke-width: 1.5; }
+  .dot.low { fill: #000000 !important; stroke-width: 1.5; }
   .t-ink.printing { stroke-dasharray: 1; stroke-dashoffset: 1; animation: print 1.4s cubic-bezier(.16, 1, .3, 1) forwards; }
   .dots.printing { opacity: 0; animation: ink .5s 1s ease-out forwards; }
   @keyframes print { to { stroke-dashoffset: 0; } }
@@ -181,14 +181,14 @@
   .row .i, .row .won, .row .vs { font: 400 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-3); }
   .row .i, .row .vs { text-align: right; }
   .mk { width: 9px; height: 9px; border-radius: 50%; align-self: center; }
-  .mk.green { background: var(--green); } .mk.amber { background: var(--amber); } .mk.red { background: var(--red); } .mk.unknown { background: #3a3936; }
+  .mk.green { background: var(--green); } .mk.amber { background: var(--amber); } .mk.red { background: var(--red); } .mk.unknown { background: #383838; }
   .row .what { font-size: 16px; overflow-wrap: anywhere; }
   .row .what .e { color: var(--red-lit); }
   .row .what .s { color: var(--ink-5); font-size: 14px; }
   .row.past .what { color: var(--ink-5); }
   .row.check .what { color: var(--ink-3); font-size: 14px; }
   .row.turn { background: var(--red-wash); }
-  .row.turn.amberturn { background: rgba(227, 154, 28, .08); }
+  .row.turn.amberturn { background: rgba(36,45,219, .08); }
   .note { padding: 16px 2px 18px 72px; border-bottom: 1px solid var(--line-2); font-size: 16px; color: var(--ink-2); }
   .note b { color: var(--ink); font-weight: 500; }
   .moves { margin-top: 10px; display: grid; gap: 2px; max-width: 640px; }
@@ -225,72 +225,81 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 <link rel="stylesheet" href="revamp.css">
-</head>
+<link rel="stylesheet" href="flight-recorder.css"><link rel="stylesheet" href="wrong-turn.css"><link rel="stylesheet" href="cosmos.css"><link rel="stylesheet" href="casefile.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="midnight.css"><link rel="stylesheet" href="sky.css"></head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="bg" aria-hidden="true"></canvas><div class="portfolio-sky" aria-hidden="true"><canvas id="star-motion"></canvas></div>
 <div class="page">
-
 <nav class="nav" aria-label="Site">
-  <a class="brand" href="#top"><span class="dot-red" aria-hidden="true"></span>check agent<span class="brand-v">/ v1</span></a>
-  <div class="nav-links">
-    <a href="#how">how it works</a>
-    <a href="#evidence">evidence</a>
-    <a data-source="source" href="https://github.com/isthatananya/check-agent">source</a>
-  </div>
-  <div class="nav-actions">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="switch color theme" aria-pressed="false"><span class="toggle-orb" aria-hidden="true"></span><span class="toggle-label">dark</span></button>
-    <a class="nav-cta" href="#tool">check a log <span aria-hidden="true">↗</span></a>
-  </div>
+  <a class="brand" href="#top"><span class="dot-red" aria-hidden="true"></span>check agent</a>
+  <div class="nav-links"><a href="#replay-panel">Replay</a><a href="#build">How it’s built</a><a href="#evidence">Results</a><a href="#project">Project</a></div>
+  <div class="nav-actions"><button class="sky-pause" id="sky-pause" type="button" aria-pressed="false">Pause sky</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="High contrast" aria-pressed="false"><span class="toggle-orb" aria-hidden="true"></span><span class="toggle-label">Contrast</span></button><a class="nav-cta" href="#tool">Check a log</a></div>
 </nav>
-
 <main>
-<section class="hero" id="top" aria-labelledby="hook">
-  <canvas id="silk" aria-hidden="true"></canvas>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <p class="kicker"><span class="eyebrow-line" aria-hidden="true"></span> a check-engine light for coding agents</p>
-      <h1 id="hook">find the step where your agent started <em>losing.</em></h1>
-      <p class="hero-lead">evals tell you a run failed. check agent compares its steps with real agent outcomes to show where the odds changed. no model makes the call.</p>
-      <div class="ctas">
-        <a class="cta-primary" id="hero-sample" href="#tool">try a real failed run <span aria-hidden="true">↗</span></a>
-        <a class="cta-source" href="https://github.com/isthatananya/check-agent">view source on github <span aria-hidden="true">↗</span></a>
-        <a class="cta-secondary" href="#tool">check your own log</a>
-      </div>
-      <p class="hero-aside">claude code and swe-agent logs · read in your browser · never uploaded</p>
-    </div>
-    <div class="hero-demo" aria-label="A held-out run reaches a losing state at step four">
-      <div class="demo-top"><span><i aria-hidden="true"></i> case study / held-out run</span><span>04 / 20</span></div>
-      <div class="demo-task">swe-agent <span>/</span> pip-install-privates</div>
-      <div class="demo-trail" aria-label="The first four steps"><span>01 <b>search</b></span><span>02 <b>read</b></span><span>03 <b>edit</b></span><span class="at-red">04 <b>rejected</b></span></div>
-      <div class="demo-signal"><span class="signal-label"><i aria-hidden="true"></i> point of no return</span><strong><span id="hero-red-k">0</span><small> / </small><span id="hero-red-n">10</span></strong><p>other runs from this state won</p></div>
-      <div class="demo-compare"><span>one step earlier</span><p><b id="hero-win">81% of 36</b> runs that made an edit that went through won.</p></div>
-      <div class="demo-bottom"><span>the agent kept going</span><strong><span id="hero-after">16</span> more steps</strong></div>
-    </div>
+<section class="case story-case portfolio-hero" id="top" aria-labelledby="hook">
+ <canvas id="silk" hidden aria-hidden="true"></canvas>
+ <section class="laptop-sect graph-world" id="world" aria-label="Interactive agent-run replay">
+<div id="cinema-scene" data-shot="idle">
+<div class="portfolio-stage case-layout">  <div class="portfolio-intro">
+   <p class="pf-kicker">Check Agent / Project case study</p>
+   <h1 id="hook">Find where<br>the run <span>went wrong.</span></h1>
+   <p>A check-engine light for coding agents, backed by the paths real agents took and what happened next.</p>
+   <div class="pf-actions"><a id="cinema-enter" class="pf-primary" href="#world">Watch a real run</a><a href="#tool">Check your own log</a></div>
+   <p id="portfolio-now" aria-hidden="true" hidden></p>
+   <dl class="pf-scope"><div><dt>28,165</dt><dd>agent runs</dd></div><div><dt>620</dt><dd>coding tasks</dd></div><div><dt>Local</dt><dd>log analysis</dd></div></dl>
   </div>
-</section>
-
-<section class="quick-proof" aria-label="The dataset and wrong-turn result">
-  <div class="proof-intro"><span class="section-index">01 / the signal</span><p>one graph per task.<br>paths carry outcome counts.</p></div>
-  <div class="proof-stat"><strong id="proof-runs">28,165</strong><span>real swe-agent runs</span></div>
-  <div class="proof-stat"><strong id="proof-tasks">620</strong><span>tasks</span></div>
-  <div class="proof-stat proof-feature"><strong id="proof-turn">51.4%</strong><span>of failed runs on tasks with a wrong turn took it</span></div>
-</section>
-
-<section class="laptop-sect graph-world" id="world" aria-label="A rotating graph of real agent states and moves">
-  <div class="world-scene">
-    <div class="world-grid" aria-hidden="true"></div>
+   <div class="case-graph" aria-label="Original state atlas with the selected run highlighted">
     <canvas id="sphere" aria-hidden="true"></canvas>
-    <div class="world-copy">
-      <p class="section-index">02 / the graph world</p>
-      <h2>the graph remembers the paths.</h2>
-      <p>each dot is a state pattern. each line is a move an agent actually made. the red states are where past runs stopped winning.</p>
-      <p class="world-scope">atlas of 22,827 runs across 496 tasks</p>
-      <div class="world-metrics"><span><strong id="world-states">152</strong> states</span><span><strong id="world-moves">320</strong> moves</span><span><strong id="world-dead">3</strong> dead states</span></div>
-    </div>
-    <p class="world-orbit">drag to orbit <span aria-hidden="true">↔</span></p>
-    <p class="world-scroll">scroll to enter one run <span aria-hidden="true">↓</span></p>
+    <div id="cinema-labels" aria-hidden="true"><span id="cinema-pin" hidden></span><span id="cinema-win" hidden></span><span id="cinema-loss" hidden></span></div>
+    <div class="cinema-matte" aria-hidden="true"></div>
+    <header class="case-graph-label"><strong>STATE ATLAS</strong><span>Drag to rotate</span></header>
+    <div class="case-graph-key"><span><i></i> Selected run</span><span><i></i> First warning</span><span id="branch-key" hidden><i></i> Successful edit path</span></div>
+    <div class="atlas-meta"><span><b id="world-states">152</b> states</span><span><b id="world-moves">320</b> moves</span><span class="atlas-dead"><b id="world-dead">3</b> dead states</span></div>
+   </div>
   </div>
-  <div class="world-detail">
+  <header class="chapter-head" id="replay-panel"><p class="story-kicker">Interactive case file</p><h2 id="chapter-run">Replay the wrong turn.</h2><p>Start with the warning. Rewind to the split and compare what other agents tried.</p></header>
+  <div class="cinema-bar">
+ <button id="cinema-toggle" type="button" aria-controls="cinema-scene"><span class="cinema-play" aria-hidden="true"></span><span id="cinema-button-label">Watch the investigation</span></button>
+ <div class="cinema-chapters" aria-hidden="true"><span>Read</span><span>Reject</span><span>Compare</span><span>Finish</span></div>
+ <span class="cinema-time" aria-hidden="true">00:14</span>
+ </div>
+ <div class="portfolio-replay">
+   <div class="chapter-evidence">
+    <div id="cinema-narration" class="cinema-narration" aria-live="polite" aria-atomic="true" hidden><p class="cinema-slate" id="cinema-slate"></p><strong id="cinema-title"></strong><p id="cinema-copy"></p></div>
+    <div class="chapter-jumps" aria-label="Key moments">
+       <button type="button" data-beat="3"><span>03</span> Read the file</button>
+       <button type="button" data-beat="4" aria-current="step"><span>04</span> Edit rejected</button>
+       <button type="button" data-beat="20"><span>20</span> Run ends</button>
+    </div>
+    <article class="hero-demo rx-event" id="rx-event" data-phase="warning" aria-labelledby="rx-action">
+      <p class="rx-eyebrow" id="rx-moment">Step 04 · First warning</p>
+      <h3 id="rx-action">Edit rejected</h3>
+      <div class="rx-score"><strong id="rx-count">0 / 10</strong><span>other runs that reached<br>this state solved the task</span></div>
+      <p class="rx-context" id="rx-context">The edit introduced a syntax error. The agent kept going for 16 more steps.</p>
+      <div class="rx-legacy" hidden><span id="hero-red-k"></span><span id="hero-red-n"></span><span id="hero-win"></span><span id="hero-after"></span></div>
+    </article>
+    <div class="chapter-actions"><button id="chapter-compare" type="button" aria-pressed="false" aria-controls="branch-details">Compare the two paths</button><a id="hero-sample" class="chapter-full" href="#tool">Open the full trace</a></div>
+    <dl id="branch-details" class="branch-details" hidden>
+     <div><dt><span></span>Edit that went through</dt><dd id="branch-win">81% · 36 runs</dd></div>
+     <div><dt><span></span>Edit that was rejected</dt><dd id="branch-loss">0% · 7 runs</dd></div>
+    </dl>
+   </div>
+  </div>
+  <div class="rx-timeline">
+   <div class="rx-controls"><button id="rx-play" type="button" aria-label="Play replay"><span id="rx-play-icon" aria-hidden="true">▶</span><span id="rx-play-label">Play</span></button><div class="rx-file"><b>pip-install-privates</b><span>Real SWE-agent run</span></div><button id="rx-jump" type="button">Jump to warning</button></div>
+   <div class="rx-scrub"><label class="rx-sr" for="rx-range">Replay step</label><input type="range" id="rx-range" min="1" max="20" value="4" aria-valuetext="Step 4 of 20: Edit rejected"><svg id="rx-plot" viewBox="0 0 570 65" preserveAspectRatio="none" aria-hidden="true"><path class="rx-base" d="M0 16H570M0 34H570M0 52H570"/><path id="rx-line" pathLength="1" d="M0 16.6 L30 16.6 L60 16.3 L90 52 L120 17 L150 21.7 L180 21.7 L210 29.5 L240 42 L270 52 L300 42 L330 21.7 L360 19.3 M420 29.5 L450 28.7 L480 28.7 L510 28.7 M570 14.3"/><path id="rx-cursor" d="M90 1V58"/><circle id="rx-point" cx="90" cy="52" r="4.5"/><circle class="rx-warning-dot" cx="90" cy="52" r="4"/></svg><div class="rx-tick"><span>01</span><span>04</span><span>20</span></div></div>
+   <div class="rx-counter" id="rx-counter" aria-hidden="true">04<span> / 20</span></div><p class="rx-sr" id="rx-announcer" aria-live="polite"></p>
+  </div>
+ </div>
+ </section>
+</section>
+<section class="story-fork pf-chapter" id="how" aria-labelledby="how-h">
+ <div class="story-fork-inner">
+  <div><p class="story-kicker">Same task. Different outcome.</p><h2 id="how-h">What did the winners do differently?</h2><p>After reading the same file, some agents made an edit that went through. Others hit a syntax error. Check Agent compares runs from the same state so you can see where their outcomes diverged.</p></div>
+  <dl class="fork-data"><div class="fork-win"><dt><span>Edit went through</span><small>36 runs took this move</small></dt><dd>81<sup>%</sup></dd></div><div class="fork-loss"><dt><span>Edit was rejected</span><small>7 runs took this move</small></dt><dd>0<sup>%</sup></dd></div><div class="fork-caption">Share that solved this task after each move, from the same state at step 3.</div></dl>
+ </div>
+</section>
+<div class="ft-strip rx-proof" hidden><span><b id="proof-runs">28,165</b> real runs</span><span><b id="proof-tasks">620</b> tasks</span><span><b id="proof-turn">51.4%</b> of failed runs took the wrong turn, on tasks where one was found</span><a href="explore.html">Explore tasks</a></div>
+<div class="world-detail ft-replay" id="replay" hidden aria-hidden="true">
     <div class="section-heading laptop-heading"><p class="section-index">inside one run</p><h2>one wrong turn in context.</h2><p>the case below enters a state where the other runs lost, then keeps going.</p></div>
   <p class="legend">the atlas: 152 states from 22,827 runs on 496 tasks · bigger = more runs · brighter = won more often than their task's usual rate · rings = too few runs to say · <span class="r">red = point of no return</span> · moving dots follow the 320 most-taken moves</p>
   <div class="lid">
@@ -298,8 +307,8 @@
       <div class="menubar">
         <div><span style="font-weight:500">Terminal</span><span class="hide-s">Shell</span><span class="hide-s">Edit</span></div>
         <div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8e6e1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h0"></path></svg>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8e6e1" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#e1e2e8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h0"></path></svg>
+          <svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="#e1e2e8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
           <span class="hide-s">held-out run</span>
         </div>
       </div>
@@ -336,25 +345,14 @@
     </div>
   </div>
   </div>
-</section>
-
-<section class="how" id="how" aria-labelledby="how-h">
-  <div class="section-heading"><p class="section-index">03 / how it works</p><h2 id="how-h">the path to the wrong turn.</h2><p>the warning is traceable to a run, a state, and the outcomes of other runs that got there.</p></div>
-  <div class="how-grid">
-    <article><span>01</span><h3>read the run.</h3><p>drop a claude code session or swe-agent trajectory. the log stays in your browser.</p></article>
-    <article><span>02</span><h3>map each state.</h3><p>steps that reach the same state share a node. each move carries a win rate from real outcomes.</p></article>
-    <article><span>03</span><h3>show the split.</h3><p>see where winners and losers diverged, with the count, confidence interval and cypher behind it.</p></article>
-  </div>
-</section>
-
 <section class="sect" id="tool" aria-labelledby="tool-h">
-  <p class="section-index">04 / try it</p>
-  <h2 id="tool-h">see it in a real log.</h2>
-  <p class="sub">start with a sample, or check your own claude code session or swe-agent trajectory. nothing is uploaded.</p>
+  <div class="tool-intro"><p class="section-index">Log checker</p>
+  <h2 id="tool-h">Start with a real log.</h2>
+  <p class="sub">Pick a sample or check your own Claude Code or SWE-agent log. Nothing is uploaded.</p></div>
   <div class="samples" id="samples">
-    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">a run that failed</button>
-    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">one that won</button>
-    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">a claude code session with a warning</button>
+    <button type="button" data-s="samples/swe_failed.traj" data-n="SWE-agent run that failed, held-out task">Failed SWE-agent run</button>
+    <button type="button" data-s="samples/swe_winner.traj" data-n="SWE-agent run that won, same task">Successful SWE-agent run</button>
+    <button type="button" data-s="samples/claude_code_amber.jsonl" data-n="Claude Code session from our bench">Claude Code session with a warning</button>
   </div>
   <label class="drop" id="drop" for="file">
     <p class="t">drop a .jsonl or .traj here</p>
@@ -364,7 +362,10 @@
   </label>
   <details class="paste">
     <summary>or paste a log, or one command per line</summary>
-    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py&#10;open src/utils.py&#10;edit 12:14&#10;python -m pytest"></textarea>
+    <textarea id="pasted" aria-label="Pasted log" placeholder="find_file utils.py
+open src/utils.py
+edit 12:14
+python -m pytest"></textarea>
     <button class="pill" type="button" id="paste-go">check it</button>
   </details>
   <p class="err" id="err" role="alert" hidden></p>
@@ -381,10 +382,10 @@
   </div>
 </section>
 
-<section class="sect" id="run" aria-labelledby="run-h">
-  <p class="section-index">05 / a real run</p>
-  <h2 id="run-h" style="text-align:center">one rejected edit. then 16 more steps.</h2>
-  <p class="sub">held out from training. the run never resolved.</p>
+<section class="sect" id="run" aria-labelledby="run-h" hidden>
+  <p class="section-index">Case study</p>
+  <h2 id="run-h" style="text-align:center">One rejected edit. Then 16 more steps.</h2>
+  <p class="sub">This run was held out from training. It never solved the task.</p>
   <div class="run">
     <div id="run-chart"></div>
     <div class="note4">
@@ -398,19 +399,64 @@
   <div class="run-key" aria-hidden="true">
     <span><i style="background:var(--ink)"></i>this run, before it lost</span>
     <span><i style="background:var(--red)"></i>point of no return</span>
-    <span><i style="border:2px solid #3a3936;width:9px;height:9px"></i>after it had lost</span>
-    <span><i style="background:#3a3936;width:7px;height:7px"></i>a winning run of the same task</span>
+    <span><i style="border:2px solid #383838;width:9px;height:9px"></i>after it had lost</span>
+    <span><i style="background:#383838;width:7px;height:7px"></i>a winning run of the same task</span>
   </div>
   <p class="run-cap" id="run-cap">one step earlier, 36 runs made an edit that went through. 81% of them won.</p>
 </section>
 
-<section class="evidence" id="evidence" aria-label="Evidence">
-  <div class="section-heading"><p class="section-index">06 / measured, with limits</p><h2>the evidence behind the light.</h2><p>observed outcomes on held-out tasks. these are descriptions of runs, not a claim that the tool improves resolve rate.</p></div>
-  <div class="grid">
-    <div><p class="big blood" id="ev-1">9.7%</p><p>of all agent steps came after the run had already lost</p></div>
-    <div><p class="big" id="ev-2">2.2%</p><p>of wins lost if you stop runs at their point of no return</p></div>
-    <div><p class="big" id="ev-3">13</p><p>median more steps failed runs took after their point of no return</p></div>
+<section class="pf-chapter" id="build" aria-labelledby="build-title">
+ <div class="pf-inner">
+  <p class="pf-kicker">Architecture</p>
+  <h2 id="build-title">From a raw log to a warning.</h2>
+  <p class="pf-summary">The browser demo shows the same evidence the agent sees. Follow the rejected edit from the log to the graph.</p>
+  <div class="pf-signal" aria-hidden="true" data-stage="0">
+   <div class="pf-signal-line"><i></i></div>
+   <div class="pf-signal-node"><i></i><b>Action log</b><span>20 recorded steps</span></div>
+   <div class="pf-signal-node"><i></i><b>State key</b><span>Group comparable runs</span></div>
+   <div class="pf-signal-node"><i></i><b>Outcome count</b><span>Show the evidence</span></div>
   </div>
+  <div class="pf-workbench">
+   <div class="pf-stage-list" role="tablist" aria-label="Pipeline stages" aria-orientation="vertical">
+    <button id="pf-tab-log" type="button" role="tab" aria-selected="true" aria-controls="pf-panel-log" tabindex="0"><b>Read the log</b><span>Claude Code or SWE-agent</span></button>
+    <button id="pf-tab-state" type="button" role="tab" aria-selected="false" aria-controls="pf-panel-state" tabindex="-1"><b>Map the state</b><span>One graph per task</span></button>
+    <button id="pf-tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="pf-panel-evidence" tabindex="-1"><b>Count outcomes</b><span>Evidence behind the warning</span></button>
+   </div>
+   <div class="pf-stage-panels">
+    <article id="pf-panel-log" role="tabpanel" aria-labelledby="pf-tab-log" tabindex="0">
+     <p class="pf-kicker">Held-out SWE-agent example</p>
+     <pre><span>01</span>  List files
+<span>02</span>  List files
+<span>03</span>  Read install.py
+<span class="pf-warn">04  Edit install.py  ·  rejected</span></pre>
+     <p>The browser reads the file locally. The parser turns tool calls and their results into a sequence of actions.</p>
+    </article>
+    <article id="pf-panel-state" role="tabpanel" aria-labelledby="pf-tab-state" tabindex="0" hidden>
+     <p class="pf-kicker">State key from step 4</p>
+     <pre><span>Observations  </span>R0E1T0P0
+<span>Last action   </span>edit
+<span>Last output   </span><span class="pf-warn">X1  /  error</span></pre>
+     <p>A state records a small set of milestones, the latest action, and whether that action errored. Runs can share a node without sharing the same exact text.</p>
+    </article>
+    <article id="pf-panel-evidence" role="tabpanel" aria-labelledby="pf-tab-evidence" tabindex="0" hidden>
+     <p class="pf-kicker">Same task / This run excluded</p>
+     <pre><span>Task baseline </span>67%
+<span>At this state </span><span class="pf-warn">0 of 10 other runs solved it</span></pre>
+     <p>The checker compares observed outcomes with the task’s baseline. The full trace exposes the Cypher behind the counts.</p>
+     <a id="pf-open-evidence" href="#tool">Open the example trace</a>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="evidence pf-results" id="evidence" aria-label="Evidence">
+  <div class="section-heading"><p class="section-index">Held-out results</p><h2>How often do runs keep going after a warning?</h2><p>Observed outcomes on held-out tasks. These numbers don’t show whether Check Agent improves success rates.</p></div>
+  <div class="grid">
+    <div><p class="big blood" id="ev-1">9.7%</p><div class="sky-meter" style="--v:9.7%" aria-hidden="true"><i></i></div><p>of all agent steps came after the run had already lost</p></div>
+    <div><p class="big" id="ev-2">2.2%</p><div class="sky-meter" style="--v:2.2%" aria-hidden="true"><i></i></div><p>of wins lost if you stop runs at their point of no return</p></div>
+    <div><p class="big" id="ev-3">13</p><div class="sky-steps" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i></div><p>median more steps failed runs took after their point of no return</p></div>
+  </div>
+  <details class="sky-result-notes"><summary>How to read these numbers</summary><p>The two percentages use different denominators: all agent steps, and successful runs. The third number is a median count of steps, not a percentage.</p></details>
   <p class="foot-note">measured on 124 tasks held out while the graphs were built. a clean self-check was associated with +15.1 points against same-task runs; that comparison is observational.</p>
 </section>
 
@@ -432,23 +478,33 @@
   <pre class="stmt-q" id="stmt-q" aria-label="The Cypher query behind the red step of the run below"></pre>
 </section>
 
+<section class="pf-chapter" id="limits" aria-labelledby="limits-title">
+ <div class="pf-inner pf-ethics">
+  <div><p class="pf-kicker">Evaluation notes</p><h2 id="limits-title">A warning, not a verdict.</h2><p class="pf-summary">The interesting question isn’t whether failed runs look different after the fact. It’s whether the signal helps while an agent can still change course.</p></div>
+  <dl class="pf-notes">
+   <div><dt>Keep the example honest.</dt><dd>The replay is held out. Its own outcome isn’t counted in the comparison.</dd></div>
+   <div><dt>Show the denominator.</dt><dd>Zero wins in ten comparable runs is useful evidence. It doesn’t mean the next run can’t recover.</dd></div>
+   <div><dt>Measure the intervention next.</dt><dd>Compare agents with and without warnings on unseen tasks, tracking both solve rate and extra steps.</dd></div>
+  </dl>
+ </div>
+</section>
 <section class="sect" id="install" aria-labelledby="install-h">
-  <p class="section-index">07 / use it live</p>
-  <h2 id="install-h" style="text-align:center">put it in your agent.</h2>
+  <p class="section-index">Integrations</p>
+  <h2 id="install-h">Put it in your workflow.</h2>
   <div class="cols">
     <div>
-      <p class="lbl">in claude code</p>
+      <p class="lbl">Claude Code</p>
       <pre>python -m checkagent install claude-code</pre>
       <p class="more">a hook that stays quiet while the light is green and speaks up when it isn't.<span data-launch> about 1% more input tokens.</span> add <code>--mcp</code> for three tools the agent can call.</p>
     </div>
     <div>
-      <p class="lbl">from the command line</p>
+      <p class="lbl">Command line</p>
       <pre>python -m checkagent check --actions "search view edit!"</pre>
       <p class="more">or <code>--log</code> any claude code or swe-agent log.</p>
     </div>
     <div>
-      <p class="lbl">in your eval pipeline</p>
-      <pre>python -m checkagent report runs/ --fail-on "red>0"</pre>
+      <p class="lbl">Eval pipeline</p>
+      <pre>python -m checkagent report runs/ --fail-on "red&gt;0"</pre>
       <p class="more">lights and wasted steps for a batch of runs<span data-launch>, plus doom-loop rule hits</span>.</p>
     </div>
     <template data-launch>
@@ -459,6 +515,12 @@
     </div>
     </template>
   </div>
+</section>
+<section class="pf-chapter" id="project" aria-labelledby="project-title"><div class="sky-project-cloud" aria-hidden="true"></div>
+ <div class="pf-inner pf-project">
+  <div><p class="pf-kicker">Selected project / Ananya Bhattacharya</p><h2 id="project-title">Check Agent</h2><p class="pf-summary">A graph-backed debugging tool: browse agent trajectories, inspect the evidence behind a warning, or surface the same signal in a live coding session.</p></div>
+  <div class="pf-project-details"><dl><div><dt>Data</dt><dd>28,165 real coding-agent trajectories</dd></div><div><dt>Graph</dt><dd>Relate by Neo4j, queried with Cypher</dd></div><div><dt>Interfaces</dt><dd>Browser analyzer, CLI, Claude Code hook, MCP</dd></div></dl><div class="pf-actions"><a class="pf-primary" href="https://github.com/isthatananya/check-agent">Read the source</a><a href="#tool">Try the analyzer</a></div></div>
+ </div>
 </section>
 </main>
 
@@ -474,6 +536,11 @@
 <script src="config.js"></script>
 <script src="cluster.js"></script>
 <script src="parse.js"></script>
+<script src="wrong-turn.js"></script>
+<script src="casefile.js"></script>
+<script src="motion.js"></script>
+<script src="portfolio.js"></script>
+<script src="sky.js"></script>
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
@@ -484,10 +551,10 @@
   const themeButton = $("theme-toggle");
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
-    themeButton.setAttribute("aria-label", `switch to ${theme === "dark" ? "light" : "dark"} mode`);
-    themeButton.querySelector(".toggle-label").textContent = theme === "dark" ? "light" : "dark";
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0d10" : "#f4f1eb";
+    themeButton.setAttribute("aria-pressed", String(theme === "light"));
+    themeButton.setAttribute("aria-label","High contrast");
+    themeButton.querySelector(".toggle-label").textContent = "Contrast";
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0c0c10" : "#ebecf4";
     try { localStorage.setItem("check-agent-theme", theme); } catch {}
   }
   setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
@@ -569,6 +636,7 @@
   // size = runs, brightness = win rate vs the task's base rate, red = point of no return,
   // rings = too few runs to estimate. Walkers follow real moves, weighted by how many runs made them.
   let nodes = [], links = [], out = [];
+  let rxNodeIndex = new Map();
   try {
     const sp = await (await fetch("data/sphere.json")).json();
     $("world-states").textContent = CA.num(sp.nodes.length);
@@ -576,6 +644,7 @@
     $("world-dead").textContent = CA.num(sp.nodes.filter((n) => n.dead).length);
     nodes = sp.nodes.map((n) => [n.xyz[0], n.xyz[1], n.xyz[2], n.dead,
       1.6 + 2.2 * Math.log10(Math.max(1, n.runs)), n.adv == null ? null : Math.min(1, Math.max(0, 0.5 + n.adv / 0.4))]);
+    rxNodeIndex = new Map(sp.nodes.map((n, i) => [n.key, i]));
     links = sp.links;
     out = nodes.map(() => []); links.forEach(([a, b, w]) => out[a].push([b, w]));
   } catch (e) { /* no sphere data: the canvas stays empty */ }
@@ -596,18 +665,18 @@
     ctx.lineWidth = 1;
     for (const [a, b] of links) {
       const A = P[a], B = P[b], dz = (A[2] + B[2]) / 2;
-      ctx.strokeStyle = `rgba(244,242,238,${(0.04 + 0.12 * (dz + 1) / 2).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(238,239,244,${(0.04 + 0.12 * (dz + 1) / 2).toFixed(3)})`;
       ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
     }
     P.forEach((q, k) => {
       const src = nodes[k], depth = (q[2] + 1) / 2, size = src[4] * (0.55 + 0.45 * depth) * 1.1, rr = Math.max(size, 5);
       if (q[3]) {
-        ctx.fillStyle = `rgba(224,16,43,${(0.45 + 0.55 * depth).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, 6.2832); ctx.fill();
-        ctx.fillStyle = `rgba(255,170,180,${(0.5 * depth + 0.2).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0] - rr * 0.35, q[1] - rr * 0.35, rr * 0.35, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = `rgba(154,27,213,${(0.45 + 0.55 * depth).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = `rgba(225,180,245,${(0.5 * depth + 0.2).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0] - rr * 0.35, q[1] - rr * 0.35, rr * 0.35, 0, 6.2832); ctx.fill();
       } else if (src[5] == null) {
-        ctx.strokeStyle = `rgba(244,242,238,${(0.12 + 0.25 * depth).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(238,239,244,${(0.12 + 0.25 * depth).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1;
       } else {
-        ctx.fillStyle = `rgba(244,242,238,${((0.1 + 0.85 * src[5]) * (0.35 + 0.65 * depth)).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = `rgba(238,239,244,${((0.1 + 0.85 * src[5]) * (0.35 + 0.65 * depth)).toFixed(3)})`; ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, 6.2832); ctx.fill();
       }
     });
     while (walkers.length < 5) { const st = Math.floor(Math.random() * N); const nx = pickNext(st); if (!nodes[st][3] && nx >= 0) walkers.push({ a: st, b: nx, f: 0, dead: 0, trail: [st] }); else if (Math.random() < 0.02) break; }
@@ -615,7 +684,7 @@
       const wk = walkers[wi];
       if (wk.dead) {
         wk.dead -= 1; const D = P[wk.a];
-        ctx.strokeStyle = `rgba(224,16,43,${(wk.dead / 25).toFixed(3)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(D[0], D[1], 8 + (25 - wk.dead), 0, 6.2832); ctx.stroke();
+        ctx.strokeStyle = `rgba(154,27,213,${(wk.dead / 25).toFixed(3)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(D[0], D[1], 8 + (25 - wk.dead), 0, 6.2832); ctx.stroke();
         if (wk.dead <= 0) walkers.splice(wi, 1);
         continue;
       }
@@ -627,11 +696,12 @@
         if (wk.b < 0 || (wk.trail.length >= 6 && Math.random() < 0.08)) { walkers.splice(wi, 1); continue; }
       }
       ctx.lineWidth = 1.5;
-      for (let ti = 1; ti < wk.trail.length; ti++) { const T0 = P[wk.trail[ti - 1]], T1 = P[wk.trail[ti]]; ctx.strokeStyle = `rgba(244,242,238,${(0.1 * ti).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(T0[0], T0[1]); ctx.lineTo(T1[0], T1[1]); ctx.stroke(); }
+      for (let ti = 1; ti < wk.trail.length; ti++) { const T0 = P[wk.trail[ti - 1]], T1 = P[wk.trail[ti]]; ctx.strokeStyle = `rgba(238,239,244,${(0.1 * ti).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(T0[0], T0[1]); ctx.lineTo(T1[0], T1[1]); ctx.stroke(); }
       const A2 = P[wk.a], B2 = P[wk.b], hx = A2[0] + (B2[0] - A2[0]) * wk.f, hy = A2[1] + (B2[1] - A2[1]) * wk.f;
-      ctx.strokeStyle = "rgba(244,242,238,0.7)"; ctx.beginPath(); ctx.moveTo(A2[0], A2[1]); ctx.lineTo(hx, hy); ctx.stroke();
-      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(hx, hy, 3.5, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = "rgba(238,239,244,0.7)"; ctx.beginPath(); ctx.moveTo(A2[0], A2[1]); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(hx, hy, 3.5, 0, 6.2832); ctx.fill();
     }
+    if (typeof window.checkAgentReplayOverlay === "function") window.checkAgentReplayOverlay(ctx, P, rxNodeIndex);
   }
   function initSilk() {
     const gl = skC.getContext("webgl", { premultipliedAlpha: false, antialias: false }); if (!gl) return null;
@@ -701,6 +771,7 @@
   try { [S, ATL, R] = await Promise.all([CA.load("data/summary.json"), CA.load("data/atlas.json"), CA.load("data/replay.json")]); }
   catch (e) { showErr(e.message); return; }
   CA.checkSelfTest(ATL);
+  window.dispatchEvent(new CustomEvent("check-agent-replay-data", { detail: { replay: R, redraw: () => { if (reduced) drawSphere(0); } } }));
   const pct0 = (v) => `${Math.round(v * 100)}%`;
   // the exact Cypher behind a number, parameters filled in
   const cyLit = (v) => JSON.stringify(v);
@@ -753,18 +824,18 @@
     let s = `<svg viewBox="-20 0 1140 300" role="img" aria-label="Each dot is one step of this run, placed at the share of the task's other runs from that state that won. Near the ${pct0(base)} base rate for ${redI - 1} steps, ${red.k} of ${red.n} at step ${redI} when its edit was rejected, then ${R.steps_after_red} more steps after it had already lost. Small grey dots are a winning run of the same task.">`;
     s += `<line x1="0" y1="${yr(base)}" x2="1100" y2="${yr(base)}" stroke="#1f1f1f"/><line x1="0" y1="240" x2="1100" y2="240" stroke="#1f1f1f"/>`;
     s += `<line x1="${xs(redI)}" y1="${yr(base)}" x2="${xs(redI)}" y2="240" stroke="#2a2a2a" stroke-dasharray="2 5"/>`;
-    R.ghost.lights.forEach((g, i) => { if (g.rate != null) s += `<circle cx="${xs(i)}" cy="${yr(g.rate)}" r="4" fill="#3a3936"><title>winner, step ${i}: ${pct0(g.rate)} of ${g.n}</title></circle>`; });
-    s += `<defs><radialGradient id="blood" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ff9aa4"/><stop offset="45%" stop-color="#e0102b"/><stop offset="100%" stop-color="#6e000f"/></radialGradient></defs>`;
+    R.ghost.lights.forEach((g, i) => { if (g.rate != null) s += `<circle cx="${xs(i)}" cy="${yr(g.rate)}" r="4" fill="#383838"><title>winner, step ${i}: ${pct0(g.rate)} of ${g.n}</title></circle>`; });
+    s += `<defs><radialGradient id="blood" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#dba5f4"/><stop offset="45%" stop-color="#9a1bd5"/><stop offset="100%" stop-color="#45125c"/></radialGradient></defs>`;
     R.steps.forEach((st, i) => {
       if (st.rate == null) return;
       const tip = `<title>step ${i}: ${st.k} of ${st.n} won</title>`;
-      if (i < redI) s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="8" fill="#f4f2ee">${tip}</circle>`;
+      if (i < redI) s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="8" fill="#eeeff4">${tip}</circle>`;
       else if (i === redI) s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="12" fill="url(#blood)">${tip}</circle>`;
-      else s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="6" fill="none" stroke="#3a3936" stroke-width="2">${tip}</circle>`;
+      else s += `<circle cx="${xs(i)}" cy="${yr(st.rate)}" r="6" fill="none" stroke="#383838" stroke-width="2">${tip}</circle>`;
     });
-    s += `<text x="0" y="${yr(base) - 20}" fill="#77756f" font-size="15" font-family="Geist Mono, monospace">${pct0(base)} task base rate</text>`;
-    s += `<text x="1100" y="232" text-anchor="end" fill="#6f6d68" font-size="14" font-family="Geist Mono, monospace">0%</text>`;
-    s += `<g fill="#6f6d68" font-size="14" font-family="Geist Mono, monospace">${[0, 5, 10, 15, 20].filter((k) => k < n).map((k) => `<text x="${xs(k)}" y="292" text-anchor="middle">${k}</text>`).join("")}</g></svg>`;
+    s += `<text x="0" y="${yr(base) - 20}" fill="#737373" font-size="15" font-family="Geist Mono, monospace">${pct0(base)} task base rate</text>`;
+    s += `<text x="1100" y="232" text-anchor="end" fill="#6c6c6c" font-size="14" font-family="Geist Mono, monospace">0%</text>`;
+    s += `<g fill="#6c6c6c" font-size="14" font-family="Geist Mono, monospace">${[0, 5, 10, 15, 20].filter((k) => k < n).map((k) => `<text x="${xs(k)}" y="292" text-anchor="middle">${k}</text>`).join("")}</g></svg>`;
     $("run-chart").innerHTML = s;
   })();
 
@@ -774,7 +845,7 @@
     const z = 1.96, p = k / n, d = 1 + z * z / n, c = p + z * z / (2 * n), r = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
     return [(c - r) / d, (c + r) / d];
   }
-  const LIGHT = { green: "#3fb26b", amber: "#e39a1c", red: "#E0102B", unknown: "#3a3936" };
+  const LIGHT = { green: "#4449ad", amber: "#242ddb", red: "#9a1bd5", unknown: "#383838" };
   function drawStrip(box, pts, o = {}) {
     const W = Math.max(300, box.clientWidth), narrow = W < 640;
     const Hh = narrow ? 200 : 236, mL = 10, mR = narrow ? 14 : 22, mT = 30, mB = 30;

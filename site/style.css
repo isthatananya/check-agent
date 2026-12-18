@@ -3,20 +3,20 @@
 /* The Monitor Strip: warm strip paper, salmon millimetre grid under real charts only,
    black thermal ink, and the three lights. */
 :root {
-  --paper: #fbfaf8;
-  --paper-2: #f2ecea;
-  --paper-3: #e8dcd8;
-  --grid-minor: #f5d8d0;
-  --grid-major: #e3a995;
-  --ink: #1f1b18;
-  --ink-2: #4f4740;
-  --ink-3: #6f655c;
-  --rule: #d8c7c1;
-  --red: #c02f29;
-  --amber: #9a5f00;
-  --amber-lit: #e39a1c;
-  --green: #2b7448;
-  --red-wash: rgba(192, 47, 41, .09);
+  --paper: #f8f8fb;
+  --paper-2: #efeaf2;
+  --paper-3: #e3d9e7;
+  --grid-minor: #e9d1f4;
+  --grid-major: #c998e0;
+  --ink: #1d191e;
+  --ink-2: #484848;
+  --ink-3: #666666;
+  --rule: #d0c2d7;
+  --red: #8e2fba;
+  --amber: #191e81;
+  --amber-lit: #242ddb;
+  --green: #32356d;
+  --red-wash: rgba(142,47,186, .09);
   --sans: "Sofia Sans", "Segoe UI", system-ui, sans-serif;
   --cond: "Sofia Sans Condensed", "Sofia Sans", system-ui, sans-serif;
   --mono: "Azeret Mono", ui-monospace, "Cascadia Mono", monospace;
