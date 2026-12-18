@@ -9,8 +9,6 @@ html[data-theme] .story-case.portfolio-hero::before{background:linear-gradient(1
 .pf-chapter,#project,.page main #how.story-fork{background:transparent!important}
 .page main :is(#evidence,#install,.statement,.evidence){background:transparent!important}
 html[data-theme] #tool::after{background:linear-gradient(90deg,#0505079e 9%,#06050838 45%,transparent 75%)}
-.sky-pause{font:500 .77rem var(--ft-code);background:#0b0a13b0;color:#e5dfff;border:1px solid #7d7198;border-radius:5px;padding:8px 9px;white-space:nowrap;cursor:pointer}
-.sky-pause:hover{background:#241735}.sky-pause:focus-visible{outline:2px solid #dcc8ff;outline-offset:3px}
 html.sky-paused #tool::before{animation-play-state:paused!important}
 .pf-signal{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:31px 0 24px;padding:12px 0 0;isolation:isolate}
 .pf-signal-line{height:1px;position:absolute;top:17px;left:16.67%;right:16.67%;background:#5f527e}
@@ -53,7 +51,7 @@ html.sky-paused #tool::before{animation-play-state:paused!important}
 #project.sky-seen .sky-project-cloud{animation:final-drift 1.2s ease-out both}
 @keyframes final-drift{from{opacity:.2;transform:translateY(10px)}to{opacity:.72;transform:translateY(0)}}
 @media(max-width:760px){
- .nav .theme-toggle{display:none}.sky-pause{font-size:.68rem;padding:6px}
+ .nav .theme-toggle{display:none}
  .pf-signal{margin:21px 0 20px}.pf-signal-node span{font-size:.66rem}
  html[data-theme] .portfolio-sky{background-size:990px auto,auto,auto,auto,auto}
 }

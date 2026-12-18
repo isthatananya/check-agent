@@ -1,6 +1,6 @@
 (() => {
  const canvas=document.getElementById('star-motion'), c=canvas.getContext('2d');
- const pause=document.getElementById('sky-pause'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let w=0,h=0,raf=0,previous=0,still=reduce.matches,started=performance.now(),stars=[];
  let seed=301553;
  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -27,10 +27,9 @@
  }
  function loop(now){if(!still&&!document.hidden){if(now-previous>47){paint((now-started)/1000);previous=now;}raf=requestAnimationFrame(loop);}}
  function toggle(){
-  cancelAnimationFrame(raf);document.documentElement.classList.toggle('sky-paused',still);pause.setAttribute('aria-pressed',String(still));pause.textContent=still?'Resume sky':'Pause sky';
+  cancelAnimationFrame(raf);document.documentElement.classList.toggle('sky-paused',still);
   if(!still&&!document.hidden){started=performance.now();raf=requestAnimationFrame(loop)}else paint(0);
  }
- pause.addEventListener('click',()=>{still=!still;toggle()});
  reduce.addEventListener('change',()=>{still=reduce.matches;toggle()});
  document.addEventListener('visibilitychange',toggle); addEventListener('resize',resize,{passive:true});resize();toggle();
 
