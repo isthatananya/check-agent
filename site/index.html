@@ -463,14 +463,33 @@ python -m pytest"></textarea>
 </section>
 
 <template data-launch>
-<section class="evidence" aria-label="Doom loops and training">
-  <div class="section-heading"><p class="section-index">rules / held-out checks</p><h2>doom loops, measured.</h2><p>two patterns passed the rule gate against held-out and length-matched runs.</p></div>
-  <div class="grid">
-    <div><p class="big blood">-21.9</p><p>points for runs where the same error came back 3 times, vs the same task's other runs. held out, length-matched</p></div>
-    <div><p class="big blood">-13.3</p><p>points for runs with 2 rejected edits in a row. the other 3 starter rules didn't pass the gate</p></div>
-    <div><p class="big">wrong turn</p><p>an rl environment that starts episodes there, replayed from a real run and checked state by state</p></div>
+<section class="evidence pf-rules" id="rules" aria-labelledby="rules-title">
+  <div class="section-heading">
+    <p class="section-index">Rules / held-out runs</p>
+    <h2 id="rules-title">Two signs a run is stuck.</h2>
+    <p>Two of five rules held up on unseen runs. We compared runs on the same task at similar lengths.</p>
   </div>
-  <p class="foot-note">rules: rules/RESULTS.md · environment: checkagent/rl/env.py</p>
+  <div class="grid">
+    <div class="pf-rule-card">
+      <p class="pf-rule-label">01 / Repeated error</p>
+      <p class="pf-rule-value">−21.9 <span>pp</span></p>
+      <h3>The same error, three times</h3>
+      <p class="pf-rule-copy">Runs with this pattern had a solve rate 21.9 percentage points lower than comparable runs.</p>
+    </div>
+    <div class="pf-rule-card">
+      <p class="pf-rule-label">02 / Rejected edits</p>
+      <p class="pf-rule-value">−13.3 <span>pp</span></p>
+      <h3>Two edits rejected in a row</h3>
+      <p class="pf-rule-copy">Runs with back-to-back edit rejections had a solve rate 13.3 percentage points lower.</p>
+    </div>
+    <div class="pf-rule-card pf-rule-training">
+      <p class="pf-rule-label">Related / Research environment</p>
+      <h3>Training at the wrong turn</h3>
+      <p class="pf-rule-copy">The Wrong Turn environment starts a training episode at a known trouble spot, replayed from a real run and checked state by state.</p>
+      <a href="https://github.com/isthatananya/check-agent/blob/main/checkagent/rl/env.py">View the environment <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <p class="foot-note">These comparisons show an association, not a cause. <a href="https://github.com/isthatananya/check-agent/blob/main/rules/RESULTS.md">Read the full rule evaluation <span aria-hidden="true">↗</span></a></p>
 </section>
 </template>
 
