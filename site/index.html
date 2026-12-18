@@ -482,14 +482,16 @@ python -m pytest"></textarea>
       <h3>Two edits rejected in a row</h3>
       <p class="pf-rule-copy">Runs with back-to-back edit rejections had a solve rate 13.3 percentage points lower.</p>
     </div>
-    <div class="pf-rule-card pf-rule-training">
-      <p class="pf-rule-label">Related / Research environment</p>
-      <h3>Training at the wrong turn</h3>
-      <p class="pf-rule-copy">The Wrong Turn environment starts a training episode at a known trouble spot, replayed from a real run and checked state by state.</p>
-      <a href="https://github.com/isthatananya/check-agent/blob/main/checkagent/rl/env.py">View the environment <span aria-hidden="true">↗</span></a>
-    </div>
   </div>
   <p class="foot-note">These comparisons show an association, not a cause. <a href="https://github.com/isthatananya/check-agent/blob/main/rules/RESULTS.md">Read the full rule evaluation <span aria-hidden="true">↗</span></a></p>
+  <aside class="pf-rule-training" aria-labelledby="rule-training-title">
+    <div>
+      <p class="pf-rule-label">Related research</p>
+      <h3 id="rule-training-title">Training at the wrong turn</h3>
+      <p class="pf-rule-copy">The Wrong Turn environment starts a training episode at a known trouble spot, replayed from a real run and checked state by state.</p>
+    </div>
+    <a href="https://github.com/isthatananya/check-agent/blob/main/checkagent/rl/env.py">View the environment <span aria-hidden="true">↗</span></a>
+  </aside>
 </section>
 </template>
 
